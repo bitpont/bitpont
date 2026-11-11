@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Product and transaction support
+    url: https://www.bitpont.com/contact/
+    about: Use the private support channel for account-specific questions and financial activity.
+  - name: Report a security vulnerability privately
+    url: https://www.bitpont.com/security/
+    about: Do not post vulnerability details or credentials in public issues.
+  - name: Business and integration enquiries
+    url: https://www.bitpont.com/business/
+    about: Explore Bitpont's official business integration information.
