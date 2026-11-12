@@ -42,6 +42,7 @@ Available actions depend on the network, asset, market and connected wallet. Che
 
 Connect your product to Bitpont's published integration surfaces. Explore market discovery, supported portfolio reads and owner-reviewed financial workflows through the official documentation.
 
+- **Public market data:** [free-access documentation](https://www.bitpont.com/developers/free-access/) for supported no-key discovery reads.
 - **Developers:** [integration starting points](docs/DEVELOPERS.md), [quickstart](https://www.bitpont.com/developers/quickstart/) and [API reference](https://www.bitpont.com/developers/api-reference/).
 - **Businesses:** [partnership guide](docs/PARTNERSHIPS.md) for wallets, portfolio applications, trading products and publishers.
 - **Community:** suggest a product improvement or report a documentation correction using this repository's issue forms.
@@ -54,6 +55,6 @@ Never share wallet recovery phrases, private keys or API credentials. Financial 
 
 ---
 
-A [LiMiT](https://www.limit.ro/) product. Operated by LIMIT SRL. [Official website](https://www.bitpont.com/) · [X](https://x.com/bitpont) · [Telegram](https://t.me/bitpont)
+[Official website](https://www.bitpont.com/) · [X](https://x.com/bitpont) · [Telegram](https://t.me/bitpont)
 
 This repository contains public product information and community guidance. The Bitpont application source code and internal implementation are proprietary and are not distributed here.
