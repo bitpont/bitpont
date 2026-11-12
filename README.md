@@ -1,7 +1,7 @@
 # Bitpont
 
 <p align="center">
-  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bitpont-banner.svg" alt="Bitpont. Onchain finance. On your terms." width="100%" /></a>
+  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bitpont-banner.svg" alt="Bitpont. Onchain finance. On your terms." width="100%" /></a> 
 </p>
 
 <p align="center">
