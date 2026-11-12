@@ -7,11 +7,18 @@ Use Bitpont's official developer documentation to evaluate a focused integration
 | Integration goal | Official starting point |
 | --- | --- |
 | Discover supported markets and data resources | [Developer overview](https://www.bitpont.com/developers/) |
-| Make a first public-data request | [Quickstart](https://www.bitpont.com/developers/quickstart/) |
+| Make a first public-data request | [Free public access](https://www.bitpont.com/developers/free-access/) and [quickstart](https://www.bitpont.com/developers/quickstart/) |
+| Inspect the machine-readable API contract | [OpenAPI specification](https://www.bitpont.com/assets/docs/bitpont-openapi.json) |
 | Inspect documented operations and parameters | [API reference](https://www.bitpont.com/developers/api-reference/) |
 | Check protocol-specific coverage | [Protocol coverage](https://www.bitpont.com/developers/protocol-adapters/) |
 | Handle incomplete data and failed requests | [Errors and recovery](https://www.bitpont.com/developers/errors/) |
 | Discuss access for a business use case | [Business integrations](https://www.bitpont.com/business/) |
+
+## Build with public market data
+
+Start with the [free-access guide](https://www.bitpont.com/developers/free-access/) for supported public market-discovery reads that do not require an API key. These reads can support market browsers, DeFi research tools and data dashboards. Public GET access and its limits are documented separately from partner-scoped operations.
+
+Choose one documented resource, preserve its network and asset identifiers, and handle unavailable or partial results explicitly. Market data does not authorize wallet actions. For account-specific reads or unsigned financial-operation preparation, check the current access requirements in the official reference.
 
 ## Evaluate the integration
 
