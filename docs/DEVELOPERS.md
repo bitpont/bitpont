@@ -1,6 +1,30 @@
 # Bitpont for developers
 
-Use Bitpont's official developer documentation to evaluate a focused integration. This guide points to public interfaces and keeps the current technical reference on bitpont.com.
+## Try Bitpont without a wallet
+
+Both examples work without an API key. They stop before transaction preparation or signing.
+
+### Read the GMX market list
+
+```sh
+curl -fsS https://www.bitpont.com/api/v1/read/gmx.markets
+```
+
+Check `state` before using the response. For an available result, read `data.network` and inspect `data.markets`. Each market includes a symbol and token addresses. Use the addresses and network to distinguish markets that share a symbol.
+
+Use `observedAt` for the source observation time. A later `servedAt` can reflect a cached response. Label partial or stale data and keep missing values distinct from zero. On HTTP 429, wait for the interval in `Retry-After` before retrying. See [public access and limits](https://www.bitpont.com/developers/free-access/) and [response states](https://www.bitpont.com/developers/errors/).
+
+### Inspect bridge tools with MCP
+
+Connect a remote MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` and look for the discovery tools.
+
+1. Call `bitpont_searchTools` with `{"query":"bridge"}`.
+2. Take an exact tool name from the results and inspect it with `bitpont_getTool`.
+3. Check its required inputs and permissions. Stop before calling `bitpont_callTool`.
+
+This check shows what the server offers. A live route still needs a fresh quote, and transactions require wallet authorization.
+
+To try discovery in a browser, open the [bridge tool search example](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. Compare the returned MCP names and REST paths. The [client setup guide](https://www.bitpont.com/developers/agent-connections/) also covers local stdio and product-specific tool lists.
 
 ## Start with one user outcome
 
@@ -13,12 +37,6 @@ Use Bitpont's official developer documentation to evaluate a focused integration
 | Check protocol-specific coverage | [Protocol coverage](https://www.bitpont.com/developers/protocol-adapters/) |
 | Handle incomplete data and failed requests | [Errors and recovery](https://www.bitpont.com/developers/errors/) |
 | Discuss access for a business use case | [Business integrations](https://www.bitpont.com/business/) |
-
-## Build with public market data
-
-Start with the [free-access guide](https://www.bitpont.com/developers/free-access/) for supported public market-discovery reads that do not require an API key. These reads can support market browsers, DeFi research tools and data dashboards. Public GET access and its limits are documented separately from partner-scoped operations.
-
-Choose one documented resource, preserve its network and asset identifiers, and handle unavailable or partial results explicitly. Market data does not authorize wallet actions. For account-specific reads or unsigned financial-operation preparation, check the current access requirements in the official reference.
 
 ## Evaluate the integration
 
