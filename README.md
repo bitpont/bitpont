@@ -24,7 +24,8 @@ Bitpont brings crypto trading and onchain finance into one connected platform. D
 | Move assets between networks | [Cross-chain bridges](https://www.bitpont.com/bridge/) |
 | Lend, borrow, stake or explore vaults | [Earn by network](https://www.bitpont.com/earn/) |
 | Manage liquidity positions | [Liquidity pools](https://www.bitpont.com/liquidity/) |
-| Follow holdings and supported positions | [Wallets and portfolio](https://www.bitpont.com/earn/portfolio/) |
+| Follow holdings and supported positions | [Wallets and portfolio](https://www.bitpont.com/portfolio/) |
+| Look up a token or request a quote in Telegram | [BitpontBot commands and examples](https://www.bitpont.com/telegram/) |
 
 Available actions depend on the network, asset, market and connected wallet. Check the selected product for current coverage, costs and requirements.
 
@@ -40,9 +41,10 @@ Available actions depend on the network, asset, market and connected wallet. Che
 
 ## For developers and partners
 
-Connect your product to Bitpont's published integration surfaces. Explore market discovery, supported portfolio reads and owner-reviewed financial workflows through the official documentation.
+[Try a public market request or inspect an MCP tool](docs/DEVELOPERS.md#try-bitpont-without-a-wallet) without an API key or a connected wallet.
 
-- **Public market data:** [free-access documentation](https://www.bitpont.com/developers/free-access/) for supported no-key discovery reads.
+- [Connect an AI agent](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP or local stdio.
+- [Explore free market data](https://www.bitpont.com/developers/free-access/) and check request limits.
 - **Developers:** [integration starting points](docs/DEVELOPERS.md), [quickstart](https://www.bitpont.com/developers/quickstart/) and [API reference](https://www.bitpont.com/developers/api-reference/).
 - **Businesses:** [partnership guide](docs/PARTNERSHIPS.md) for wallets, portfolio applications, trading products and publishers.
 - **Community:** suggest a product improvement or report a documentation correction using this repository's issue forms.
