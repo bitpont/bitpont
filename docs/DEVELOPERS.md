@@ -12,6 +12,7 @@
 | Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
 | Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
 | Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
+| Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
 | Compare reported and received swap amounts | [Fill Check](https://github.com/bitpont/fill-check) and [two historical receipts](https://github.com/bitpont/defi-datasets) |
@@ -53,6 +54,21 @@ node examples/bitpont.mjs --live
 Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
 
 For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
+
+### Check a Solana swap receipt
+
+What arrived if an account started with 2.50 USDC and ended with 102.25 USDC? The [Bitpont Solana starter](https://github.com/bitpont/examples/tree/v0.2.0/solana-swap-receipt) compares the **99.75 USDC change** with both the 100 USDC estimate and the 99.50 USDC minimum. It matches one existing SPL token account and uses base units to preserve precision.
+
+Use Node.js 24 and npm. The first command downloads an external template from Bitpont. The demo and nine tests run offline.
+
+```sh
+npx create-solana-dapp@4.8.5 swap-check --template "gh:bitpont/examples/solana-swap-receipt#f18f1549f8bf5b7277950301d64b32bf3ccb1313" --skip-git --skip-install --skip-init
+cd swap-check
+node index.js
+node --test
+```
+
+For a separate public estimate of 1 SOL to USDC, run `node index.js --quote`. This contacts Bitpont once. Keep the synthetic receipt separate from that live estimate. The starter cannot sign or submit a transaction.
 
 ### Read the GMX market list
 
