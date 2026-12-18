@@ -4,11 +4,12 @@
 
 <p align="center">
   <strong>Onchain finance for humans and AI agents</strong><br>
-  Trade, borrow and manage positions across networks with your own wallet.
+  Compare quotes, move assets across networks and manage positions with your own wallet.
 </p>
 
 <p align="center">
   <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=open"><strong>Open Bitpont</strong></a> ·
+  <a href="https://bitpont.github.io/bitpont/"><strong>Demos</strong></a> ·
   <a href="https://www.bitpont.com/developers/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=developers"><strong>Developers</strong></a> ·
   <a href="https://www.bitpont.com/telegram/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=telegram"><strong>Telegram</strong></a>
 </p>
@@ -26,11 +27,19 @@
   <a href="https://www.bitpont.com/fees/">Fees</a>
 </p>
 
-## Check a swap receipt
+## What actually settled?
 
-[**Download Fill Check**](https://github.com/bitpont/fill-check/releases/download/v0.1.0/Bitpont-Fill-Check.html) and open it locally. Compare the amount a trading app reported with the token transfers in its receipt. Replay two public swaps or load your own receipt, even if you traded elsewhere.
+[**Try the demos**](https://bitpont.github.io/bitpont/) in your browser. Fill Check replays two public swaps. Route Benchmark and Bridge Monitor use simulated examples. No wallet or API key needed.
 
-[Source and tests](https://github.com/bitpont/fill-check) · [Reproduce the two cases](https://github.com/bitpont/defi-datasets) · [Compare a new swap](https://www.bitpont.com/swap/?utm_source=github&utm_medium=profile&utm_campaign=fill-check)
+<a href="https://bitpont.github.io/bitpont/fill-check/"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/fill-check-small.svg"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/fill-check.svg" width="100%" alt="Fill Check — Compare the Base receipt with the reported USDC output"></picture></a>
+
+<a href="https://bitpont.github.io/bitpont/route-benchmark/"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/route-benchmark-small.svg"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/route-benchmark.svg" width="100%" alt="Route Benchmark — Change costs to compare a quote with the settlement"></picture></a>
+
+<a href="https://bitpont.github.io/bitpont/bridge-monitor/"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bridge-monitor-small.svg"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bridge-monitor.svg" width="100%" alt="Bridge Monitor — Follow a partial transfer through delivery or refund"></picture></a>
+
+**Code and offline downloads**  ·  [Fill Check](https://github.com/bitpont/fill-check)  ·  [Route Benchmark](https://github.com/bitpont/route-benchmark)  ·  [Bridge Monitor](https://github.com/bitpont/bridge-monitor)
+
+[Reproduce the two receipts](https://github.com/bitpont/defi-datasets) or [inspect a live SOL to USDC quote and its fee](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-a-swap-quote-and-its-fee).
 
 ## Build with Bitpont
 
@@ -43,8 +52,6 @@
 | [Pipedream & CSV](https://github.com/bitpont/examples) | Schedule snapshots and preserve every digit when exporting amounts. |
 | [Hummingbot](https://github.com/bitpont/hummingbot-quote-comparison) | Compare a swap estimate with bids for 1 SOL and 10 SOL, including fees. |
 | [Token identity](https://github.com/bitpont/token-identity) | Resolve duplicate symbols by network and contract. |
-| [Route benchmark](https://github.com/bitpont/route-benchmark) | Compare matched quotes and settlements. [Inspect a live SOL to USDC estimate](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-a-swap-quote-and-its-fee). |
-| [Bridge monitor](https://github.com/bitpont/bridge-monitor) | Distinguish partial delivery from delays and refunds. |
 | [Transaction recovery](https://github.com/bitpont/transaction-recovery) | Reconcile an interrupted operation with the original receipt. |
 | [Agent benchmark](https://github.com/bitpont/agent-benchmark) | Test recorded agent decisions against 12 failure scenarios. |
 
@@ -52,7 +59,7 @@
 
 ## Try Bitpont
 
-Start without an API key or wallet. [Review a SOL to USDC quote](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=route-benchmark), [open live GMX markets](https://www.bitpont.com/api/v1/read/gmx.markets) or choose a walkthrough.
+Start without an API key or wallet. [Review a SOL to USDC quote](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=profile&utm_content=sol-usdc), [open live GMX markets](https://www.bitpont.com/api/v1/read/gmx.markets) or choose a walkthrough.
 
 <details>
 <summary><strong>Read market data with curl</strong></summary>

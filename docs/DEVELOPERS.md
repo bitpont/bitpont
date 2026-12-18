@@ -1,5 +1,9 @@
 # Bitpont for developers
 
+## Try an example in your browser
+
+[Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
+
 ## Run a project locally
 
 | Goal | Start here |
@@ -31,7 +35,7 @@ cd route-benchmark
 node examples/bitpont.mjs --live
 ```
 
-Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=route-benchmark) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
+Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
 
 For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
 
