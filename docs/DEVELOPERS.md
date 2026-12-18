@@ -1,5 +1,17 @@
 # Bitpont for developers
 
+## Run a project locally
+
+| Goal | Start here |
+| --- | --- |
+| Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
+| Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
+| Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
+| Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
+| Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
+
+Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
+
 ## Try Bitpont without a wallet
 
 Both examples work without an API key. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. Neither example prepares or signs a transaction.
