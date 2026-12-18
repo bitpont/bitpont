@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://www.bitpont.com/"><strong>Open Bitpont</strong></a> ·
-  <a href="docs/DEVELOPERS.md#try-bitpont-without-a-wallet">Try the API</a> ·
+  <a href="docs/DEVELOPERS.md#try-bitpont-without-a-wallet">Try the API and MCP</a> ·
   <a href="https://www.bitpont.com/developers/">Developers</a> ·
   <a href="https://www.bitpont.com/business/">For business</a> ·
   <a href="https://www.bitpont.com/help/">Help centre</a>
@@ -32,7 +32,7 @@ Available actions depend on the network, asset, market and connected wallet. Che
 
 **Start from what you hold.** Move from a supported asset or position to the relevant trading, funding or management flow.
 
-**Review the exact action.** Network, asset identity, permissions and costs matter. Your wallet authorizes supported operations; the selected networks and protocols execute or settle them.
+**Review the exact action.** Check the network, asset, permissions and costs before authorizing an operation in your wallet.
 
 **Follow the result.** Keep track of orders, positions and transaction progress. An unresolved action needs verification before another attempt.
 
@@ -40,7 +40,12 @@ Available actions depend on the network, asset, market and connected wallet. Che
 
 ## For developers and partners
 
-[Read GMX markets or inspect a bridge tool](docs/DEVELOPERS.md#try-bitpont-without-a-wallet) without an API key or a connected wallet.
+Try either example without an API key or a wallet.
+
+| Start with | What you can check |
+| --- | --- |
+| [Market data API](docs/DEVELOPERS.md#read-the-gmx-market-list) | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) and find a market by network and address. |
+| [MCP tool discovery](docs/DEVELOPERS.md#inspect-bridge-tools-with-mcp) | Find the bridge quote tool and inspect the inputs and permissions it requires. |
 
 - [Connect an AI agent](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP or local stdio.
 - [Compare SOL quotes with a Hummingbot order book](https://github.com/bitpont/hummingbot-quote-comparison#try-it-in-a-minute) using an offline Python replay.

@@ -2,17 +2,36 @@
 
 ## Try Bitpont without a wallet
 
-Both examples work without an API key. They stop before transaction preparation or signing.
+Both examples work without an API key. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. Neither example prepares or signs a transaction.
 
 ### Read the GMX market list
+
+Open the [public GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) in a browser or run this command to include the HTTP headers.
 
 ```sh
 curl -fsS -D - https://www.bitpont.com/api/v1/read/gmx.markets
 ```
 
-The command prints the HTTP status and headers above the JSON response. If you see `429`, wait for the interval in `Retry-After` before trying again.
+If the server returns HTTP 429, curl exits with an error. Read `Retry-After` in the printed headers and wait before trying again.
 
-On HTTP 200, check `state`. When it is `available`, look for `data.network` and `data.markets`. For example, an Arbitrum market can have the symbol `ETH/USD [WETH-USDC]`. Use the network and market `address` to distinguish markets that share a symbol.
+On HTTP 200, check `state` before reading the market list. This excerpt shows one market from an available response. The list and its order can change.
+
+```json
+{
+  "state": "available",
+  "data": {
+    "network": "arbitrum",
+    "markets": [
+      {
+        "symbol": "ETH/USD [WETH-USDC]",
+        "address": "0x70d95587d40a2caf56bd97485ab3eec10bee6336"
+      }
+    ]
+  }
+}
+```
+
+Use `data.network` and the market's `address` together to distinguish markets that share a symbol.
 
 Use `observedAt` to judge freshness. `cachedAt`, when present, records when Bitpont cached the result. `servedAt` records when Bitpont sent the response. Label `partial` or `stale` results and keep missing values distinct from zero.
 
@@ -20,15 +39,45 @@ See [public access and limits](https://www.bitpont.com/developers/free-access/) 
 
 ### Inspect bridge tools with MCP
 
-Connect a remote MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` and look for the discovery tools.
+Connect an MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` in the default catalog. Look for `bitpont_searchTools` and `bitpont_getTool`.
 
-1. Call `bitpont_searchTools` with `{"query":"bridge quote"}`.
-2. Pass an exact result name to `bitpont_getTool`. For example, if the results include `bitpont_bridgeQuote`, use `{"name":"bitpont_bridgeQuote"}`.
-3. Inspect `inputSchema.required`, `scope` and `publicAccess`. For `bitpont_bridgeQuote`, the required inputs include `sourceChain` and `destinationChain`. Stop before calling `bitpont_callTool`.
+**1. Find the tool.** Send the following request through the connected client. The client supplies the JSON-RPC envelope. If it has a tool picker, select the tool in `params.name` and paste only the `arguments` object.
 
-This check shows what the server offers. A live route still needs a fresh quote, and transactions require wallet authorization.
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bitpont_searchTools",
+    "arguments": { "query": "bridgeQuote" }
+  }
+}
+```
 
-To try discovery in a browser, open the [bridge tool search example](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. Compare the returned MCP names and REST paths. The [client setup guide](https://www.bitpont.com/developers/agent-connections/) also covers local stdio and product-specific tool lists.
+**2. Check the exact name.** Look for `bitpont_bridgeQuote` in the returned `tools` array. If it appears, use that name to request its schema.
+
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bitpont_getTool",
+    "arguments": { "name": "bitpont_bridgeQuote" }
+  }
+}
+```
+
+**3. Inspect the result.** In the raw MCP response, look under `result.structuredContent`. Some clients display the tool result directly.
+
+| Field | What to check |
+| --- | --- |
+| `inputSchema.required` | Read the full list of required inputs, including `sourceChain` and `destinationChain`. |
+| `scope` | The bridge quote tool reports `quotes:read`. |
+| `publicAccess` | Check whether the tool currently allows public access. |
+
+Stop here. These calls only retrieve metadata. They do not request a quote or call `bitpont_callTool`.
+
+**Using a browser?** Open the [bridge tools demo](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. This separate REST search shows up to five matches. Compare `mcp` and `path` on the same entry in `data.items`. The specific bridge quote tool may fall outside those five results.
+
+See the [client setup guide](https://www.bitpont.com/developers/agent-connections/) for local stdio and product-specific catalogs.
 
 ## Start with one user outcome
 
