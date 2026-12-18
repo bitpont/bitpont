@@ -1,60 +1,78 @@
-# Bitpont
+# Bitpont · Onchain finance for humans and AI agents
 
-<p align="center">
-  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bitpont-banner.svg" alt="Bitpont. Onchain finance. On your terms." width="100%" /></a> 
-</p>
+Build applications that discover markets, compare quotes, prepare transactions and manage positions across networks. **Start without an API key or wallet.**
 
-<p align="center">
-  <a href="https://www.bitpont.com/"><strong>Open Bitpont</strong></a> ·
-  <a href="https://www.bitpont.com/developers/">Developers</a> ·
-  <a href="https://www.bitpont.com/business/">For business</a> ·
-  <a href="https://www.bitpont.com/help/">Help centre</a>
-</p>
+[Open Bitpont](https://www.bitpont.com/) · [Developer docs](https://www.bitpont.com/developers/) · [@BitpontBot on Telegram](https://www.bitpont.com/telegram/) · [For businesses](https://www.bitpont.com/business/) · [Help](https://www.bitpont.com/help/)
 
-**Trade. Borrow. Earn. Connect.**
+## Try Bitpont
 
-Bitpont brings crypto trading and onchain finance into one connected platform. Discover markets, move assets across networks, manage supported positions and prepare your next action with the wallets you control.
+**Read live GMX markets** · [Open the response](https://www.bitpont.com/api/v1/read/gmx.markets) or run this public request.
 
-## Explore Bitpont
+```sh
+curl -fsS https://www.bitpont.com/api/v1/read/gmx.markets
+```
 
-| Your next move | Start here |
+Check `state` and `observedAt` before using the data. Identify markets by network and address. The [walkthrough](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#read-the-gmx-market-list) shows how to keep large amounts precise.
+
+**Install an SDK** · Use Node.js 24+ or Python 3.10+.
+
+```sh
+npm install https://github.com/bitpont/sdk-js/releases/download/v0.1.0/bitpont-sdk-0.1.0.tgz
+```
+
+```sh
+python -m pip install https://github.com/bitpont/sdk-python/releases/download/v0.1.0/bitpont_sdk-0.1.0-py3-none-any.whl
+```
+
+**Connect an agent** · For clients that accept a remote MCP URL in `mcpServers`, use this Streamable HTTP configuration.
+
+```json
+{
+  "mcpServers": {
+    "bitpont": { "url": "https://www.bitpont.com/api/v1/mcp" }
+  }
+}
+```
+
+Ask your agent to [inspect the bridge quote schema](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-bridge-tools-with-mcp) and stop before requesting a quote. Review permissions before enabling actions.
+
+**Recover a lost response** · Run the [sandbox](https://github.com/bitpont/sandbox) locally with Node.js 24.2+. No blockchain connection or real funds are involved.
+
+```sh
+git clone https://github.com/bitpont/sandbox.git
+cd sandbox
+node examples/lost-response.mjs
+node bitpont-practice.mjs --check
+```
+
+The demo simulates a dropped acknowledgement. Watch the client find the original request and match its transaction hash without submitting again. The self-test runs all six scenarios over REST and MCP.
+
+## Build with Bitpont
+
+| Project | Start here |
 | --- | --- |
-| Exchange tokens | [Swaps](https://www.bitpont.com/swap/) and [supported networks](https://www.bitpont.com/swap/networks/) |
-| Trade perpetual futures | [Derivatives and trading venues](https://www.bitpont.com/derivatives/) |
-| Move assets between networks | [Cross-chain bridges](https://www.bitpont.com/bridge/) |
-| Lend, borrow, stake or explore vaults | [Earn by network](https://www.bitpont.com/earn/) |
-| Manage liquidity positions | [Liquidity pools](https://www.bitpont.com/liquidity/) |
-| Follow holdings and supported positions | [Wallets and portfolio](https://www.bitpont.com/earn/portfolio/) |
+| [Sandbox](https://github.com/bitpont/sandbox) | Test expiry, insufficient gas, partial fills, missing responses and refunds alongside a successful swap. |
+| [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) | Use the server-side client with matching type declarations. |
+| [Python](https://github.com/bitpont/sdk-python) | Read public market data and page through directory results. |
+| [MCP server](https://github.com/bitpont/mcp-server) | Start a local stdio server and explore the tool catalogue offline. |
+| [Agent skills](https://github.com/bitpont/agent-skills) | Inspect a bridge schema or compare GMX open interest. |
+| [Integration examples](https://github.com/bitpont/examples) | Schedule a Pipedream read and export precise amounts to CSV. |
+| [Hummingbot comparison](https://github.com/bitpont/hummingbot-quote-comparison) | Replay 1 SOL and 10 SOL against a synthetic order book in Python. |
 
-Available actions depend on the network, asset, market and connected wallet. Check the selected product for current coverage, costs and requirements.
+[API reference](https://www.bitpont.com/developers/api-reference/) · [Free access and limits](https://www.bitpont.com/developers/free-access/) · [Partner guide](https://github.com/bitpont/bitpont/blob/main/docs/PARTNERSHIPS.md)
 
-## A connected financial experience
+## Use Bitpont
 
-**Start from what you hold.** Move from a supported asset or position to the relevant trading, funding or management flow.
+[Swap](https://www.bitpont.com/swap/) · [Bridge](https://www.bitpont.com/bridge/) · [Derivatives](https://www.bitpont.com/derivatives/) · [Earn](https://www.bitpont.com/earn/) · [Liquidity](https://www.bitpont.com/liquidity/) · [Portfolio](https://www.bitpont.com/portfolio/)
 
-**Review the exact action.** Network, asset identity, permissions and costs matter. Your wallet authorizes supported operations; the selected networks and protocols execute or settle them.
+Review the network, asset, permissions and costs before authorizing an operation in your wallet. Check the original order or transaction if its outcome is uncertain. [Fees](https://www.bitpont.com/fees/) · [Risks](https://www.bitpont.com/risks/)
 
-**Follow the result.** Keep track of orders, positions and transaction progress. An unresolved action needs verification before another attempt.
+## Contribute and get help
 
-[About Bitpont](https://www.bitpont.com/about/) · [Fees](https://www.bitpont.com/fees/) · [Risk information](https://www.bitpont.com/risks/)
+Try a first contribution. [Explain a simulated bridge refund](https://github.com/bitpont/sandbox/issues/1), [compare two market snapshots](https://github.com/bitpont/examples/issues/1) or [show how to page through Pendle markets](https://github.com/bitpont/sdk-python/issues/1).
 
-## For developers and partners
+[Report a documentation issue](https://github.com/bitpont/bitpont/issues/new/choose) · [Contact support](https://github.com/bitpont/bitpont/blob/main/SUPPORT.md) · [Report a security issue privately](https://github.com/bitpont/bitpont/blob/main/SECURITY.md)
 
-Connect your product to Bitpont's published integration surfaces. Explore market discovery, supported portfolio reads and owner-reviewed financial workflows through the official documentation.
+Keep keys, seed phrases, private transaction details and credentials out of GitHub. Each public integration has its own license and contribution guide. The Bitpont application and backend remain proprietary.
 
-- **Public market data:** [free-access documentation](https://www.bitpont.com/developers/free-access/) for supported no-key discovery reads.
-- **Developers:** [integration starting points](docs/DEVELOPERS.md), [quickstart](https://www.bitpont.com/developers/quickstart/) and [API reference](https://www.bitpont.com/developers/api-reference/).
-- **Businesses:** [partnership guide](docs/PARTNERSHIPS.md) for wallets, portfolio applications, trading products and publishers.
-- **Community:** suggest a product improvement or report a documentation correction using this repository's issue forms.
-
-## Support and security
-
-[Product support](SUPPORT.md) · [Private security reporting](SECURITY.md) · [Contributing to this profile](CONTRIBUTING.md)
-
-Never share wallet recovery phrases, private keys or API credentials. Financial activity and account-specific problems belong in the private support channel.
-
----
-
-[Official website](https://www.bitpont.com/) · [X](https://x.com/bitpont) · [Telegram](https://t.me/bitpont)
-
-This repository contains public product information and community guidance. The Bitpont application source code and internal implementation are proprietary and are not distributed here.
+[Website](https://www.bitpont.com/) · [X](https://x.com/bitpont) · [Telegram](https://t.me/bitpont)

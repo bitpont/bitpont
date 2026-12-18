@@ -1,6 +1,138 @@
 # Bitpont for developers
 
-Use Bitpont's official developer documentation to evaluate a focused integration. This guide points to public interfaces and keeps the current technical reference on bitpont.com.
+## Run a project locally
+
+| Goal | Start here |
+| --- | --- |
+| Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
+| Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
+| Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
+| Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
+| Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
+
+Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
+
+## Try Bitpont without a wallet
+
+Both examples work without an API key. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. Neither example prepares or signs a transaction.
+
+### Read the GMX market list
+
+Open the [public GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) in a browser or run this command to include the HTTP headers.
+
+```sh
+curl -fsS -D - https://www.bitpont.com/api/v1/read/gmx.markets
+```
+
+If the server returns HTTP 429, curl exits with an error. Read `Retry-After` in the printed headers and wait before trying again.
+
+On HTTP 200, check `state` before reading the market list. This excerpt shows one market from an available response. The list and its order can change.
+
+```json
+{
+  "state": "available",
+  "data": {
+    "network": "arbitrum",
+    "markets": [
+      {
+        "symbol": "ETH/USD [WETH-USDC]",
+        "address": "0x70d95587d40a2caf56bd97485ab3eec10bee6336"
+      }
+    ]
+  }
+}
+```
+
+Use `data.network` and the market's `address` together to distinguish markets that share a symbol.
+
+Use `observedAt` to judge freshness. `cachedAt`, when present, records when Bitpont cached the result. `servedAt` records when Bitpont sent the response. Label `partial` or `stale` results and keep missing values distinct from zero.
+
+See [public access and limits](https://www.bitpont.com/developers/free-access/) and [response states](https://www.bitpont.com/developers/errors/).
+
+<details>
+<summary>Use a Pipedream workflow to save a GMX snapshot without rounding</summary>
+
+Add a [Node.js step](https://pipedream.com/docs/workflows/building-workflows/code/nodejs) named `gmx` after a schedule trigger. Paste the following code and test the step once. It makes one public request and returns available markets with their raw open-interest values.
+
+```js
+export default defineComponent({
+  async run() {
+    const response = await fetch("https://www.bitpont.com/api/v1/read/gmx.markets", {
+      signal: AbortSignal.timeout(15000)
+    });
+    if (response.status === 429) {
+      const wait = response.headers.get("Retry-After") ?? "unspecified";
+      throw new Error("Rate limited. Retry-After: " + wait);
+    }
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const { state, observedAt, data } = await response.json();
+    if (state !== "available" || !Number.isSafeInteger(observedAt) ||
+        !data?.network || !Array.isArray(data.markets)) {
+      throw new Error("No usable GMX snapshot. State: " + state);
+    }
+    const rows = data.markets.filter(m => m.available === true).map(m => {
+      const amounts = [m.longInterest, m.shortInterest];
+      if (!m.address || !amounts.every(v => typeof v === "string" && /^\d+$/.test(v))) {
+        throw new Error("Missing market address or invalid open interest");
+      }
+      return {
+        network: data.network, address: m.address, symbol: m.symbol,
+        longInterest: m.longInterest, shortInterest: m.shortInterest
+      };
+    });
+    return { observedAt, rows };
+  }
+});
+```
+
+Read `steps.gmx.$return_value.rows` in the next step. For each row, use the network, address and the snapshot’s `observedAt` as a unique key. Store both interest fields as text. Converting a 37-digit integer to a JavaScript `Number` can silently change its last digits.
+
+A partial or stale snapshot stops the step. An empty `rows` array means no markets passed the availability check. Keep the last good snapshot and its timestamp in either case. On HTTP 429, respect `Retry-After` before running again.
+
+</details>
+
+### Inspect bridge tools with MCP
+
+Connect an MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` in the default catalog. Look for `bitpont_searchTools` and `bitpont_getTool`.
+
+**1. Find the tool.** Send the following request through the connected client. The client supplies the JSON-RPC envelope. If it has a tool picker, select the tool in `params.name` and paste only the `arguments` object.
+
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bitpont_searchTools",
+    "arguments": { "query": "bridgeQuote" }
+  }
+}
+```
+
+**2. Check the exact name.** Look for `bitpont_bridgeQuote` in the returned `tools` array. If it appears, use that name to request its schema.
+
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "bitpont_getTool",
+    "arguments": { "name": "bitpont_bridgeQuote" }
+  }
+}
+```
+
+**3. Inspect the result.** In the raw MCP response, look under `result.structuredContent`. Some clients display the tool result directly.
+
+| Field | What to check |
+| --- | --- |
+| `inputSchema.required` | Read the full list of required inputs, including `sourceChain` and `destinationChain`. |
+| `scope` | The bridge quote tool reports `quotes:read`. |
+| `publicAccess` | Check whether the tool currently allows public access. |
+
+Stop here. These calls only retrieve metadata. They do not request a quote or call `bitpont_callTool`.
+
+**Using a browser?** Open the [bridge tools demo](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. This separate REST search shows up to five matches. Compare `mcp` and `path` on the same entry in `data.items`. The specific bridge quote tool may fall outside those five results.
+
+See the [client setup guide](https://www.bitpont.com/developers/agent-connections/) for local stdio and product-specific catalogs.
 
 ## Start with one user outcome
 
@@ -13,12 +145,6 @@ Use Bitpont's official developer documentation to evaluate a focused integration
 | Check protocol-specific coverage | [Protocol coverage](https://www.bitpont.com/developers/protocol-adapters/) |
 | Handle incomplete data and failed requests | [Errors and recovery](https://www.bitpont.com/developers/errors/) |
 | Discuss access for a business use case | [Business integrations](https://www.bitpont.com/business/) |
-
-## Build with public market data
-
-Start with the [free-access guide](https://www.bitpont.com/developers/free-access/) for supported public market-discovery reads that do not require an API key. These reads can support market browsers, DeFi research tools and data dashboards. Public GET access and its limits are documented separately from partner-scoped operations.
-
-Choose one documented resource, preserve its network and asset identifiers, and handle unavailable or partial results explicitly. Market data does not authorize wallet actions. For account-specific reads or unsigned financial-operation preparation, check the current access requirements in the official reference.
 
 ## Evaluate the integration
 
