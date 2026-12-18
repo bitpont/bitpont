@@ -10,6 +10,7 @@
 | --- | --- |
 | Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
 | Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
+| Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
 | Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
@@ -23,7 +24,21 @@ Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned i
 
 ## Try Bitpont without a wallet
 
-Start with a [live swap quote](#inspect-a-swap-quote-and-its-fee) or try either of these public reads. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. All three examples work without an API key and stop before transaction preparation.
+[Preview a swap in Hermes](#preview-a-swap-in-hermes-agent), [inspect a live quote](#inspect-a-swap-quote-and-its-fee), [read market data](#read-the-gmx-market-list) or [inspect a bridge tool](#inspect-bridge-tools-with-mcp). Each example works without an API key and stops before transaction preparation.
+
+### Preview a swap in Hermes Agent
+
+The [Bitpont plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) checks a SOL to USDC or USDC to SOL estimate without access to a wallet. Review the [code and network permissions](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont#network-and-permissions), then install the exact revision in [v0.2.0](https://github.com/bitpont/agent-skills/releases/tag/v0.2.0).
+
+```sh
+hermes plugins install "bitpont/agent-skills#plugins/bitpont" --ref 5ce8d78c1a5b8037afbd5db7c38427cbc7692638
+```
+
+This installs directly from Bitpont. Review the source prompt, enable the plugin if desired and start a new chat.
+
+> Quote 10 USDC to SOL using Bitpont. Show the estimated output, minimum, fee source and review link.
+
+The request shares the token pair, amount and 50 basis point slippage setting with Bitpont. The link opens the pair only. Re-enter the amount and review a fresh quote and [fees](https://www.bitpont.com/fees/) before any wallet approval. The plugin cannot sign or submit a transaction.
 
 ### Inspect a swap quote and its fee
 
