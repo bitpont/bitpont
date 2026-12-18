@@ -9,12 +9,31 @@
 | Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
+| Compare reported and received swap amounts | [Fill Check](https://github.com/bitpont/fill-check) and [two historical receipts](https://github.com/bitpont/defi-datasets) |
+| Resolve ambiguous token symbols | [Token Identity](https://github.com/bitpont/token-identity) |
+| Compare quotes with verified settlements | [Route Benchmark](https://github.com/bitpont/route-benchmark) |
+| Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) and [Transaction Recovery](https://github.com/bitpont/transaction-recovery) |
+| Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
 
 Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
 
 ## Try Bitpont without a wallet
 
-Both examples work without an API key. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. Neither example prepares or signs a transaction.
+Start with a [live swap quote](#inspect-a-swap-quote-and-its-fee) or try either of these public reads. [Read market data](#read-the-gmx-market-list) in a browser or terminal, or [inspect a bridge tool](#inspect-bridge-tools-with-mcp) in an MCP client. All three examples work without an API key and stop before transaction preparation.
+
+### Inspect a swap quote and its fee
+
+With Node.js 24 or later, request one estimate for 1 SOL to USDC with a 50 basis point slippage setting.
+
+```sh
+git clone https://github.com/bitpont/route-benchmark.git
+cd route-benchmark
+node examples/bitpont.mjs --live
+```
+
+Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=route-benchmark) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
+
+For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
 
 ### Read the GMX market list
 

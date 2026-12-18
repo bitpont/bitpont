@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/hero.webp" alt="Bitpont — Onchain finance. On your terms." width="100%"></a>
+  <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/hero.webp" alt="Bitpont — Onchain finance. On your terms." width="100%"></a>
 </p>
 
 <p align="center">
@@ -8,15 +8,15 @@
 </p>
 
 <p align="center">
-  <a href="https://www.bitpont.com/"><strong>Open Bitpont</strong></a> ·
-  <a href="https://www.bitpont.com/developers/"><strong>Developers</strong></a> ·
-  <a href="https://www.bitpont.com/telegram/"><strong>Telegram</strong></a>
+  <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=open"><strong>Open Bitpont</strong></a> ·
+  <a href="https://www.bitpont.com/developers/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=developers"><strong>Developers</strong></a> ·
+  <a href="https://www.bitpont.com/telegram/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=telegram"><strong>Telegram</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://www.bitpont.com/swap/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/swap.webp" alt="Swap tokens" width="32%"></a>
-  <a href="https://www.bitpont.com/bridge/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bridge.webp" alt="Bridge assets" width="32%"></a>
-  <a href="https://www.bitpont.com/earn/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/earn.webp" alt="Earn markets" width="32%"></a>
+  <a href="https://www.bitpont.com/swap/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/swap.webp" alt="Swap tokens" width="32%"></a>
+  <a href="https://www.bitpont.com/bridge/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=bridge"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bridge.webp" alt="Bridge assets" width="32%"></a>
+  <a href="https://www.bitpont.com/earn/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=earn"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/earn.webp" alt="Earn markets" width="32%"></a>
 </p>
 
 <p align="center">
@@ -25,6 +25,12 @@
   <a href="https://www.bitpont.com/portfolio/">Portfolio</a> ·
   <a href="https://www.bitpont.com/fees/">Fees</a>
 </p>
+
+## Check a swap receipt
+
+[**Download Fill Check**](https://github.com/bitpont/fill-check/releases/download/v0.1.0/Bitpont-Fill-Check.html) and open it locally. Compare the amount a trading app reported with the token transfers in its receipt. Replay two public swaps or load your own receipt, even if you traded elsewhere.
+
+[Source and tests](https://github.com/bitpont/fill-check) · [Reproduce the two cases](https://github.com/bitpont/defi-datasets) · [Compare a new swap](https://www.bitpont.com/swap/?utm_source=github&utm_medium=profile&utm_campaign=fill-check)
 
 ## Build with Bitpont
 
@@ -36,10 +42,17 @@
 | [MCP server](https://github.com/bitpont/mcp-server) · [Agent skills](https://github.com/bitpont/agent-skills) | Let an agent inspect bridge requirements or compare GMX open interest. |
 | [Pipedream & CSV](https://github.com/bitpont/examples) | Schedule snapshots and preserve every digit when exporting amounts. |
 | [Hummingbot](https://github.com/bitpont/hummingbot-quote-comparison) | Compare a swap estimate with bids for 1 SOL and 10 SOL, including fees. |
+| [Token identity](https://github.com/bitpont/token-identity) | Resolve duplicate symbols by network and contract. |
+| [Route benchmark](https://github.com/bitpont/route-benchmark) | Compare matched quotes and settlements. [Inspect a live SOL to USDC estimate](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-a-swap-quote-and-its-fee). |
+| [Bridge monitor](https://github.com/bitpont/bridge-monitor) | Distinguish partial delivery from delays and refunds. |
+| [Transaction recovery](https://github.com/bitpont/transaction-recovery) | Reconcile an interrupted operation with the original receipt. |
+| [Agent benchmark](https://github.com/bitpont/agent-benchmark) | Test recorded agent decisions against 12 failure scenarios. |
+
+**Building a wallet or trading app?** [Explore partner integrations](https://www.bitpont.com/business/?utm_source=github&utm_medium=profile&utm_campaign=partners) for quotes, wallet approvals and settlement updates. Check [fees by route](https://www.bitpont.com/fees/) before you transact.
 
 ## Try Bitpont
 
-No API key or wallet needed. [Open live GMX markets](https://www.bitpont.com/api/v1/read/gmx.markets) or choose a walkthrough.
+Start without an API key or wallet. [Review a SOL to USDC quote](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=route-benchmark), [open live GMX markets](https://www.bitpont.com/api/v1/read/gmx.markets) or choose a walkthrough.
 
 <details>
 <summary><strong>Read market data with curl</strong></summary>
@@ -118,5 +131,5 @@ Review [risks](https://www.bitpont.com/risks/) before using a wallet. Keep keys,
   <a href="https://www.bitpont.com/">bitpont.com</a> ·
   <a href="https://x.com/bitpont">X</a> ·
   <a href="https://t.me/bitpont">Community</a> ·
-  <a href="https://www.bitpont.com/business/">For business</a>
+  <a href="https://www.bitpont.com/business/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=partners">For business</a>
 </p>

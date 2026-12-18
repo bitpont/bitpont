@@ -29,7 +29,7 @@ jobs:
             echo '| Project | Latest release | Commits since release | Main checks |'
             echo '| --- | --- | ---: | --- |'
           } >> "$GITHUB_STEP_SUMMARY"
-          for project in sandbox sdk-js sdk-python mcp-server examples agent-skills hummingbot-quote-comparison; do
+          for project in sandbox sdk-js sdk-python mcp-server examples agent-skills hummingbot-quote-comparison fill-check bridge-monitor transaction-recovery route-benchmark agent-benchmark token-identity defi-datasets; do
             repo="bitpont/$project"
             url="https://github.com/$repo"
             tag="$(gh api "repos/$repo/releases/latest" --jq .tag_name)"
