@@ -37,6 +37,49 @@ Use `observedAt` to judge freshness. `cachedAt`, when present, records when Bitp
 
 See [public access and limits](https://www.bitpont.com/developers/free-access/) and [response states](https://www.bitpont.com/developers/errors/).
 
+<details>
+<summary>Use a Pipedream workflow to save a GMX snapshot without rounding</summary>
+
+Add a [Node.js step](https://pipedream.com/docs/workflows/building-workflows/code/nodejs) named `gmx` after a schedule trigger. Paste the following code and test the step once. It makes one public request and returns available markets with their raw open-interest values.
+
+```js
+export default defineComponent({
+  async run() {
+    const response = await fetch("https://www.bitpont.com/api/v1/read/gmx.markets", {
+      signal: AbortSignal.timeout(15000)
+    });
+    if (response.status === 429) {
+      const wait = response.headers.get("Retry-After") ?? "unspecified";
+      throw new Error("Rate limited. Retry-After: " + wait);
+    }
+    if (!response.ok) throw new Error("HTTP " + response.status);
+
+    const { state, observedAt, data } = await response.json();
+    if (state !== "available" || !Number.isSafeInteger(observedAt) ||
+        !data?.network || !Array.isArray(data.markets)) {
+      throw new Error("No usable GMX snapshot. State: " + state);
+    }
+    const rows = data.markets.filter(m => m.available === true).map(m => {
+      const amounts = [m.longInterest, m.shortInterest];
+      if (!m.address || !amounts.every(v => typeof v === "string" && /^\d+$/.test(v))) {
+        throw new Error("Missing market address or invalid open interest");
+      }
+      return {
+        network: data.network, address: m.address, symbol: m.symbol,
+        longInterest: m.longInterest, shortInterest: m.shortInterest
+      };
+    });
+    return { observedAt, rows };
+  }
+});
+```
+
+Read `steps.gmx.$return_value.rows` in the next step. For each row, use the network, address and the snapshot’s `observedAt` as a unique key. Store both interest fields as text. Converting a 37-digit integer to a JavaScript `Number` can silently change its last digits.
+
+A partial or stale snapshot stops the step. An empty `rows` array means no markets passed the availability check. Keep the last good snapshot and its timestamp in either case. On HTTP 429, respect `Retry-After` before running again.
+
+</details>
+
 ### Inspect bridge tools with MCP
 
 Connect an MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` in the default catalog. Look for `bitpont_searchTools` and `bitpont_getTool`.
