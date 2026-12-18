@@ -7,20 +7,24 @@ Both examples work without an API key. They stop before transaction preparation 
 ### Read the GMX market list
 
 ```sh
-curl -fsS https://www.bitpont.com/api/v1/read/gmx.markets
+curl -fsS -D - https://www.bitpont.com/api/v1/read/gmx.markets
 ```
 
-Check `state` before using the response. For an available result, read `data.network` and inspect `data.markets`. Each market includes a symbol and token addresses. Use the addresses and network to distinguish markets that share a symbol.
+The command prints the HTTP status and headers above the JSON response. If you see `429`, wait for the interval in `Retry-After` before trying again.
 
-Use `observedAt` for the source observation time. A later `servedAt` can reflect a cached response. Label partial or stale data and keep missing values distinct from zero. On HTTP 429, wait for the interval in `Retry-After` before retrying. See [public access and limits](https://www.bitpont.com/developers/free-access/) and [response states](https://www.bitpont.com/developers/errors/).
+On HTTP 200, check `state`. When it is `available`, look for `data.network` and `data.markets`. For example, an Arbitrum market can have the symbol `ETH/USD [WETH-USDC]`. Use the network and market `address` to distinguish markets that share a symbol.
+
+Use `observedAt` to judge freshness. `cachedAt`, when present, records when Bitpont cached the result. `servedAt` records when Bitpont sent the response. Label `partial` or `stale` results and keep missing values distinct from zero.
+
+See [public access and limits](https://www.bitpont.com/developers/free-access/) and [response states](https://www.bitpont.com/developers/errors/).
 
 ### Inspect bridge tools with MCP
 
 Connect a remote MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` and look for the discovery tools.
 
-1. Call `bitpont_searchTools` with `{"query":"bridge"}`.
-2. Take an exact tool name from the results and inspect it with `bitpont_getTool`.
-3. Check its required inputs and permissions. Stop before calling `bitpont_callTool`.
+1. Call `bitpont_searchTools` with `{"query":"bridge quote"}`.
+2. Pass an exact result name to `bitpont_getTool`. For example, if the results include `bitpont_bridgeQuote`, use `{"name":"bitpont_bridgeQuote"}`.
+3. Inspect `inputSchema.required`, `scope` and `publicAccess`. For `bitpont_bridgeQuote`, the required inputs include `sourceChain` and `destinationChain`. Stop before calling `bitpont_callTool`.
 
 This check shows what the server offers. A live route still needs a fresh quote, and transactions require wallet authorization.
 

@@ -1,19 +1,18 @@
 # Bitpont
 
 <p align="center">
-  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bitpont-banner.svg" alt="Bitpont. Onchain finance. On your terms." width="100%" /></a> 
+  <a href="https://www.bitpont.com/"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/bitpont-banner.svg" alt="Bitpont. Onchain finance. On your terms." width="100%" /></a>
 </p>
 
 <p align="center">
   <a href="https://www.bitpont.com/"><strong>Open Bitpont</strong></a> ·
+  <a href="docs/DEVELOPERS.md#try-bitpont-without-a-wallet">Try the API</a> ·
   <a href="https://www.bitpont.com/developers/">Developers</a> ·
   <a href="https://www.bitpont.com/business/">For business</a> ·
   <a href="https://www.bitpont.com/help/">Help centre</a>
 </p>
 
-**Trade. Borrow. Earn. Connect.**
-
-Bitpont brings crypto trading and onchain finance into one connected platform. Discover markets, move assets across networks, manage supported positions and prepare your next action with the wallets you control.
+Use Bitpont to swap tokens, bridge assets across networks, trade perpetuals and track positions across your wallets.
 
 ## Explore Bitpont
 
@@ -41,15 +40,16 @@ Available actions depend on the network, asset, market and connected wallet. Che
 
 ## For developers and partners
 
-[Try a public market request or inspect an MCP tool](docs/DEVELOPERS.md#try-bitpont-without-a-wallet) without an API key or a connected wallet.
+[Read GMX markets or inspect a bridge tool](docs/DEVELOPERS.md#try-bitpont-without-a-wallet) without an API key or a connected wallet.
 
 - [Connect an AI agent](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP or local stdio.
-- [Explore free market data](https://www.bitpont.com/developers/free-access/) and check request limits.
-- **Developers:** [integration starting points](docs/DEVELOPERS.md), [quickstart](https://www.bitpont.com/developers/quickstart/) and [API reference](https://www.bitpont.com/developers/api-reference/).
-- **Businesses:** [partnership guide](docs/PARTNERSHIPS.md) for wallets, portfolio applications, trading products and publishers.
-- **Community:** suggest a product improvement or report a documentation correction using this repository's issue forms.
+- [Compare SOL quotes with a Hummingbot order book](https://github.com/bitpont/hummingbot-quote-comparison#try-it-in-a-minute) using an offline Python replay.
+- Check [free access and rate limits](https://www.bitpont.com/developers/free-access/), follow the [SDK quickstart](https://www.bitpont.com/developers/quickstart/) or browse the [API reference](https://www.bitpont.com/developers/api-reference/).
+- [Plan a partnership](docs/PARTNERSHIPS.md) for a wallet, portfolio app, trading product or publication.
 
 ## Support and security
+
+[Suggest a feature or report a documentation problem](https://github.com/bitpont/bitpont/issues/new/choose) using the public issue forms.
 
 [Product support](SUPPORT.md) · [Private security reporting](SECURITY.md) · [Contributing to this profile](CONTRIBUTING.md)
 
