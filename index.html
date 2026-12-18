@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bitpont · Swap and bridge demos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2fcfa;background:radial-gradient(ellipse at 87% 0%,#123b35,transparent 58%),#071619;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{width:min(1100px,92%);margin:auto}header,.logo,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:27px 0;border-bottom:1px solid #264547}.logo{font-size:27px;letter-spacing:-1px;font-weight:800}.logo svg{width:37px}
+a{color:#8deecd;text-underline-offset:4px}a:hover{color:white}a:focus-visible{outline:2px solid #91f8d7;outline-offset:6px}
+h1{font-size:clamp(38px,6.6vw,80px);letter-spacing:-.055em;line-height:1.04;margin:58px 0 18px}
+p{color:#bad1d1;max-width:62ch;margin:0}h1 span,.meta,.num{color:#82efca}.intro{font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:40px 0}
+section{padding:24px;border:1px solid #294c4e;border-radius:20px;background:#102629;display:flex;flex-direction:column;min-width:0}
+.meta{font:600 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}h2{font-size:26px;letter-spacing:-.04em;margin:19px 0 8px}
+.metric{padding:22px 0;margin-top:auto}.num{font-size:clamp(28px,3vw,39px);line-height:1.2;font-weight:700;letter-spacing:-1px;display:block;font-variant-numeric:tabular-nums}section:nth-child(2) .num{color:#ffcb9c}
+.btn{display:block;color:#06241e;background:#85e7c6;padding:11px 15px;border-radius:9px;font-weight:750;text-decoration:none;text-align:center;margin:8px 0 16px}.btn:hover{background:#a5ffde;color:#06241e}
+small{font-size:14px;color:#b1ccce}section>a:last-child{text-align:center;font-size:14px}
+footer{padding:24px 0 36px;border-top:1px solid #264547;font-size:14px}
+@media(max-width:850px){.cards{grid-template-columns:1fr;margin:26px 0}main{max-width:580px}h1{margin-top:32px}.intro{font-size:16px}h2{margin-top:9px}.metric{padding:14px 0}section{padding:19px}}
+</style></head>
+<body><main><header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#80e5c3"/><path d="M13 10v28h13c8 0 12-10 5-15 4-5 0-13-7-13h-3v7h3a3 3 0 0 1 0 6h-4v-6h-7m7 12h6a2 2 0 0 1 0 4h-6z" fill="#102a30"/></svg> bitpont</div><a href="https://github.com/bitpont">GitHub profile ↗</a></header>
+<h1>What actually <span>settled?</span></h1><p class="intro">Explore a swap receipt, compare routes after costs or follow a bridge transfer. Try all three in your browser without a wallet, API key or installation.</p>
+<div class="cards">
+<section><div class="meta">01 <span>Historical receipts</span></div><h2>Fill Check</h2><p>Compare a reported swap with a receipt on Base or BNB Chain.</p><div class="metric"><span class="num">+0.000285</span><small>USDC above the reply</small></div><a class="btn" href="./fill-check/" aria-label="Open Fill Check demo">Open demo →</a><a href="https://github.com/bitpont/fill-check">Source and tests ↗</a></section>
+<section><div class="meta">02 <span>Simulation</span></div><h2>Route Benchmark</h2><p>Change one route’s costs and see when the better quote delivers less.</p><div class="metric"><span class="num">−0.13</span><small>net difference in round 1</small></div><a class="btn" href="./route-benchmark/" aria-label="Open Route Benchmark demo">Open demo →</a><a href="https://github.com/bitpont/route-benchmark">Source and tests ↗</a></section>
+<section><div class="meta">03 <span>Simulation</span></div><h2>Bridge Monitor</h2><p>Move through a transfer timeline to see a delay, a partial credit or a refund.</p><div class="metric"><span class="num">60 / 99</span><small>tokens delivered / minimum</small></div><a class="btn" href="./bridge-monitor/" aria-label="Open Bridge Monitor demo">Open demo →</a><a href="https://github.com/bitpont/bridge-monitor">Source and tests ↗</a></section>
+</div><footer><p>The demos calculate locally. Only use public or synthetic inputs. Never paste keys or seed phrases. No transactions are submitted.</p><a href="https://github.com/bitpont/defi-datasets">Reproduce both receipts ↗</a></footer></main></body></html>
