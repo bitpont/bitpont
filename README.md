@@ -74,7 +74,7 @@ In private chat, use `/find base USDC` to look up contracts, `/saved` to refresh
 <details>
 <summary><strong>Wallet links and QR codes</strong></summary>
 
-- **Solana** &nbsp; [SOL to USDC](https://www.bitpont.com/swap/sol/usdc/) · [Open in Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont)
+- **Solana** &nbsp; [SOL to USDC](https://www.bitpont.com/swap/sol/usdc/) · [Open in Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont) · [Open in Backpack](https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dbackpack?ref=https%3A%2F%2Fgithub.com%2Fbitpont)
 - **Ethereum** &nbsp; [ETH to USDC](https://www.bitpont.com/swap/ethereum/eth/usdc/) · [Open in MetaMask](https://link.metamask.io/dapp/www.bitpont.com/swap/ethereum/eth/usdc/)
 - **Sui** &nbsp; [SUI to USDC](https://www.bitpont.com/swap/sui/sui/usdc/) · [Open in Nightly](https://nightly.app/v1?network=sui&cluster=mainnet&url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsui%2Fsui%2Fusdc%2F)
 
