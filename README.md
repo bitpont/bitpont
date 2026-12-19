@@ -249,14 +249,15 @@ Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a
 | :--- | :--- |
 | [JavaScript & TypeScript](https://github.com/bitpont/sdk-js) · [Python](https://github.com/bitpont/sdk-python) | Build a market browser using public data and precise asset identifiers. |
 | [Widget Studio](https://www.bitpont.com/developers/widgets/) · [Partner Kit setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) | Preview a swap or bridge. Use the widget and relay from the same build. |
-| [Hermes Agent plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) | Ask for a SOL or USDC swap estimate, see the minimum and fee, then open the pair for wallet review. |
+| [Hermes Agent plugin](https://github.com/bitpont/agent-skills/tree/main/plugins/bitpont) | Ask for a SOL or USDC swap estimate, see the minimum and fee, then open the pair for wallet review. |
 | [Connect hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Agent skills](https://github.com/bitpont/agent-skills) | Let an agent inspect bridge requirements or compare GMX open interest. |
-| [Solana starter](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#check-a-solana-swap-receipt) | Compare a USDC account balance change with the swap minimum in a new Solana app. |
+| [Swap receipt](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#check-a-solana-swap-receipt) | Compare the verified output with the minimum in Portfolio Activity. Check the fee separately. |
 | [Pipedream & CSV](https://github.com/bitpont/examples) | Schedule snapshots and preserve every digit when exporting amounts. |
 | [Hummingbot](https://github.com/bitpont/hummingbot-quote-comparison) | Compare a swap estimate with bids for 1 SOL and 10 SOL, including fees. |
-| [Token identity](https://github.com/bitpont/token-identity) | Resolve duplicate symbols by network and contract. |
-| [Transaction recovery](https://github.com/bitpont/transaction-recovery) | Reconcile an interrupted operation with the original receipt. |
-| [Agent benchmark](https://github.com/bitpont/agent-benchmark) | Test recorded agent decisions against 12 failure scenarios. |
+| [Token identity](https://www.bitpont.com/swap/networks/) | Inspect a network and match the exact token contract before reviewing a quote. |
+| [Transaction recovery](https://www.bitpont.com/developers/agent-recovery/#next-action) | Check the original operation before considering a retry. |
+| [Workflow validation](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/) | Validate proposed inputs and inspect errors without executing the plan. |
+| [Base route observations](https://www.bitpont.com/api/v1/agent/discovery/swap-observations?network=base) | Check the observation window and coverage before interpreting quote success or latency. |
 
 </details>
 

@@ -214,13 +214,7 @@ For a swap, verify the fee token and recipient. Record the received fee only if 
 
 ### Preview a swap in Hermes Agent
 
-The [Bitpont plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) checks a SOL to USDC or USDC to SOL estimate without access to a wallet. Review the [code and network permissions](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont#network-and-permissions), then install the exact revision in [v0.2.0](https://github.com/bitpont/agent-skills/releases/tag/v0.2.0).
-
-```sh
-hermes plugins install "bitpont/agent-skills#plugins/bitpont" --ref 5ce8d78c1a5b8037afbd5db7c38427cbc7692638
-```
-
-This installs directly from Bitpont. Review the source prompt, enable the plugin if desired and start a new chat.
+Review the [current Bitpont plugin](https://github.com/bitpont/agent-skills/tree/main/plugins/bitpont) and its [network permissions](https://github.com/bitpont/agent-skills/tree/main/plugins/bitpont#network-and-permissions). Follow the install instructions for the revision you reviewed. Enable the plugin if desired and start a new chat.
 
 > Quote 10 USDC to SOL using Bitpont. Show the estimated output, minimum, fee source and review link.
 
@@ -247,24 +241,17 @@ The input uses lamports. `10000000` is 0.01 SOL and `50` basis points is 0.5% sl
 - Divide `data.outAmount` and `data.minOut` by 1,000,000 to display USDC. The first is an estimate. The second is the minimum for that quote.
 - Read `data.fee.mint` before converting `data.fee.amount`. Check `data.fee.side`, `data.fee.amountSource` and `data.feeReady` against the [fee guide](https://www.bitpont.com/fees/). A missing amount is unknown. A ready collection account cannot prove settlement.
 
-[Compare the same inputs over hosted MCP](MARKETS.md#sol-swap) or [review the public request fields](https://www.bitpont.com/help/ai-agents/swaps-and-limit-orders/#field-example). Two estimates requested at different times can differ. For an optional offline comparison, see [Route Benchmark](https://github.com/bitpont/route-benchmark).
+[Compare the same inputs over hosted MCP](MARKETS.md#sol-swap) or [review the public request fields](https://www.bitpont.com/help/ai-agents/swaps-and-limit-orders/#field-example). Two estimates requested at different times can differ. For a public sample, inspect [Base route observations](https://www.bitpont.com/api/v1/agent/discovery/swap-observations?network=base). Check the observation window and `coverage`. Zero attempts give no success rate. Missing settlement coverage leaves delivered amounts and fee collection unknown.
 
 For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
 
 ### Check a Solana swap receipt
 
-What arrived if an account started with 2.50 USDC and ended with 102.25 USDC? The [Bitpont Solana starter](https://github.com/bitpont/examples/tree/v0.2.0/solana-swap-receipt) compares the **99.75 USDC change** with both the 100 USDC estimate and the 99.50 USDC minimum. It matches one existing SPL token account and uses base units to preserve precision.
+Open [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) in the original Bitpont workspace. In **Trade receipt**, enter the execution ID for the Jupiter swap and choose **Check receipt**. If the response was interrupted, use the [recovery guide](https://www.bitpont.com/developers/agent-recovery/#next-action) before considering another submission.
 
-Use Node.js 24 and npm. The first command downloads an external template from Bitpont. The demo and nine tests run offline.
+Match the transaction, wallet and token accounts to the reviewed order. Check finality and compare attributable `actualOutput` with `minimumOutput` in the same token’s base units. A balance change can include other movements. Leave missing output unknown.
 
-```sh
-npx create-solana-dapp@4.8.5 swap-check --template "gh:bitpont/examples/solana-swap-receipt#f18f1549f8bf5b7277950301d64b32bf3ccb1313" --skip-git --skip-install --skip-init
-cd swap-check
-node index.js
-node --test
-```
-
-For a separate public estimate of 1 SOL to USDC, run `node index.js --quote`. This contacts Bitpont once. Keep the synthetic receipt separate from that live estimate. The starter cannot sign or submit a transaction.
+Inspect `bitpont_swapReceipt` using `bitpont_getTool` before using an authorized client. Keep identifiers, workspace secrets and receipts out of public prompts. Follow the [verification guide](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/) to check the fee recipient, token, verified status and received amount separately.
 
 ## Start with one user outcome
 
@@ -300,7 +287,7 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 
 [Compare a live swap](https://www.bitpont.com/swap/sol/usdc/) or [track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) on Bitpont.com. To send users to an exact market from a website, copy the pair URL, such as [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/). Keep amounts, wallet addresses and private workspace identifiers out of that link.
 
-[Check an execution receipt](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) or [review a direct bridge transfer](https://www.bitpont.com/help/ai-agents/cross-chain-bridge/). For a hypothetical cost comparison, use [Route Benchmark](https://bitpont.github.io/bitpont/route-benchmark/) with public or synthetic figures only.
+[Check an execution receipt](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) or [review a direct bridge transfer](https://www.bitpont.com/help/ai-agents/cross-chain-bridge/). For a public coverage check, inspect `bitpont_swapRouteObservations` with `bitpont_getTool`. Aggregate statistics cannot verify an individual trade.
 
 <a name="run-a-project-locally"></a>
 
@@ -313,13 +300,13 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 | Embed a swap or bridge on a website | [Try Widget Studio on Bitpont.com](https://www.bitpont.com/developers/widgets/) · [Widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) · [Reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
 | Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
 | Inspect a tool's access requirements | [Check a tool on Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) · [Hosted MCP setup](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) |
-| Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
+| Compare a verified output with the swap minimum | [Solana receipt](#check-a-solana-swap-receipt) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
 | Compare reported and received swap amounts | [Hosted receipt guide](https://github.com/bitpont/fill-check) · [Check a receipt](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) |
-| Resolve ambiguous token symbols | [Token Identity](https://github.com/bitpont/token-identity) |
-| Compare quotes with verified settlements | [Route Benchmark](https://github.com/bitpont/route-benchmark) |
+| Resolve ambiguous token symbols | [Bitpont network catalogue](https://www.bitpont.com/swap/networks/) |
+| Check a quote against the original execution | [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) |
 | Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) · [Recover an operation](https://www.bitpont.com/developers/agent-recovery/#next-action) |
-| Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
+| Check proposed inputs without executing the plan | [Workflow validation](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/) |
 
 Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for client setup. Keep sandbox checks separate from live operations. A test result cannot authorize a trade or prove fee collection.
