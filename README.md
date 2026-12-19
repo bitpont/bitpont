@@ -26,6 +26,15 @@ https://www.bitpont.com/api/v1/mcp
 
 Keep tool approvals enabled. Compare the returned path with the [browser result](https://www.bitpont.com/help/ai-agents/#agent-try). The [request example](https://github.com/bitpont/mcp-server#try-a-read-only-request) shows the exact arguments.
 
+**Using Gemini CLI?** If you already configured Bitpont, keep your existing connection. Otherwise, review the [connection settings](gemini-extension.json) and install the extension from this public profile.
+
+```sh
+gemini extensions install https://github.com/bitpont/bitpont
+gemini extensions list
+```
+
+Restart Gemini CLI and run `/mcp` to check the connection. Try the Base lookup above and compare the result with [Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try). The extension connects directly to Bitpont.com. It runs no local server and grants no automatic tool approvals. Review each tool call and keep wallet secrets out of prompts. To remove the extension, run `gemini extensions uninstall bitpont`.
+
 **Read market data.** [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
 
 ```sh

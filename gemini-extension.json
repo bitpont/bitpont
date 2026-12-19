@@ -1,0 +1,10 @@
+{
+  "name": "bitpont",
+  "version": "1.0.0",
+  "description": "Connect to Bitpont.com to look up token pairs, inspect bridge routes and request swap quotes over hosted MCP.",
+  "mcpServers": {
+    "bitpont": {
+      "httpUrl": "https://www.bitpont.com/api/v1/mcp"
+    }
+  }
+}
