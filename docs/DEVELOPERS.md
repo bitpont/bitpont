@@ -197,7 +197,20 @@ To list bridge operations, connect to `https://www.bitpont.com/api/v1/mcp?produc
 1. Request a fresh quote through the [Bitpont API](https://www.bitpont.com/developers/api-reference/) or [hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). Use the [terms for the selected route](https://www.bitpont.com/fees/). Fee rates and the asset charged can vary by product, network and provider.
 2. Show the minimum received, any Bitpont fee and separate network or provider costs. A direct deBridge quote already includes the Bitpont fee in its output estimate. Subtracting the fee again would count it twice.
 3. Compare the prepared action with the quote before asking the wallet owner to sign. If the quote expires, required fee details are missing, or the route, recipient or fees change, stop and review a fresh quote.
-4. After submission, [check the original receipt](https://www.bitpont.com/developers/agent-recovery/). For Jupiter and fee-bearing KyberSwap receipts, use `fee.receivedAmount` only when `fee.state` is `verified`. For bridges, verify destination delivery separately.
+4. After submission, [recover the original execution](https://www.bitpont.com/developers/agent-recovery/). Check the actual outcome and fee separately.
+
+### Check the original execution on Bitpont
+
+Use `bitpont_getTool` to inspect the specific capability first. Keep approvals enabled for `bitpont_callTool`. Use a trusted client in the original workspace for private lookups. Keep workspace credentials out of prompts and URLs.
+
+| Task | On Bitpont.com | Hosted MCP |
+| --- | --- | --- |
+| Check a proposed workflow | [Validate inputs](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/) | Inspect `bitpont_checkWorkflow`. Require `executed: false` and check each step. |
+| Read an execution receipt | [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) | Use `bitpont_tradeReceipt` with the original execution ID. |
+| Check a Jupiter or fee-bearing KyberSwap fill | [Verify the swap receipt](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/) | Use `bitpont_swapReceipt`. Compare attributable `actualOutput` and `minimumOutput` in the same asset and units. |
+| Track a direct deBridge transfer | [Bridge activity](https://www.bitpont.com/bridge/#bridgeHistory) | Use `bitpont_bridgeStatus` for the original order and source transaction. Check fee progress separately with `bitpont_bridgeFeeFollow`. |
+
+For a swap, verify the fee token and recipient. Record the received fee only if `fee.state` is `verified` and `fee.receivedAmount` is present. For bridges, destination delivery can precede fee collection. If evidence is missing, keep the status unresolved and refresh the original receipt.
 
 ### Preview a swap in Hermes Agent
 
@@ -287,7 +300,7 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 
 [Compare a live swap](https://www.bitpont.com/swap/sol/usdc/) or [track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) on Bitpont.com. To send users to an exact market from a website, copy the pair URL, such as [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/). Keep amounts, wallet addresses and private workspace identifiers out of that link.
 
-[Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
+[Check an execution receipt](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) or [review a direct bridge transfer](https://www.bitpont.com/help/ai-agents/cross-chain-bridge/). For a hypothetical cost comparison, use [Route Benchmark](https://bitpont.github.io/bitpont/route-benchmark/) with public or synthetic figures only.
 
 <a name="run-a-project-locally"></a>
 
@@ -303,10 +316,10 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 | Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
-| Compare reported and received swap amounts | [Fill Check](https://github.com/bitpont/fill-check) and [two historical receipts](https://github.com/bitpont/defi-datasets) |
+| Compare reported and received swap amounts | [Hosted receipt guide](https://github.com/bitpont/fill-check) · [Check a receipt](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) |
 | Resolve ambiguous token symbols | [Token Identity](https://github.com/bitpont/token-identity) |
 | Compare quotes with verified settlements | [Route Benchmark](https://github.com/bitpont/route-benchmark) |
-| Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) and [Transaction Recovery](https://github.com/bitpont/transaction-recovery) |
+| Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) · [Recover an operation](https://www.bitpont.com/developers/agent-recovery/#next-action) |
 | Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
 
 Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for client setup. Keep sandbox checks separate from live operations. A test result cannot authorize a trade or prove fee collection.

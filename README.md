@@ -132,7 +132,9 @@ In [Earn](https://www.bitpont.com/earn/explore/), select **Base** and search for
 <details>
 <summary><strong>Track transfers and positions</strong></summary>
 
-[Track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) or [look up the original operation](https://www.bitpont.com/developers/agent-recovery/#next-action) before trying again. For Jupiter and KyberSwap, [compare the receipt with the quote](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). A confirmed source transaction alone does not establish delivery on another network.
+[Track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) in the browser you used to bridge. Choose **Check status** and confirm destination delivery. If a submission timed out, [recover the original operation](https://www.bitpont.com/developers/agent-recovery/#next-action) before trying again.
+
+For an agent swap, open [Trade receipt in Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) in the original workspace. Enter the execution ID and select **Check receipt**. For Jupiter and fee-bearing KyberSwap, [compare the wallet output, minimum and verified fee](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). Keep unknown amounts separate from zero.
 
 [View Earn positions](https://www.bitpont.com/portfolio/earn/) · [Move a portfolio across networks](https://www.bitpont.com/migrate/) · [Troubleshoot a transaction](https://www.bitpont.com/help/transactions/)
 
@@ -228,7 +230,9 @@ Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` an
 
 [Run in the browser](https://www.bitpont.com/help/ai-agents/#agent-try) · [Check a SOL quote with curl](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-a-swap-quote-and-its-fee)
 
-[Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/) · [Local Node.js sandbox](https://www.bitpont.com/developers/quickstart/#sandbox)
+[Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/) · [Validate a workflow on Bitpont.com](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/)
+
+Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a proposed SOL swap or USDC bridge without running either action. Inspect `bitpont_checkWorkflow` with `bitpont_getTool` before using it. A successful input check provides no quote, authorization or settlement evidence.
 
 ## Build with Bitpont
 
@@ -244,7 +248,7 @@ Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` an
 | Start with | What you can build |
 | :--- | :--- |
 | [JavaScript & TypeScript](https://github.com/bitpont/sdk-js) · [Python](https://github.com/bitpont/sdk-python) | Build a market browser using public data and precise asset identifiers. |
-| [Partner Kit](https://github.com/bitpont/integrations/releases/latest) · [Integration guide](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) | Integrate swap and bridge widgets with your application. |
+| [Widget Studio](https://www.bitpont.com/developers/widgets/) · [Partner Kit setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) | Preview a swap or bridge. Use the widget and relay from the same build. |
 | [Hermes Agent plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) | Ask for a SOL or USDC swap estimate, see the minimum and fee, then open the pair for wallet review. |
 | [Connect hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Agent skills](https://github.com/bitpont/agent-skills) | Let an agent inspect bridge requirements or compare GMX open interest. |
 | [Solana starter](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#check-a-solana-swap-receipt) | Compare a USDC account balance change with the swap minimum in a new Solana app. |
