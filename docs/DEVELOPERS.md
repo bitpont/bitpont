@@ -1,75 +1,16 @@
 # Bitpont for developers
 
-## Try an example in your browser
-
-[Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
-
-## Run a project locally
-
-| Goal | Start here |
-| --- | --- |
-| Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
-| Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
-| Embed a swap or bridge on a website | [Partner Kit](https://github.com/bitpont/integrations/releases/latest), [widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) and [reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
-| Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
-| Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
-| Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
-| Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
-| Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
-| Compare reported and received swap amounts | [Fill Check](https://github.com/bitpont/fill-check) and [two historical receipts](https://github.com/bitpont/defi-datasets) |
-| Resolve ambiguous token symbols | [Token Identity](https://github.com/bitpont/token-identity) |
-| Compare quotes with verified settlements | [Route Benchmark](https://github.com/bitpont/route-benchmark) |
-| Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) and [Transaction Recovery](https://github.com/bitpont/transaction-recovery) |
-| Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
-
-Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
-
 ## Try Bitpont without a wallet
 
-[Preview a swap in Hermes](#preview-a-swap-in-hermes-agent), [inspect a live quote](#inspect-a-swap-quote-and-its-fee), [read market data](#read-the-gmx-market-list) or [inspect a bridge tool](#inspect-bridge-tools-with-mcp). Each example works without an API key and stops before transaction preparation.
+Choose a task on [Bitpont.com](https://www.bitpont.com/). You can try these three paths without installing a package or creating an API key.
 
-### Preview a swap in Hermes Agent
+| Task | Start here | What to check |
+| --- | --- | --- |
+| Preview a swap | [SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/) | Enter an amount to see estimated output, the minimum and fees. |
+| Read market data | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the response state, observation time and market addresses. |
+| Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/developers/agent-connections/) | Inspect the required inputs for a bridge quote before calling any action. |
 
-The [Bitpont plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) checks a SOL to USDC or USDC to SOL estimate without access to a wallet. Review the [code and network permissions](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont#network-and-permissions), then install the exact revision in [v0.2.0](https://github.com/bitpont/agent-skills/releases/tag/v0.2.0).
-
-```sh
-hermes plugins install "bitpont/agent-skills#plugins/bitpont" --ref 5ce8d78c1a5b8037afbd5db7c38427cbc7692638
-```
-
-This installs directly from Bitpont. Review the source prompt, enable the plugin if desired and start a new chat.
-
-> Quote 10 USDC to SOL using Bitpont. Show the estimated output, minimum, fee source and review link.
-
-The request shares the token pair, amount and 50 basis point slippage setting with Bitpont. The link opens the pair only. Re-enter the amount and review a fresh quote and [fees](https://www.bitpont.com/fees/) before any wallet approval. The plugin cannot sign or submit a transaction.
-
-### Inspect a swap quote and its fee
-
-With Node.js 24 or later, request one estimate for 1 SOL to USDC with a 50 basis point slippage setting.
-
-```sh
-git clone https://github.com/bitpont/route-benchmark.git
-cd route-benchmark
-node examples/bitpont.mjs --live
-```
-
-Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
-
-For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
-
-### Check a Solana swap receipt
-
-What arrived if an account started with 2.50 USDC and ended with 102.25 USDC? The [Bitpont Solana starter](https://github.com/bitpont/examples/tree/v0.2.0/solana-swap-receipt) compares the **99.75 USDC change** with both the 100 USDC estimate and the 99.50 USDC minimum. It matches one existing SPL token account and uses base units to preserve precision.
-
-Use Node.js 24 and npm. The first command downloads an external template from Bitpont. The demo and nine tests run offline.
-
-```sh
-npx create-solana-dapp@4.8.5 swap-check --template "gh:bitpont/examples/solana-swap-receipt#f18f1549f8bf5b7277950301d64b32bf3ccb1313" --skip-git --skip-install --skip-init
-cd swap-check
-node index.js
-node --test
-```
-
-For a separate public estimate of 1 SOL to USDC, run `node index.js --quote`. This contacts Bitpont once. Keep the synthetic receipt separate from that live estimate. The starter cannot sign or submit a transaction.
+For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
 
 ### Read the GMX market list
 
@@ -189,6 +130,51 @@ Stop here. These calls only retrieve metadata. They do not request a quote or ca
 
 See the [client setup guide](https://www.bitpont.com/developers/agent-connections/) for local stdio and product-specific catalogs.
 
+## Work with quotes and receipts
+
+### Preview a swap in Hermes Agent
+
+The [Bitpont plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) checks a SOL to USDC or USDC to SOL estimate without access to a wallet. Review the [code and network permissions](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont#network-and-permissions), then install the exact revision in [v0.2.0](https://github.com/bitpont/agent-skills/releases/tag/v0.2.0).
+
+```sh
+hermes plugins install "bitpont/agent-skills#plugins/bitpont" --ref 5ce8d78c1a5b8037afbd5db7c38427cbc7692638
+```
+
+This installs directly from Bitpont. Review the source prompt, enable the plugin if desired and start a new chat.
+
+> Quote 10 USDC to SOL using Bitpont. Show the estimated output, minimum, fee source and review link.
+
+The request shares the token pair, amount and 50 basis point slippage setting with Bitpont. The link opens the pair only. Re-enter the amount and review a fresh quote and [fees](https://www.bitpont.com/fees/) before any wallet approval. The plugin cannot sign or submit a transaction.
+
+### Inspect a swap quote and its fee
+
+With Node.js 24 or later, request one estimate for 1 SOL to USDC with a 50 basis point slippage setting.
+
+```sh
+git clone https://github.com/bitpont/route-benchmark.git
+cd route-benchmark
+node examples/bitpont.mjs --live
+```
+
+Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
+
+For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
+
+### Check a Solana swap receipt
+
+What arrived if an account started with 2.50 USDC and ended with 102.25 USDC? The [Bitpont Solana starter](https://github.com/bitpont/examples/tree/v0.2.0/solana-swap-receipt) compares the **99.75 USDC change** with both the 100 USDC estimate and the 99.50 USDC minimum. It matches one existing SPL token account and uses base units to preserve precision.
+
+Use Node.js 24 and npm. The first command downloads an external template from Bitpont. The demo and nine tests run offline.
+
+```sh
+npx create-solana-dapp@4.8.5 swap-check --template "gh:bitpont/examples/solana-swap-receipt#f18f1549f8bf5b7277950301d64b32bf3ccb1313" --skip-git --skip-install --skip-init
+cd swap-check
+node index.js
+node --test
+```
+
+For a separate public estimate of 1 SOL to USDC, run `node index.js --quote`. This contacts Bitpont once. Keep the synthetic receipt separate from that live estimate. The starter cannot sign or submit a transaction.
+
 ## Start with one user outcome
 
 | Integration goal | Official starting point |
@@ -218,3 +204,27 @@ Store partner credentials on your server, restrict them to the required scope an
 Use the official reference for access conditions and current limits. This repository does not distribute the application implementation, internal adapters or operational configuration.
 
 For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documentation correction, use the repository's documentation issue form. Report sensitive findings through [Security](../SECURITY.md).
+
+## Try an example in your browser
+
+[Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
+
+## Run a project locally
+
+| Goal | Start here |
+| --- | --- |
+| Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
+| Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
+| Embed a swap or bridge on a website | [Partner Kit](https://github.com/bitpont/integrations/releases/latest), [widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) and [reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
+| Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
+| Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
+| Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
+| Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
+| Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
+| Compare reported and received swap amounts | [Fill Check](https://github.com/bitpont/fill-check) and [two historical receipts](https://github.com/bitpont/defi-datasets) |
+| Resolve ambiguous token symbols | [Token Identity](https://github.com/bitpont/token-identity) |
+| Compare quotes with verified settlements | [Route Benchmark](https://github.com/bitpont/route-benchmark) |
+| Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) and [Transaction Recovery](https://github.com/bitpont/transaction-recovery) |
+| Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
+
+Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
