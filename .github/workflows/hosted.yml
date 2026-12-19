@@ -1,0 +1,92 @@
+name: Check hosted Bitpont connections
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate published settings offline
+        shell: bash
+        run: |
+          python3 -I -S -B - <<'PY'
+          import base64
+          import json
+          import re
+          from pathlib import Path
+          from urllib.parse import parse_qs, unquote, urlsplit
+
+          def unique(keys):
+              values = dict(keys)
+              assert len(keys) == len(values), "Duplicate JSON property"
+              return values
+
+          def decode(raw):
+              return json.loads(raw, object_pairs_hook=unique)
+
+          def read(name):
+              file = Path(name)
+              assert file.is_file() and not file.is_symlink(), name
+              return file.read_text(encoding="utf-8")
+
+          api = "https://www.bitpont.com/api/v1"
+          endpoint = api + "/mcp"
+          extension = decode(read("gemini-extension.json"))
+          assert set(extension) == {"name", "version", "description", "mcpServers"}
+          assert extension["name"] == "bitpont"
+          assert extension["mcpServers"] == {"bitpont": {"httpUrl": endpoint}}
+
+          profile = read("README.md")
+          guide = read("docs/DEVELOPERS.md")
+          for doc in (profile, guide):
+              assert "https://www.bitpont.com/fees/" in doc
+              assert "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/" in doc
+              assert not re.search(r"BITPONT_API_BASE|bitpont-agent-mcp|#local-compatibility|localhost|127\.0\.0\.1", doc)
+              for url in re.findall(r"https?://[^\s\x60<>\"()]+/api/v1/mcp[^\s\x60<>\"()]*", doc):
+                  assert url in {endpoint, endpoint + "?product=bridge"}, url
+          assert "\n" + endpoint + "\n" in profile
+          assert "### Check fees before wallet approval" in guide
+          assert [line.strip() for line in profile.splitlines() if re.search(r"\bmcp add\b", line)] == [
+              "codex mcp add bitpont --url " + endpoint,
+              "claude mcp add --transport http --scope local bitpont " + endpoint,
+              "agy mcp add --type http bitpont " + endpoint,
+          ]
+
+          # Review the settings inside both install links, including encoded parameters.
+          def install(base, keys):
+              href, = [v for v in re.findall(r"\]\(([^)]+)\)", profile) if v.partition("?")[0] == base]
+              parts = urlsplit(href)
+              fields = parse_qs(parts.query, strict_parsing=True, keep_blank_values=True)
+              assert not parts.fragment and set(fields) == set(keys)
+              assert all(len(v) == 1 for v in fields.values())
+              return {k: v[0] for k, v in fields.items()}
+
+          target = install("https://vscode.dev/redirect", ["url"])["url"]
+          prefix = "vscode:mcp/install?"
+          assert target.startswith(prefix)
+          assert decode(unquote(target[len(prefix):])) == {"type": "http", "name": "bitpont", "url": endpoint}
+          cursor = install("https://cursor.com/install-mcp", ["name", "config"])
+          assert cursor["name"] == "bitpont"
+          assert decode(base64.b64decode(cursor["config"], validate=True)) == {"url": endpoint}
+
+          # Check the public, read-only GMX examples as well.
+          spec = decode(read("docs/GMX.openapi.json"))
+          assert spec["servers"] == [{"url": api}] and spec["security"] == []
+          assert list(spec["paths"]) == ["/read/gmx.markets"]
+          op = spec["paths"]["/read/gmx.markets"]
+          assert list(op) == ["get"] and not op["get"].get("parameters")
+          assert op["get"].get("security", []) == []
+          assert not {"servers", "requestBody"}.intersection(op["get"])
+          vega = decode(read("docs/GMX.vega.json"))
+          assert [d["url"] for d in vega["data"] if "url" in d] == [api + "/read/gmx.markets"]
+          print("Verified hosted Gemini, CLI, editor links, fee guidance and GMX destinations.")
+          PY

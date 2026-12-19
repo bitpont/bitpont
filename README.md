@@ -25,7 +25,7 @@
   <a href="https://www.bitpont.com/sitemap/"><strong>All products</strong></a>
 </p>
 
-Check the [fees](https://www.bitpont.com/fees/) and minimum received before signing. Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
+For swaps and bridges, check the [fees for your route](https://www.bitpont.com/fees/) and minimum received against a fresh Bitpont quote before signing. Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
 
 ## Telegram bot
 
@@ -229,7 +229,7 @@ Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` an
 <details>
 <summary><strong>SDKs, plugins and examples</strong></summary>
 
-[Developer guide](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md)
+[Developer guide](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md) · [Check fees before wallet approval](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#check-fees-before-wallet-approval)
 
 | Start with | What you can build |
 | :--- | :--- |

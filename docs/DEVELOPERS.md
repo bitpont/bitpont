@@ -186,9 +186,16 @@ Stop here. These calls only retrieve metadata. They do not request a quote or ca
 
 **Using a browser?** Open the [bridge tools demo](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. This separate REST search shows up to five matches. Compare `mcp` and `path` on the same entry in `data.items`. The specific bridge quote tool may fall outside those five results.
 
-See the [client setup guide](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) for local stdio and product-specific catalogs.
+To list bridge operations, connect to `https://www.bitpont.com/api/v1/mcp?product=bridge` over Streamable HTTP. See the [hosted MCP guide](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) for other products.
 
 ## Work with quotes and receipts
+
+### Check fees before wallet approval
+
+1. Request a fresh quote through the [Bitpont API](https://www.bitpont.com/developers/api-reference/) or [hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). Use the [terms for the selected route](https://www.bitpont.com/fees/). Fee rates and the asset charged can vary by product, network and provider.
+2. Show the minimum received, any Bitpont fee and separate network or provider costs. A direct deBridge quote already includes the Bitpont fee in its output estimate. Subtracting the fee again would count it twice.
+3. Compare the prepared action with the quote before asking the wallet owner to sign. If the quote expires, required fee details are missing, or the route, recipient or fees change, stop and review a fresh quote.
+4. After submission, [check the original receipt](https://www.bitpont.com/developers/agent-recovery/). For Jupiter and fee-bearing KyberSwap receipts, use `fee.receivedAmount` only when `fee.state` is `verified`. For bridges, verify destination delivery separately.
 
 ### Preview a swap in Hermes Agent
 
@@ -269,15 +276,17 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 
 [Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
 
-## Run a project locally
+<a name="run-a-project-locally"></a>
+
+## Test an integration
 
 | Goal | Start here |
 | --- | --- |
-| Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
+| Check client behavior before a live trade | [Bitpont Sandbox](https://github.com/bitpont/sandbox) · [Recover a live operation](https://www.bitpont.com/developers/agent-recovery/) |
 | Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
 | Embed a swap or bridge on a website | [Try Widget Studio on Bitpont.com](https://www.bitpont.com/developers/widgets/) · [Widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) · [Reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
 | Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
-| Inspect a tool's access requirements | [Check a tool on Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) · [Local adapter for stdio clients](https://github.com/bitpont/mcp-server#local-compatibility) |
+| Inspect a tool's access requirements | [Check a tool on Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) · [Hosted MCP setup](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) |
 | Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
@@ -287,4 +296,4 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 | Investigate an incomplete transfer | [Bridge Monitor](https://github.com/bitpont/bridge-monitor) and [Transaction Recovery](https://github.com/bitpont/transaction-recovery) |
 | Test how an agent handles failures | [Agent Benchmark](https://github.com/bitpont/agent-benchmark) |
 
-Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for versioned installation commands. Test with simulated inputs first. A local MCP server can still send live requests when a tool is called.
+Use the [GitHub profile](https://github.com/bitpont#try-bitpont) for client setup. Keep sandbox checks separate from live operations. A test result cannot authorize a trade or prove fee collection.
