@@ -6,27 +6,27 @@
   <strong>Check a swap, look up a market or connect an AI agent to Bitpont.</strong><br>
   <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><strong>Try SOL to USDC</strong></a> ·
   <a href="https://www.bitpont.com/developers/agent-connections/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><strong>Connect MCP</strong></a> ·
-  <a href="https://www.bitpont.com/developers/quickstart/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=api"><strong>Use the API</strong></a> ·
+  <a href="https://www.bitpont.com/help/ai-agents/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=api_try#agent-try"><strong>Run an API request</strong></a> ·
   <a href="https://www.bitpont.com/business/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=partners#partner-start"><strong>Integrate Bitpont</strong></a>
 </p>
 
 ## Try Bitpont
 
-**In your browser** · [Open SOL to USDC on Bitpont.com](https://www.bitpont.com/swap/sol/usdc/). Enter 1 SOL to check the estimated output, minimum received and fees. You can review a quote without connecting a wallet.
+**Run a live request in your browser.** [Open Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try), select **Find USDC and ETH swap pairs on Base** and click **Run example**. No install, key or wallet is needed.
 
-**With an AI agent** · In your [MCP client](https://www.bitpont.com/developers/agent-connections/), choose Streamable HTTP and paste the hosted server URL.
+Look for `/swap/base/usdc/eth/` in the response. [Open that market on Bitpont.com](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount to check the current quote, minimum received and fees. The first request only looks up the pair.
+
+**Try the same lookup with an AI agent.** In your [MCP client](https://www.bitpont.com/developers/agent-connections/), choose Streamable HTTP and paste the hosted server URL.
 
 ```text
 https://www.bitpont.com/api/v1/mcp
 ```
 
-Ask your agent to try a read-only lookup.
+> Use Bitpont’s read-only `spotPairSearch` to find USDC to ETH on Base. Show the network, both token addresses and the pair path. Stop before requesting a quote.
 
-> Search Bitpont for `bridgeQuote`. Show the required inputs and permissions for `bitpont_bridgeQuote`. Stop after reading its schema.
+Keep tool approvals enabled. [See the exact MCP request](https://github.com/bitpont/mcp-server#try-a-read-only-request) or [repeat the lookup with curl](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#look-up-a-swap-pair-on-base).
 
-Look for `sourceChain`, `from`, `destinationChain`, `to`, `amount`, `slippageBps` and the `quotes:read` permission. [Try the tool search in a browser](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) or [see client setup examples](https://www.bitpont.com/help/ai-agents/).
-
-**With the API** · [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
+**Read market data.** [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
 
 ```sh
 curl -fsS https://www.bitpont.com/api/v1/read/gmx.markets
@@ -34,7 +34,7 @@ curl -fsS https://www.bitpont.com/api/v1/read/gmx.markets
 
 Check `state` and `observedAt` first. When the result is available, look in `data.markets` for each symbol and its contract address. Use the address with `data.network` to distinguish markets that share a symbol.
 
-[API reference](https://www.bitpont.com/developers/api-reference/) · [Request limits](https://www.bitpont.com/developers/free-access/) · [Read open interest without rounding](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#read-the-gmx-market-list)
+[API quickstart](https://www.bitpont.com/developers/quickstart/) · [API reference](https://www.bitpont.com/developers/api-reference/) · [Request limits](https://www.bitpont.com/developers/free-access/) · [Read open interest without rounding](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#read-the-gmx-market-list)
 
 **Adding Bitpont to your product?** [Discuss an integration or higher limits](https://www.bitpont.com/business/?utm_source=github&utm_medium=profile&utm_campaign=api_capacity#partner-start). Include the networks, the action your users need and your expected peak requests per minute.
 

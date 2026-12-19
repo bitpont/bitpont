@@ -2,7 +2,7 @@
 
 ## Try Bitpont without a wallet
 
-Choose a task on [Bitpont.com](https://www.bitpont.com/). You can try these three paths without installing a package or creating an API key.
+[Run a public request on Bitpont.com](https://www.bitpont.com/help/ai-agents/#agent-try) or use the same inputs from your code. The examples below work without an API key or wallet.
 
 | Task | Start here | What to check |
 | --- | --- | --- |
@@ -11,6 +11,20 @@ Choose a task on [Bitpont.com](https://www.bitpont.com/). You can try these thre
 | Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/developers/agent-connections/) | Inspect the required inputs for a bridge quote before calling any action. |
 
 For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
+
+### Look up a swap pair on Base
+
+On [Try a request](https://www.bitpont.com/help/ai-agents/#agent-try), choose **Find USDC and ETH swap pairs on Base** and click **Run example**. To repeat the request in a terminal, run this command.
+
+```sh
+curl -fsS https://www.bitpont.com/api/v1/agent/research/spot-pairs \
+  -H 'Content-Type: application/json' \
+  -d '{"network":"base","from":"USDC","to":"ETH","limit":3}'
+```
+
+Check `state` before using `data.items`. Match the network, direction and token addresses. A matching item carries a relative `path`, such as `/swap/base/usdc/eth/`. A symbol can match more than one asset. If the result is incomplete or empty, check the exact addresses before choosing a market.
+
+The directory identifies a pair. To check liquidity and pricing, [open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount. For the same lookup in an agent, [use the hosted MCP request](https://github.com/bitpont/mcp-server#try-a-read-only-request).
 
 ### Read the GMX market list
 
