@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Bitpont · Swap and bridge demos</title>
+<title>Bitpont · Check receipts, compare routes and track bridges</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f2fcfa;background:radial-gradient(ellipse at 87% 0%,#123b35,transparent 58%),#071619;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
 main{width:min(1100px,92%);margin:auto}header,.logo,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -19,16 +19,24 @@ small{font-size:14px;color:#b1ccce}section>a:last-child{text-align:center;font-s
 footer{padding:24px 0 36px;border-top:1px solid #264547;font-size:14px}
 @media(max-width:850px){.cards{grid-template-columns:1fr;margin:26px 0}main{max-width:580px}h1{margin-top:32px}.intro{font-size:16px}h2{margin-top:9px}.metric{padding:14px 0}section{padding:19px}}
 </style></head>
-<body><main><header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#80e5c3"/><path d="M13 10v28h13c8 0 12-10 5-15 4-5 0-13-7-13h-3v7h3a3 3 0 0 1 0 6h-4v-6h-7m7 12h6a2 2 0 0 1 0 4h-6z" fill="#102a30"/></svg> bitpont</div><a href="https://www.bitpont.com/">Open Bitpont.com ↗</a></header>
-<h1>What actually <span>settled?</span></h1><p class="intro">Explore a swap receipt, compare routes after costs or follow a bridge transfer. Try all three in your browser without a wallet, API key or installation.</p>
+<body><main><header><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#80e5c3"/><path d="M13 10v28h13c8 0 12-10 5-15 4-5 0-13-7-13h-3v7h3a3 3 0 0 1 0 6h-4v-6h-7m7 12h6a2 2 0 0 1 0 4h-6z" fill="#102a30"/></svg> bitpont</div><a href="https://www.bitpont.com/">Open Bitpont.com ↗︎</a></header>
+<h1>What actually <span>settled?</span></h1><p class="intro">Check an execution receipt or follow a transfer on Bitpont.com. Use the separate route simulation to compare costs before you trade.</p>
 <nav class="live" aria-label="Live tools on Bitpont.com">
-<a href="https://www.bitpont.com/swap/sol/usdc/">Check SOL to USDC ↗</a>
-<a href="https://www.bitpont.com/bridge/">Find a bridge route ↗</a>
-<a href="https://www.bitpont.com/developers/agent-connections/">Connect MCP ↗</a>
-<a href="https://www.bitpont.com/developers/quickstart/">Try the API ↗</a>
+<a href="https://www.bitpont.com/swap/sol/usdc/">Check SOL to USDC ↗︎</a>
+<a href="https://www.bitpont.com/bridge/">Find a bridge route ↗︎</a>
+<a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Connect MCP ↗︎</a>
+<a href="https://www.bitpont.com/developers/quickstart/">Try the API ↗︎</a>
 </nav>
 <div class="cards">
-<section><div class="meta">01 <span>Historical receipts</span></div><h2>Fill Check</h2><p>Compare a reported swap with a receipt on Base or BNB Chain.</p><div class="metric"><span class="num">+0.000285</span><small>USDC above the reply</small></div><a class="btn" href="./fill-check/" aria-label="Open Fill Check demo">Open demo →</a><a href="https://github.com/bitpont/fill-check">Source and tests ↗</a></section>
-<section><div class="meta">02 <span>Simulation</span></div><h2>Route Benchmark</h2><p>Change one route’s costs and see when the better quote delivers less.</p><div class="metric"><span class="num">−0.13</span><small>net difference in round 1</small></div><a class="btn" href="./route-benchmark/" aria-label="Open Route Benchmark demo">Open demo →</a><a href="https://github.com/bitpont/route-benchmark">Source and tests ↗</a></section>
-<section><div class="meta">03 <span>Simulation</span></div><h2>Bridge Monitor</h2><p>Move through a transfer timeline to see a delay, a partial credit or a refund.</p><div class="metric"><span class="num">60 / 99</span><small>tokens delivered / minimum</small></div><a class="btn" href="./bridge-monitor/" aria-label="Open Bridge Monitor demo">Open demo →</a><a href="https://github.com/bitpont/bridge-monitor">Source and tests ↗</a></section>
-</div><footer><p>Demos run locally with public or simulated data. The live links open Bitpont.com without sending demo inputs. Never paste keys or seed phrases.</p><a href="https://github.com/bitpont/defi-datasets">Reproduce both receipts ↗</a></footer></main></body></html>
+<section><div class="meta">01 <span>Bitpont.com</span></div>
+<h2>Fill Check</h2><p>Use your original execution ID to check wallet output and fee collection.</p>
+<div class="metric"><span class="num">Receipt</span><small>Portfolio Activity</small></div>
+<a class="btn" href="https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt">Check a receipt ↗︎</a>
+<a href="./fill-check/">What to verify →</a></section>
+<section><div class="meta">02 <span>Simulation</span></div><h2>Route Benchmark</h2><p>Change one route’s costs and see when the better quote delivers less.</p><div class="metric"><span class="num">−0.13</span><small>net difference in round 1</small></div><a class="btn" href="./route-benchmark/" aria-label="Open Route Benchmark demo">Open demo →</a><a href="https://github.com/bitpont/route-benchmark">Source and tests ↗︎</a></section>
+<section><div class="meta">03 <span>Bitpont.com</span></div>
+<h2>Bridge Monitor</h2><p>Return to the browser you used to bridge and check destination delivery.</p>
+<div class="metric"><span class="num">Delivery</span><small>Bridge activity</small></div>
+<a class="btn" href="https://www.bitpont.com/bridge/#bridgeHistory">Track a transfer ↗︎</a>
+<a href="./bridge-monitor/">What to verify →</a></section>
+</div><footer><p>Route Benchmark runs locally. Enter private execution details only on Bitpont.com. Keep wallet secrets private.</p><a href="https://www.bitpont.com/fees/">Review route fees ↗︎</a></footer></main></body></html>
