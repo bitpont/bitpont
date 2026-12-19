@@ -16,7 +16,13 @@
 
 Look for `/swap/base/usdc/eth/` in the response. [Open that market on Bitpont.com](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount to check the current quote, minimum received and fees. The first request only looks up the pair.
 
-**Open a market on mobile.** Tap [SOL to USDC in Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont) or [ETH to USDC in MetaMask](https://link.metamask.io/dapp/www.bitpont.com/swap/ethereum/eth/usdc/) with the app installed. In a regular browser, use [Solana](https://www.bitpont.com/swap/sol/usdc/) or [Ethereum](https://www.bitpont.com/swap/ethereum/eth/usdc/).
+**Open a market on mobile.** Pick your wallet or open the same pair on Bitpont.com.
+
+| Network | Open in wallet | Open in browser |
+| --- | --- | --- |
+| Solana | [Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont) | [SOL to USDC](https://www.bitpont.com/swap/sol/usdc/) |
+| Ethereum | [MetaMask](https://link.metamask.io/dapp/www.bitpont.com/swap/ethereum/eth/usdc/) | [ETH to USDC](https://www.bitpont.com/swap/ethereum/eth/usdc/) |
+| Sui | [Nightly](https://nightly.app/v1?network=sui&cluster=mainnet&url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsui%2Fsui%2Fusdc%2F) | [SUI to USDC](https://www.bitpont.com/swap/sui/sui/usdc/) |
 
 <details>
 <summary>Scan a market link with your phone</summary>
@@ -28,6 +34,10 @@ Look for `/swap/base/usdc/eth/` in the response. [Open that market on Bitpont.co
 **MetaMask · ETH to USDC on Ethereum**
 
 <img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/metamask-eth-usdc.png" width="180" alt="Open ETH to USDC in MetaMask">
+
+**Nightly · SUI to USDC on Sui**
+
+<img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/nightly-sui-usdc.png" width="180" alt="Open SUI to USDC in Nightly">
 
 Check that the page opens on `www.bitpont.com` and shows your intended network and pair. These links only open the market. They carry no amount, recipient or transaction. If an app download page appears, use the browser links above.
 
@@ -43,7 +53,21 @@ https://www.bitpont.com/api/v1/mcp
 
 Keep tool approvals enabled. Compare the returned path with the [browser result](https://www.bitpont.com/help/ai-agents/#agent-try). The [request example](https://github.com/bitpont/mcp-server#try-a-read-only-request) shows the exact arguments.
 
-**Using Gemini CLI?** If you already configured Bitpont, keep your existing connection. Otherwise, review the [connection settings](gemini-extension.json) and install the extension from this public profile.
+**Check token addresses.** Install Bitpont Networks in [Antigravity CLI](https://github.com/bitpont/agent-skills/tree/main/plugins/bitpont-networks#antigravity-cli) or [OpenClaw](https://github.com/bitpont/agent-skills/tree/main/plugins/bitpont-networks#openclaw) to compare USDC and axlUSDC on [Mantle](https://www.bitpont.com/bridge/networks/evm-5000/). If your client already has Bitpont MCP, reuse that connection.
+
+<details>
+<summary>Connect Antigravity CLI or Gemini CLI without the network lookup skill</summary>
+
+**Antigravity CLI.** Check both `agy plugin list` and `agy mcp list`. If neither contains Bitpont, add the hosted endpoint once.
+
+```sh
+agy mcp add --type http bitpont https://www.bitpont.com/api/v1/mcp
+agy mcp list
+```
+
+Check for an enabled HTTP entry. In an Antigravity session, use `/mcp` to check the connection, then try the Base lookup above. The public lookup requires no Bitpont credentials.
+
+**Gemini CLI.** Use this option if you have [supported Gemini CLI access](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/). If you already configured Bitpont, keep your existing connection. Otherwise, review the [connection settings](gemini-extension.json) and install the extension from this public profile.
 
 ```sh
 gemini extensions install https://github.com/bitpont/bitpont
@@ -52,9 +76,22 @@ gemini extensions list
 
 Restart Gemini CLI and run `/mcp` to check the connection. Try the Base lookup above and compare the result with [Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try). The extension connects directly to Bitpont.com. It runs no local server and grants no automatic tool approvals. Review each tool call and keep wallet secrets out of prompts. To remove the extension, run `gemini extensions uninstall bitpont`.
 
+</details>
+
+**Explore GMX on Arbitrum.** [Open the live chart in Vega](https://vega.github.io/editor/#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) to compare long and short open interest. Select a bar to open the corresponding [BTC](https://www.bitpont.com/perps/arbitrum/btc/) or [ETH](https://www.bitpont.com/perps/arbitrum/eth/) market on Bitpont. Reload for another snapshot.
+
+<details>
+<summary>Run the public request in a browser or desktop client</summary>
+
+[Try the GET in Hoppscotch](https://hoppscotch.io/?v=1&method=GET&endpoint=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) · [Find the tool in Glama Inspector](https://glama.ai/mcp/inspector?servers=%5B%7B%22id%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%2C%22name%22%3A%22Bitpont%22%2C%22url%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%7D%5D&tab=tools&tool=bitpont_searchTools)
+
+Use a fresh private window without saved authentication or scripts. In Hoppscotch, check for `GET https://www.bitpont.com/api/v1/read/gmx.markets` before sending. In Glama, select `bitpont_searchTools` and search for `gmx.markets` to inspect the available tool. Only use public inputs.
+
 **Use an API client.** [Open the GMX request in Insomnia](https://app.insomnia.rest/run?curl=curl%20https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) · [Fetch in Bruno](https://fetch.usebruno.com/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbitpont%2Fbitpont%2Fmain%2Fdocs%2FGMX.openapi.json&type=openapi) · [Connect MCP in Insomnia](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp)
 
 [Review the setup](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#open-bitpont-in-an-api-client) before sending. Insomnia requires sign-in. The public Bitpont read needs no credentials.
+
+</details>
 
 **Read market data.** [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
 

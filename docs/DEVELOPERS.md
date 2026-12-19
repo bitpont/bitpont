@@ -12,6 +12,12 @@
 
 For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
 
+### Open a Sui market in Nightly
+
+[Check the Sui pair by its full asset identifiers](https://www.bitpont.com/api/v1/agent/discovery/swap-integration?network=sui&from=0x0000000000000000000000000000000000000000000000000000000000000002%3A%3Asui%3A%3ASUI&to=0xdba34672e30cb065b1f93e3ab55318768fd6fef66c15942c9f7cb846e2f900e7%3A%3Ausdc%3A%3AUSDC). Look for `network: sui`, nine decimals for SUI, six for USDC and `workspace: /swap/sui/sui/usdc/`. This response describes a pair. Obtain a fresh quote before reviewing any transaction.
+
+[Open the market in Nightly](https://nightly.app/v1?network=sui&cluster=mainnet&url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsui%2Fsui%2Fusdc%2F) or [use the Bitpont page](https://www.bitpont.com/swap/sui/sui/usdc/). The [Nightly link](https://docs.nightly.app/docs/deeplinks/) specifies Sui mainnet and the public Bitpont URL. It sends no account, amount, recipient or transaction.
+
 ### Look up a swap pair on Base
 
 On [Try a request](https://www.bitpont.com/help/ai-agents/#agent-try), choose **Find USDC and ETH swap pairs on Base** and click **Run example**. To repeat the request in a terminal, run this command.
@@ -32,13 +38,15 @@ Choose one method. Reuse an existing connection or request if it already points 
 
 | Client | Start here | Check before continuing |
 | --- | --- | --- |
+| Hoppscotch | [Try the public GET](https://hoppscotch.io/?v=1&method=GET&endpoint=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) | Use a fresh private window. Confirm the URL below, no auth, no scripts and no extra parameters. Choose **Send**. |
+| Glama Inspector | [Search Bitpont’s tools](https://glama.ai/mcp/inspector?servers=%5B%7B%22id%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%2C%22name%22%3A%22Bitpont%22%2C%22url%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%7D%5D&tab=tools&tool=bitpont_searchTools) | Verify the Bitpont endpoint and `bitpont_searchTools`. Use `{"query":"gmx.markets","limit":1}`. Look for `bitpont_read_gmx_markets`. This search only returns metadata. |
 | Insomnia Desktop | [Import the GMX request](https://app.insomnia.rest/run?curl=curl%20https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) | Sign in to Insomnia, review the cURL import and confirm the GET URL below before choosing **Send**. |
 | Bruno | [Fetch one request](https://fetch.usebruno.com/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbitpont%2Fbitpont%2Fmain%2Fdocs%2FGMX.openapi.json&type=openapi) | Import the [read-only OpenAPI file](GMX.openapi.json). If prompted for a server, use `https://www.bitpont.com/api/v1`. Inspect the resolved URL before sending. |
 | Insomnia MCP | [Open the hosted endpoint](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp) | Confirm `https://www.bitpont.com/api/v1/mcp` and Streamable HTTP. Choose **Connect** and inspect the tools. |
 
 The REST request is `GET https://www.bitpont.com/api/v1/read/gmx.markets`. The [single-operation specification](https://raw.githubusercontent.com/bitpont/bitpont/main/docs/GMX.openapi.json) includes only this public request. Review [the complete API](https://www.bitpont.com/api/v1/openapi.json) for other operations. The import links pass the public request, file URL or server address to the selected client’s website.
 
-For the MCP check, select `bitpont_getTool` and supply `{"name":"bitpont_read_gmx_markets"}`. Expect `gmx.markets`, method `GET`, scope `discovery:read` and public read-only access. Stop if those checks fail. For a live lookup, approve only this call to `bitpont_callTool`.
+Glama may relay inputs to the server through its proxy. For a live MCP check in a connected client, select `bitpont_getTool` and supply `{"name":"bitpont_read_gmx_markets"}`. Expect `gmx.markets`, method `GET`, scope `discovery:read` and public read-only access. Stop if those checks fail. For a live lookup, approve only this call to `bitpont_callTool`.
 
 ```json
 {"name":"bitpont_read_gmx_markets","arguments":{}}
@@ -47,6 +55,12 @@ For the MCP check, select `bitpont_getTool` and supply `{"name":"bitpont_read_gm
 Look for the same Arbitrum market addresses as the REST response. Timestamps and amounts can change between calls. Keep approvals enabled for any further operations.
 
 [Insomnia import guide](https://developer.konghq.com/insomnia/run-in-insomnia/) · [Bruno import guide](https://docs.usebruno.com/git-integration/embed-bruno-collection) · [Bitpont MCP setup](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/)
+
+### Chart GMX open interest
+
+[Open the chart in Vega](https://vega.github.io/editor/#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) or load [GMX.vega.json](GMX.vega.json) into a Vega 6 client. The chart requests one public snapshot on load. Check the UTC observation time and reload to refresh.
+
+For each BTC or ETH market on Arbitrum, the chart divides each side’s open interest by the sum of both sides. Percentages are approximate. Use the original decimal strings for exact calculations. The chart hides incomplete or stale responses and skips unavailable markets and zero totals. Select a bar to open [BTC](https://www.bitpont.com/perps/arbitrum/btc/) or [ETH](https://www.bitpont.com/perps/arbitrum/eth/) on Bitpont.
 
 ### Read the GMX market list
 

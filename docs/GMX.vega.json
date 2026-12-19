@@ -1,0 +1,179 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v6.json",
+  "width": 390,
+  "height": 110,
+  "padding": 15,
+  "title": {
+    "text": "GMX open interest on Arbitrum",
+    "fontSize": 18,
+    "anchor": "start",
+    "subtitleFontSize": 13,
+    "subtitle": {
+      "signal": "length(data('bars'))?['Approximate shares · Select a bar to open Bitpont',utcFormat(data('read')[0].observedAt,'Observed %Y-%m-%d %H:%M UTC')]:['Stale or unavailable data hidden. Reload to try again.']"
+    }
+  },
+  "data": [
+    {
+      "name": "read",
+      "url": "https://www.bitpont.com/api/v1/read/gmx.markets"
+    },
+    {
+      "name": "bars",
+      "source": "read",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.state==='available'&&datum.freshness==='observed'&&isNumber(datum.observedAt)&&datum.observedAt>0&&datum.data&&datum.data.network==='arbitrum'&&isArray(datum.data.markets)"
+        },
+        {
+          "type": "flatten",
+          "fields": [
+            "data.markets"
+          ],
+          "as": [
+            "m"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.m&&datum.m.available===true&&(datum.m.id==='eth'||datum.m.id==='btc')"
+        },
+        {
+          "type": "formula",
+          "expr": "toNumber(datum.m.longInterest)",
+          "as": "l"
+        },
+        {
+          "type": "formula",
+          "expr": "toNumber(datum.m.shortInterest)",
+          "as": "s"
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.l)&&isValid(datum.s)&&datum.l>=0&&datum.s>=0&&isFinite(datum.l+datum.s)&&datum.l+datum.s>0"
+        },
+        {
+          "type": "formula",
+          "expr": "upper(datum.m.id)+'/USD'",
+          "as": "pair"
+        },
+        {
+          "type": "formula",
+          "expr": "'https://www.bitpont.com/perps/arbitrum/'+datum.m.id+'/'",
+          "as": "url"
+        },
+        {
+          "type": "fold",
+          "fields": [
+            "l",
+            "s"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.value/(datum.l+datum.s)",
+          "as": "share"
+        },
+        {
+          "type": "formula",
+          "expr": "(datum.key==='l'?'Long ':'Short ')+format(datum.share,'.1%')",
+          "as": "label"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "market",
+      "type": "band",
+      "domain": {
+        "data": "bars",
+        "field": "pair"
+      },
+      "range": "height",
+      "padding": 0.21
+    }
+  ],
+  "axes": [
+    {
+      "orient": "left",
+      "scale": "market",
+      "domain": false,
+      "ticks": false,
+      "labelFontSize": 13,
+      "labelPadding": 8
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {
+        "data": "bars"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.key==='l' ? 0 : width*(1-datum.share)"
+          },
+          "width": {
+            "signal": "width*datum.share"
+          },
+          "y": {
+            "scale": "market",
+            "field": "pair"
+          },
+          "height": {
+            "scale": "market",
+            "band": 1
+          },
+          "fill": {
+            "signal": "datum.key==='l'?'#006D77':'#7D448F'"
+          },
+          "cursor": {
+            "value": "pointer"
+          },
+          "href": {
+            "field": "url"
+          },
+          "tooltip": {
+            "field": "label"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "from": {
+        "data": "bars"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width*(datum.key==='l' ? datum.share/2 : 1-datum.share/2)"
+          },
+          "y": {
+            "scale": "market",
+            "field": "pair",
+            "band": 0.5
+          },
+          "text": {
+            "signal": "datum.share<0.24 ? '' : datum.label"
+          },
+          "fill": {
+            "value": "white"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "align": {
+            "value": "center"
+          }
+        }
+      }
+    }
+  ]
+}
