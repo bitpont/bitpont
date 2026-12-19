@@ -1,20 +1,21 @@
+<a name="try-bitpont"></a>
 <p align="center">
-  <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/markets-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/markets.webp" width="98%" alt="Open Bitpont. Onchain finance on your terms."></picture></a><br>
-  <a href="https://www.bitpont.com/swap/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/swap-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/swap.webp" width="32%" alt="Swap tokens on Bitpont"></picture></a>  <a href="https://www.bitpont.com/bridge/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=bridge"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/bridge-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/bridge.webp" width="32%" alt="Compare bridge routes"></picture></a>  <a href="https://www.bitpont.com/earn/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=earn"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/earn-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/earn.webp" width="32%" alt="Explore Earn markets"></picture></a><br>
-  <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/mcp-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/mcp.webp" width="49%" alt="Connect to hosted Bitpont MCP"></picture></a> <a href="https://www.bitpont.com/help/ai-agents/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=api_try#agent-try"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/api-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets/api.webp" width="49%" alt="Run a public Bitpont API example"></picture></a>
+  <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/masthead-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/masthead.webp" width="100%" alt="Open Bitpont to swap, bridge and earn."></picture></a><br>
+  <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/swap-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/swap-dark.webp"><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/swap-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/swap.webp" width="100%" alt="Preview a SOL to USDC swap on Solana"></picture></a><br>
+  <a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=usdc_to_base"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/bridge-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/bridge-dark.webp"><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/bridge-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/bridge.webp" width="100%" alt="Compare USDC bridge routes from Ethereum to Base"></picture></a><br>
+  <a href="https://www.bitpont.com/earn/ethereum/aave/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=aave_ethereum"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/earn-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/earn-dark.webp"><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/earn-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/earn.webp" width="100%" alt="Check supply rates and available USDC liquidity on Aave V3 on Ethereum"></picture></a><br>
+  <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><picture><source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/agents-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/agents-dark.webp"><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/agents-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/edition/agents.webp" width="100%" alt="Connect to hosted Bitpont MCP over Streamable HTTP"></picture></a>
 </p>
 
-## Try Bitpont
-
-Preview a route before connecting a wallet. Review the minimum received and [fees](https://www.bitpont.com/fees/) before you sign.
-
-- **Solana** &nbsp; [Swap SOL for USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=swap)
-- **Base** &nbsp; [Swap USDC for ETH](https://www.bitpont.com/swap/base/usdc/eth/)
-- **Ethereum → Base** &nbsp; [Bridge USDC](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base)
-- **Earn** &nbsp; [Compare yields](https://www.bitpont.com/earn/explore/?utm_source=github&utm_medium=profile&utm_campaign=earn_compare)
+<p align="center">
+  <a href="https://www.bitpont.com/swap/networks/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=networks"><strong>Swaps</strong></a> ·
+  <a href="https://www.bitpont.com/bridge/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=bridge"><strong>Bridges</strong></a> ·
+  <a href="https://www.bitpont.com/earn/explore/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=earn_compare"><strong>Yields</strong></a> ·
+  <a href="https://www.bitpont.com/fees/"><strong>Fees</strong></a>
+</p>
 
 <details>
-<summary><strong>Open in a mobile wallet</strong></summary>
+<summary><strong>Wallet links and QR codes</strong></summary>
 
 - **Solana** &nbsp; [SOL to USDC](https://www.bitpont.com/swap/sol/usdc/) · [Open in Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont)
 - **Ethereum** &nbsp; [ETH to USDC](https://www.bitpont.com/swap/ethereum/eth/usdc/) · [Open in MetaMask](https://link.metamask.io/dapp/www.bitpont.com/swap/ethereum/eth/usdc/)
@@ -44,7 +45,7 @@ Check that the page opens on `www.bitpont.com` and shows your intended network a
 </details>
 
 <details>
-<summary><strong>Compare USDC after costs</strong></summary>
+<summary><strong>USDC on Aave and Morpho</strong></summary>
 
 Compare [Aave USDC on Ethereum](https://www.bitpont.com/earn/ethereum/aave/usdc/) with [Gauntlet USDC Prime on Base](https://www.bitpont.com/earn/base/morpho/gauntlet-usdc-prime/). Check each product’s underlying token, lending risks, withdrawal terms and incentives.
 
@@ -53,29 +54,25 @@ In [Earn](https://www.bitpont.com/earn/explore/), select **Base** and search for
 </details>
 
 <details>
-<summary><strong>Check a pending transaction</strong></summary>
+<summary><strong>Track transfers and positions</strong></summary>
 
 [Track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) or [look up the original operation](https://www.bitpont.com/developers/agent-recovery/#next-action) before trying again. For Jupiter and KyberSwap, [compare the receipt with the quote](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). A confirmed source transaction alone does not establish delivery on another network.
 
-</details>
-
 [Perpetuals](https://www.bitpont.com/derivatives/) &nbsp; · &nbsp; [Liquidity](https://www.bitpont.com/liquidity/) &nbsp; · &nbsp; [Portfolio](https://www.bitpont.com/portfolio/)
+
+</details>
 
 ## Connect an AI agent
 
-[Connect to hosted Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). Choose your editor to review the connection, or copy the server URL into a **Streamable HTTP** client.
-
-[Review in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%2522%257D) · [Add to Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwIn0%3D&name=bitpont)
+Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwIn0%3D&name=bitpont). For other clients, choose Streamable HTTP and paste this URL.
 
 ```text
 https://www.bitpont.com/api/v1/mcp
 ```
 
-**Try a read-only request** with no wallet or API key.
+> Quote 0.01 SOL in USDC on Solana with 0.5% slippage. Show the expected amount, minimum received and fees. Stop after the quote.
 
-> Find USDC to ETH on Base using Bitpont’s spotPairSearch. Show both token addresses and the Bitpont market link. Stop before requesting a quote.
-
-[Run the same example in your browser](https://www.bitpont.com/help/ai-agents/#agent-try). Select **Find USDC and ETH swap pairs on Base**, then **Run example**. Keep tool approvals on. Other tools can prepare or submit transactions.
+This example works without a wallet. [Check the same pair on Bitpont](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote).
 
 <details>
 <summary><strong>Connect from the command line</strong></summary>
@@ -96,11 +93,6 @@ claude mcp get bitpont
 
 Use one connection per client. [Check client settings](https://www.bitpont.com/developers/ai-clients/) if your client already has a Bitpont entry.
 
-</details>
-
-<details>
-<summary><strong>Set up Antigravity CLI or Gemini CLI</strong></summary>
-
 **Antigravity CLI.** Check both `agy plugin list` and `agy mcp list`. If neither contains Bitpont, add the hosted endpoint once.
 
 ```sh
@@ -108,7 +100,7 @@ agy mcp add --type http bitpont https://www.bitpont.com/api/v1/mcp
 agy mcp list
 ```
 
-Check for an enabled HTTP entry. In an Antigravity session, use `/mcp` to check the connection, then try the Base lookup above. The public lookup requires no Bitpont credentials.
+Check for an enabled HTTP entry. In an Antigravity session, use `/mcp` to check the connection, then try the quote above. The public lookup requires no Bitpont credentials.
 
 **Gemini CLI.** Use this option if you have [supported Gemini CLI access](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/). If you already configured Bitpont, keep your existing connection. Otherwise, review the [connection settings](https://github.com/bitpont/bitpont/blob/main/gemini-extension.json) and install the extension from this public profile.
 
@@ -117,7 +109,16 @@ gemini extensions install https://github.com/bitpont/bitpont
 gemini extensions list
 ```
 
-Restart Gemini CLI and run `/mcp` to check the connection. Try the Base lookup and compare the result with [Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try). The extension connects directly to Bitpont.com. It runs no local server and grants no automatic tool approvals. Review each tool call and keep wallet secrets out of prompts. To remove the extension, run `gemini extensions uninstall bitpont`.
+Restart Gemini CLI and run `/mcp` to check the connection. Try a Base pair lookup using [Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try). The extension connects directly to Bitpont.com. It runs no local server and grants no automatic tool approvals. Review each tool call and keep wallet secrets out of prompts. To remove the extension, run `gemini extensions uninstall bitpont`.
+
+</details>
+
+<details>
+<summary><strong>Try a public request in the browser</strong></summary>
+
+> Find USDC to ETH on Base using Bitpont’s spotPairSearch. Show both token addresses and the Bitpont market link. Stop before requesting a quote.
+
+[Run the example](https://www.bitpont.com/help/ai-agents/#agent-try). Select **Find USDC and ETH swap pairs on Base**, then **Run example**. Keep tool approvals on. Other tools can prepare or submit transactions.
 
 </details>
 
@@ -125,17 +126,17 @@ Restart Gemini CLI and run `/mcp` to check the connection. Try the Base lookup a
 
 [Preview a swap or bridge widget](https://www.bitpont.com/developers/widgets/) for your site or [discuss an integration](https://www.bitpont.com/business/?utm_source=github&utm_medium=profile&utm_campaign=partners#partner-start) for your wallet, trading app or AI platform.
 
-[API quickstart](https://www.bitpont.com/developers/quickstart/) · [API reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/) · [Developer guide](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md)
-
 <details>
-<summary><strong>Read live market data</strong></summary>
+<summary><strong>API docs and live market data</strong></summary>
+
+[API quickstart](https://www.bitpont.com/developers/quickstart/) · [API reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/) · [Developer guide](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md)
 
 Open [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/) and compare market addresses with the [public JSON response](https://www.bitpont.com/api/v1/read/gmx.markets). Check the network and observation time before comparing prices.
 
 </details>
 
 <details>
-<summary><strong>SDKs, agent plugins and code examples</strong></summary>
+<summary><strong>SDKs, plugins and examples</strong></summary>
 
 | Start with | What you can build |
 | :--- | :--- |
@@ -157,10 +158,3 @@ Open [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/) and compare mark
 [Contact](https://www.bitpont.com/contact/) · [Security](https://github.com/bitpont/bitpont/blob/main/SECURITY.md) · [Feedback](https://github.com/bitpont/bitpont/issues/new/choose) · [Risks](https://www.bitpont.com/risks/)
 
 Keep keys, seed phrases and private transaction details out of GitHub. Each public integration has its own license. Bitpont’s application and backend remain proprietary.
-
-<p align="center">
-  <a href="https://www.bitpont.com/">bitpont.com</a> ·
-  <a href="https://x.com/bitpont">X</a> ·
-  <a href="https://t.me/bitpont">Community</a> ·
-  <a href="https://www.bitpont.com/business/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=partners">Business</a>
-</p>
