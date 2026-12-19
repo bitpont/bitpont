@@ -10,6 +10,7 @@
 | --- | --- |
 | Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
 | Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
+| Embed a swap or bridge on a website | [Partner Kit](https://github.com/bitpont/integrations/releases/latest), [widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) and [reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
 | Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
 | Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
 | Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
