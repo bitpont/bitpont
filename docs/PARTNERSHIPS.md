@@ -7,7 +7,7 @@
 | Your product | Try it on Bitpont | What to check |
 | --- | --- | --- |
 | Wallet or exchange | [Open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) | Confirm the network and pair, enter an amount and inspect the minimum received and fees. |
-| AI agent or assistant | [Connect hosted MCP](https://www.bitpont.com/developers/agent-connections/) | Ask for the USDC to ETH pair on Base and compare the returned path with the market above. |
+| AI agent or assistant | [Connect hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | Ask for the USDC to ETH pair on Base and compare the returned path with the market above. |
 | Trading or portfolio app | [Read GMX markets](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the observation time and use network plus contract address to identify the market. |
 | Website or publisher | [Try the ETH route from Ethereum to BOB](https://www.bitpont.com/bridge/ethereum/eth/evm-60808/eth/) | A market link opens the pair. The user enters an amount and reviews current terms on Bitpont. |
 | Treasury or operations team | [Review the recovery workflow](https://www.bitpont.com/developers/agent-recovery/#next-action) | Decide how to retain the original request ID and reconcile a missing response. |

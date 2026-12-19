@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Preview a swap | [SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/) | Enter an amount to see estimated output, the minimum and fees. |
 | Read market data | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the response state, observation time and market addresses. |
-| Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/developers/agent-connections/) | Inspect the required inputs for a bridge quote before calling any action. |
+| Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | Inspect the required inputs for a bridge quote before calling any action. |
 
 For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
 
@@ -24,7 +24,7 @@ curl -fsS https://www.bitpont.com/api/v1/agent/research/spot-pairs \
 
 Check `state` before using `data.items`. Match the network, direction and token addresses. A matching item carries a relative `path`, such as `/swap/base/usdc/eth/`. A symbol can match more than one asset. If the result is incomplete or empty, check the exact addresses before choosing a market.
 
-The directory identifies a pair. To check liquidity and pricing, [open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount. For the same lookup in an agent, [use the hosted MCP request](https://github.com/bitpont/mcp-server#try-a-read-only-request).
+The directory identifies a pair. To check liquidity and pricing, [open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount. For the same lookup in an agent, [connect to Bitpont’s hosted MCP server](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) and ask for USDC to ETH on Base.
 
 ### Read the GMX market list
 
@@ -142,7 +142,7 @@ Stop here. These calls only retrieve metadata. They do not request a quote or ca
 
 **Using a browser?** Open the [bridge tools demo](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) and select **Run this public read**. This separate REST search shows up to five matches. Compare `mcp` and `path` on the same entry in `data.items`. The specific bridge quote tool may fall outside those five results.
 
-See the [client setup guide](https://www.bitpont.com/developers/agent-connections/) for local stdio and product-specific catalogs.
+See the [client setup guide](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) for local stdio and product-specific catalogs.
 
 ## Work with quotes and receipts
 

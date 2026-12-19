@@ -5,7 +5,7 @@
 <p align="center">
   <strong>Check a swap, look up a market or connect an AI agent to Bitpont.</strong><br>
   <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><strong>Try SOL to USDC</strong></a> ·
-  <a href="https://www.bitpont.com/developers/agent-connections/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><strong>Connect MCP</strong></a> ·
+  <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><strong>Connect MCP</strong></a> ·
   <a href="https://www.bitpont.com/help/ai-agents/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=api_try#agent-try"><strong>Run an API request</strong></a> ·
   <a href="https://www.bitpont.com/business/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=partners#partner-start"><strong>Integrate Bitpont</strong></a>
 </p>
@@ -16,7 +16,7 @@
 
 Look for `/swap/base/usdc/eth/` in the response. [Open that market on Bitpont.com](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount to check the current quote, minimum received and fees. The first request only looks up the pair.
 
-**Try the same lookup with an AI agent.** In your [MCP client](https://www.bitpont.com/developers/agent-connections/), choose Streamable HTTP and paste the hosted server URL.
+**Try the same lookup with an AI agent.** Follow the [Bitpont setup guide](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/), choose Streamable HTTP in your MCP client and paste this URL.
 
 ```text
 https://www.bitpont.com/api/v1/mcp
@@ -24,7 +24,7 @@ https://www.bitpont.com/api/v1/mcp
 
 > Use Bitpont’s read-only `spotPairSearch` to find USDC to ETH on Base. Show the network, both token addresses and the pair path. Stop before requesting a quote.
 
-Keep tool approvals enabled. [See the exact MCP request](https://github.com/bitpont/mcp-server#try-a-read-only-request) or [repeat the lookup with curl](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#look-up-a-swap-pair-on-base).
+Keep tool approvals enabled. Compare the returned path with the [browser result](https://www.bitpont.com/help/ai-agents/#agent-try). The [request example](https://github.com/bitpont/mcp-server#try-a-read-only-request) shows the exact arguments.
 
 **Read market data.** [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
 
@@ -82,7 +82,7 @@ python -m pip install https://github.com/bitpont/sdk-python/releases/download/v0
 | [JavaScript & TypeScript](https://github.com/bitpont/sdk-js) · [Python](https://github.com/bitpont/sdk-python) | Build a market browser using public data and precise asset identifiers. |
 | [Partner Kit](https://github.com/bitpont/integrations/releases/latest) · [Integration guide](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) | Embed swap and bridge widgets and run the quote relay on your own server. |
 | [Hermes Agent plugin](https://github.com/bitpont/agent-skills/tree/v0.2.0/plugins/bitpont) | Ask for a SOL or USDC swap estimate, see the minimum and fee, then open the pair for wallet review. |
-| [MCP server](https://github.com/bitpont/mcp-server) · [Agent skills](https://github.com/bitpont/agent-skills) | Let an agent inspect bridge requirements or compare GMX open interest. |
+| [Connect hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Agent skills](https://github.com/bitpont/agent-skills) | Let an agent inspect bridge requirements or compare GMX open interest. |
 | [Solana starter](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#check-a-solana-swap-receipt) | Compare a USDC account balance change with the swap minimum in a new `create-solana-dapp` project. |
 | [Pipedream & CSV](https://github.com/bitpont/examples) | Schedule snapshots and preserve every digit when exporting amounts. |
 | [Hummingbot](https://github.com/bitpont/hummingbot-quote-comparison) | Compare a swap estimate with bids for 1 SOL and 10 SOL, including fees. |
