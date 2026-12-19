@@ -16,6 +16,23 @@
 
 Look for `/swap/base/usdc/eth/` in the response. [Open that market on Bitpont.com](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount to check the current quote, minimum received and fees. The first request only looks up the pair.
 
+**Open a market on mobile.** Tap [SOL to USDC in Phantom](https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dprofile%26utm_campaign%3Dphantom?ref=https%3A%2F%2Fgithub.com%2Fbitpont) or [ETH to USDC in MetaMask](https://link.metamask.io/dapp/www.bitpont.com/swap/ethereum/eth/usdc/) with the app installed. In a regular browser, use [Solana](https://www.bitpont.com/swap/sol/usdc/) or [Ethereum](https://www.bitpont.com/swap/ethereum/eth/usdc/).
+
+<details>
+<summary>Scan a market link with your phone</summary>
+
+**Phantom · SOL to USDC on Solana**
+
+<img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/phantom-sol-usdc.png" width="195" alt="Open SOL to USDC in Phantom">
+
+**MetaMask · ETH to USDC on Ethereum**
+
+<img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/metamask-eth-usdc.png" width="180" alt="Open ETH to USDC in MetaMask">
+
+Check that the page opens on `www.bitpont.com` and shows your intended network and pair. These links only open the market. They carry no amount, recipient or transaction. If an app download page appears, use the browser links above.
+
+</details>
+
 **Try the same lookup with an AI agent.** Follow the [Bitpont setup guide](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/), choose Streamable HTTP in your MCP client and paste this URL.
 
 ```text
@@ -34,6 +51,10 @@ gemini extensions list
 ```
 
 Restart Gemini CLI and run `/mcp` to check the connection. Try the Base lookup above and compare the result with [Bitpont’s API example](https://www.bitpont.com/help/ai-agents/#agent-try). The extension connects directly to Bitpont.com. It runs no local server and grants no automatic tool approvals. Review each tool call and keep wallet secrets out of prompts. To remove the extension, run `gemini extensions uninstall bitpont`.
+
+**Use an API client.** [Open the GMX request in Insomnia](https://app.insomnia.rest/run?curl=curl%20https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) · [Fetch in Bruno](https://fetch.usebruno.com/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbitpont%2Fbitpont%2Fmain%2Fdocs%2FGMX.openapi.json&type=openapi) · [Connect MCP in Insomnia](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp)
+
+[Review the setup](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#open-bitpont-in-an-api-client) before sending. Insomnia requires sign-in. The public Bitpont read needs no credentials.
 
 **Read market data.** [Open the GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) or make the same request from a terminal. No API key, SDK or wallet is needed for this read.
 

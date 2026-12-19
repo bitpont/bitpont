@@ -26,6 +26,28 @@ Check `state` before using `data.items`. Match the network, direction and token 
 
 The directory identifies a pair. To check liquidity and pricing, [open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount. For the same lookup in an agent, [connect to Bitpont’s hosted MCP server](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) and ask for USDC to ETH on Base.
 
+### Open Bitpont in an API client
+
+Choose one method. Reuse an existing connection or request if it already points to the same URL. Keep authentication off for this public read. Do not send wallet addresses or credentials.
+
+| Client | Start here | Check before continuing |
+| --- | --- | --- |
+| Insomnia Desktop | [Import the GMX request](https://app.insomnia.rest/run?curl=curl%20https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) | Sign in to Insomnia, review the cURL import and confirm the GET URL below before choosing **Send**. |
+| Bruno | [Fetch one request](https://fetch.usebruno.com/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbitpont%2Fbitpont%2Fmain%2Fdocs%2FGMX.openapi.json&type=openapi) | Import the [read-only OpenAPI file](GMX.openapi.json). If prompted for a server, use `https://www.bitpont.com/api/v1`. Inspect the resolved URL before sending. |
+| Insomnia MCP | [Open the hosted endpoint](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp) | Confirm `https://www.bitpont.com/api/v1/mcp` and Streamable HTTP. Choose **Connect** and inspect the tools. |
+
+The REST request is `GET https://www.bitpont.com/api/v1/read/gmx.markets`. The [single-operation specification](https://raw.githubusercontent.com/bitpont/bitpont/main/docs/GMX.openapi.json) includes only this public request. Review [the complete API](https://www.bitpont.com/api/v1/openapi.json) for other operations. The import links pass the public request, file URL or server address to the selected client’s website.
+
+For the MCP check, select `bitpont_getTool` and supply `{"name":"bitpont_read_gmx_markets"}`. Expect `gmx.markets`, method `GET`, scope `discovery:read` and public read-only access. Stop if those checks fail. For a live lookup, approve only this call to `bitpont_callTool`.
+
+```json
+{"name":"bitpont_read_gmx_markets","arguments":{}}
+```
+
+Look for the same Arbitrum market addresses as the REST response. Timestamps and amounts can change between calls. Keep approvals enabled for any further operations.
+
+[Insomnia import guide](https://developer.konghq.com/insomnia/run-in-insomnia/) · [Bruno import guide](https://docs.usebruno.com/git-integration/embed-bruno-collection) · [Bitpont MCP setup](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/)
+
 ### Read the GMX market list
 
 Open the [public GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) in a browser or run this command to include the HTTP headers.
