@@ -1,3 +1,10 @@
+<p align="center">
+  <a href="https://www.bitpont.com/"><strong>bitpont.com</strong></a> ·
+  <a href="https://x.com/bitpont"><strong>X</strong></a> ·
+  <a href="https://t.me/bitpont"><strong>Telegram</strong></a> ·
+  <a href="https://www.bitpont.com/telegram/"><strong>@BitpontBot</strong></a>
+</p>
+
 <a name="try-bitpont"></a>
 <p align="center">
 <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><picture><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead.webp" width="100%" alt="Open Bitpont to swap, bridge, trade and earn."></picture></a><br>
@@ -16,6 +23,32 @@
 </p>
 
 Check the [fees](https://www.bitpont.com/fees/) and minimum received before signing. Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
+
+<details>
+<summary><strong>Get a quote in Telegram</strong></summary>
+
+[Open @BitpontBot](https://www.bitpont.com/telegram/) or use one of these commands in the [Bitpont group](https://t.me/bitpont). The group reply is public. Leave wallet addresses and personal information out of chat.
+
+```text
+/swap@BitpontBot solana SOL USDC 0.1
+```
+
+```text
+/bridge@BitpontBot ethereum USDC base USDC 100
+```
+
+The first asks how much USDC you would receive for 0.1 SOL. The second compares moving 100 USDC to Base. Check the minimum and fees before opening your wallet.
+
+</details>
+
+<details>
+<summary><strong>Swap pairs and bridge routes</strong></summary>
+
+- **Swap** · [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) · [HYPE to USDC on HyperEVM](https://www.bitpont.com/swap/hyperevm/hype/usdc/) · [All pairs](https://www.bitpont.com/swap/pairs/)
+- **Bridge** · [Native USDC via Circle CCTP](https://www.bitpont.com/bridge/usdc/) · [ETH to native BTC](https://www.bitpont.com/bridge/bitcoin/) · [All routes](https://www.bitpont.com/bridge/routes/)
+- **Manage orders** · [Solana swaps and limit orders](https://www.bitpont.com/swap/) · [Plan a market-making strategy in MMPro](https://www.bitpont.com/mm/)
+
+</details>
 
 <details>
 <summary><strong>Wallet links and QR codes</strong></summary>
@@ -48,7 +81,9 @@ Check that the page opens on `www.bitpont.com` and shows your intended network a
 </details>
 
 <details>
-<summary><strong>USDC on Aave and Morpho</strong></summary>
+<summary><strong>Earn, lending and liquidity</strong></summary>
+
+[Browse lending and staking markets](https://www.bitpont.com/earn/) · [Manage liquidity positions](https://www.bitpont.com/liquidity/)
 
 Compare [Aave USDC on Ethereum](https://www.bitpont.com/earn/ethereum/aave/usdc/) with [Gauntlet USDC Prime on Base](https://www.bitpont.com/earn/base/morpho/gauntlet-usdc-prime/). Check each product’s underlying token, lending risks, withdrawal terms and incentives.
 
@@ -59,7 +94,9 @@ In [Earn](https://www.bitpont.com/earn/explore/), select **Base** and search for
 <details>
 <summary><strong>Perpetuals, options and funding</strong></summary>
 
-[Compare perpetual markets](https://www.bitpont.com/perps/markets/) across venues, or open [Solana](https://www.bitpont.com/perps/), [Hyperliquid](https://www.bitpont.com/perps/hyperliquid/) or [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/). Check the collateral asset and execution network before placing an order.
+[Explore Hyperliquid spot and perpetuals](https://www.bitpont.com/perps/hyperliquid/) or [browse funding markets and options](https://www.bitpont.com/derivatives/). Equity-linked perpetuals are derivatives. They do not give you shares.
+
+[Compare perpetual markets](https://www.bitpont.com/perps/markets/) across venues, or open [Solana](https://www.bitpont.com/perps/) or [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/). Check the collateral asset and execution network before placing an order.
 
 [Browse options](https://www.bitpont.com/options/) · [Understand funding rates](https://www.bitpont.com/help/funding-rates/) · [Check open positions](https://www.bitpont.com/portfolio/perps/)
 
@@ -70,7 +107,7 @@ In [Earn](https://www.bitpont.com/earn/explore/), select **Base** and search for
 
 [Track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) or [look up the original operation](https://www.bitpont.com/developers/agent-recovery/#next-action) before trying again. For Jupiter and KyberSwap, [compare the receipt with the quote](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). A confirmed source transaction alone does not establish delivery on another network.
 
-[Perpetuals](https://www.bitpont.com/derivatives/) &nbsp; · &nbsp; [Liquidity](https://www.bitpont.com/liquidity/) &nbsp; · &nbsp; [Portfolio](https://www.bitpont.com/portfolio/)
+Start in [Portfolio](https://www.bitpont.com/portfolio/) to see wallet assets. [Operations](https://www.bitpont.com/operations/) connects funding, lending and recovery steps. [Treasury](https://www.bitpont.com/treasury/) covers Safe payments, streams and distributions.
 
 </details>
 
@@ -87,6 +124,8 @@ https://www.bitpont.com/api/v1/mcp
 > Quote 0.01 SOL in USDC on Solana with 0.5% slippage. Show the expected amount, minimum received and fees. Stop after the quote.
 
 This example works without a wallet. [Check the same pair on Bitpont](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote).
+
+[AI assistants](https://www.bitpont.com/ai/) · [Run a request](https://www.bitpont.com/help/ai-agents/#agent-try) · [Agent guides](https://www.bitpont.com/help/ai-agents/)
 
 <details>
 <summary><strong>Connect from the command line</strong></summary>
@@ -148,11 +187,13 @@ curl -fsS "$api$route"
 
 Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` and compare their symbols with [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/). This request lists markets without placing an order.
 
-[API quickstart](https://www.bitpont.com/developers/quickstart/) · [Reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/)
+[API home](https://www.bitpont.com/developers/) · [Quickstart](https://www.bitpont.com/developers/quickstart/) · [Reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/)
 
 ## Build with Bitpont
 
 [Preview a swap or bridge widget](https://www.bitpont.com/developers/widgets/) for your site or [discuss an integration](https://www.bitpont.com/business/?utm_source=github&utm_medium=profile&utm_campaign=partners#partner-start) for your wallet, trading app or AI platform.
+
+[SDKs](https://www.bitpont.com/developers/sdk/) · [Protocols](https://www.bitpont.com/developers/protocol-adapters/) · [Changelog](https://www.bitpont.com/developers/changelog/) · [Errors](https://www.bitpont.com/developers/errors/)
 
 <details>
 <summary><strong>SDKs, plugins and examples</strong></summary>
@@ -174,8 +215,18 @@ Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` an
 
 </details>
 
----
+## Community and support
 
-[Contact](https://www.bitpont.com/contact/) · [Security](https://github.com/bitpont/bitpont/blob/main/SECURITY.md) · [Feedback](https://github.com/bitpont/bitpont/issues/new/choose) · [Risks](https://www.bitpont.com/risks/)
+Follow [Bitpont on X](https://x.com/bitpont) or join the [Telegram group](https://t.me/bitpont). For invitations, check [which fees qualify for the referral program](https://www.bitpont.com/referrals/).
 
-Keep keys, seed phrases and private transaction details out of GitHub. Each public integration has its own license. Bitpont’s application and backend remain proprietary.
+- **Learn** · [First steps](https://www.bitpont.com/help/getting-started/) · [Wallet help](https://www.bitpont.com/help/wallets/) · [Guides](https://www.bitpont.com/learn/)
+- **Support** · [Status](https://www.bitpont.com/status/) · [Help center](https://www.bitpont.com/help/) · [Contact](https://www.bitpont.com/contact/)
+- **Report** · [Docs feedback](https://github.com/bitpont/bitpont/issues/new/choose) · [Private security report](https://github.com/bitpont/bitpont/blob/main/SECURITY.md)
+
+Keep keys, seed phrases and private transaction details out of GitHub and Telegram. Each public integration has its own license. Bitpont’s application and backend remain proprietary.
+
+<p align="center">
+  <a href="https://www.bitpont.com/about/">About Bitpont</a> ·
+  <a href="https://www.bitpont.com/business/">For business</a> ·
+  <a href="https://www.bitpont.com/security/">Security</a>
+</p>
