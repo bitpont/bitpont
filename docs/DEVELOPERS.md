@@ -12,6 +12,8 @@
 | Read market data | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the response state, observation time and market addresses. |
 | Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | Inspect the required inputs for a bridge quote before calling any action. |
 
+Already connected to hosted MCP? [Copy a market prompt](MARKETS.md) to compare Aave USDC reserves, inspect a BTC perpetual or review a swap or bridge estimate.
+
 For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
 
 ### How long would it take to recover transfer costs?
@@ -213,15 +215,26 @@ The request shares the token pair, amount and 50 basis point slippage setting wi
 
 ### Inspect a swap quote and its fee
 
-With Node.js 24 or later, request one estimate for 1 SOL to USDC with a 50 basis point slippage setting.
+[Open SOL to USDC on Bitpont](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and enter `0.01` SOL. To inspect the fields directly, request one estimate from the hosted API. This example needs curl and a POSIX shell. It sends no wallet details and does not place an order.
 
 ```sh
-git clone https://github.com/bitpont/route-benchmark.git
-cd route-benchmark
-node examples/bitpont.mjs --live
+curl -fsS https://www.bitpont.com/api/v1/agent/swap/solana/quote \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "inputMint": "So11111111111111111111111111111111111111112",
+    "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "amount": "10000000",
+    "slippageBps": 50
+  }'
 ```
 
-Check the output estimate, minimum output and fee asset. A quote cannot establish a settled amount or a collected fee. To request a new quote in the app, [open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=guide&utm_campaign=guide&utm_content=sol-usdc) and review [fees](https://www.bitpont.com/fees/). The example stops after the estimate.
+The input uses lamports. `10000000` is 0.01 SOL and `50` basis points is 0.5% slippage. These are sample inputs.
+
+- Check `state` is `available`, `data.submitted` is `false` and the returned mints match the request. Stop on an error or missing data.
+- Divide `data.outAmount` and `data.minOut` by 1,000,000 to display USDC. The first is an estimate. The second is the minimum for that quote.
+- Read `data.fee.mint` before converting `data.fee.amount`. Check `data.fee.side`, `data.fee.amountSource` and `data.feeReady` against the [fee guide](https://www.bitpont.com/fees/). A missing amount is unknown. A ready collection account cannot prove settlement.
+
+[Compare the same inputs over hosted MCP](MARKETS.md#sol-swap) or [review the public request fields](https://www.bitpont.com/help/ai-agents/swaps-and-limit-orders/#field-example). Two estimates requested at different times can differ. For an optional offline comparison, see [Route Benchmark](https://github.com/bitpont/route-benchmark).
 
 For a production integration, [discuss access and settlement requirements with Bitpont](https://www.bitpont.com/business/?utm_source=github&utm_medium=guide&utm_campaign=partners).
 

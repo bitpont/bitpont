@@ -150,9 +150,19 @@ Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp
 https://www.bitpont.com/api/v1/mcp
 ```
 
-> Quote 0.01 SOL in USDC on Solana with 0.5% slippage. Show the expected amount, minimum received and fees. Stop after the quote.
+**Try a market lookup.** Keep tool approvals on. This first check needs no wallet or key.
 
-This example works without a wallet. [Check the same pair on Bitpont](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote).
+```text
+Find USDC to ETH on Base with Bitpont.
+Inspect bitpont_spotPairSearch first.
+If public and read-only, show both
+token addresses and the market link.
+Stop before requesting a quote.
+```
+
+[Check the Base pair](https://www.bitpont.com/swap/base/usdc/eth/) · [Open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote)
+
+[Copy prompts for swaps, bridges, Earn and BTC perpetuals](https://github.com/bitpont/bitpont/blob/main/docs/MARKETS.md)
 
 [AI assistants](https://www.bitpont.com/ai/) · [Run a request](https://www.bitpont.com/help/ai-agents/#agent-try) · [Agent guides](https://www.bitpont.com/help/ai-agents/)
 
@@ -182,7 +192,7 @@ agy mcp add --type http bitpont https://www.bitpont.com/api/v1/mcp
 agy mcp list
 ```
 
-Check for an enabled HTTP entry. In an Antigravity session, use `/mcp` to check the connection, then try the quote above. The public lookup requires no Bitpont credentials.
+Check for an enabled HTTP entry. In an Antigravity session, use `/mcp` to check the connection, then try the Base pair lookup above. The public lookup requires no Bitpont credentials.
 
 **Gemini CLI.** Use this option if you have [supported Gemini CLI access](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/). If you already configured Bitpont, keep your existing connection. Otherwise, review the [connection settings](https://github.com/bitpont/bitpont/blob/main/gemini-extension.json) and install the extension from this public profile.
 
@@ -197,8 +207,6 @@ Restart Gemini CLI and run `/mcp` to check the connection. Try a Base pair looku
 
 <details>
 <summary><strong>Try a public request in the browser</strong></summary>
-
-> Find USDC to ETH on Base using Bitpont’s spotPairSearch. Show both token addresses and the Bitpont market link. Stop before requesting a quote.
 
 [Run the example](https://www.bitpont.com/help/ai-agents/#agent-try). Select **Find USDC and ETH swap pairs on Base**, then **Run example**. Keep tool approvals on. Other tools can prepare or submit transactions.
 
@@ -218,7 +226,9 @@ Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` an
 
 [API home](https://www.bitpont.com/developers/) · [Quickstart](https://www.bitpont.com/developers/quickstart/) · [Reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/)
 
-[Try the sandbox](https://www.bitpont.com/developers/quickstart/#sandbox) · [Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/)
+[Run in the browser](https://www.bitpont.com/help/ai-agents/#agent-try) · [Check a SOL quote with curl](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#inspect-a-swap-quote-and-its-fee)
+
+[Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/) · [Local Node.js sandbox](https://www.bitpont.com/developers/quickstart/#sandbox)
 
 ## Build with Bitpont
 
