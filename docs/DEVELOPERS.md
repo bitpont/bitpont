@@ -140,7 +140,7 @@ A partial or stale snapshot stops the step. An empty `rows` array means no marke
 
 ### Inspect bridge tools with MCP
 
-Connect an MCP client to `https://www.bitpont.com/api/v1/mcp` using Streamable HTTP. After initialization, run `tools/list` in the default catalog. Look for `bitpont_searchTools` and `bitpont_getTool`.
+[Connect your MCP client to Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) using Streamable HTTP. Set the server URL to `https://www.bitpont.com/api/v1/mcp`. After initialization, run `tools/list` in the default catalog. The two discovery tools below inspect bridge permissions without requesting a quote. Keep approval enabled for dispatch.
 
 **1. Find the tool.** Send the following request through the connected client. The client supplies the JSON-RPC envelope. If it has a tool picker, select the tool in `params.name` and paste only the `arguments` object.
 
@@ -257,6 +257,8 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 
 ## Try an example in your browser
 
+[Compare a live swap](https://www.bitpont.com/swap/sol/usdc/) or [track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) on Bitpont.com. To send users to an exact market from a website, copy the pair URL, such as [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/). Keep amounts, wallet addresses and private workspace identifiers out of that link.
+
 [Check a swap receipt](https://bitpont.github.io/bitpont/fill-check/), [change the costs in a route comparison](https://bitpont.github.io/bitpont/route-benchmark/) or [step through a bridge transfer](https://bitpont.github.io/bitpont/bridge-monitor/). Calculations stay in your browser. Use public or synthetic inputs only. Each project also offers a downloadable HTML edition.
 
 ## Run a project locally
@@ -265,9 +267,9 @@ For an integration enquiry, see [Partnerships](PARTNERSHIPS.md). For a documenta
 | --- | --- |
 | Recover a lost submission response in a simulation | [Sandbox demo](https://github.com/bitpont/sandbox#recover-a-lost-response) |
 | Read GMX market identities | [JavaScript and TypeScript](https://github.com/bitpont/sdk-js) or [Python](https://github.com/bitpont/sdk-python) |
-| Embed a swap or bridge on a website | [Partner Kit](https://github.com/bitpont/integrations/releases/latest), [widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) and [reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
+| Embed a swap or bridge on a website | [Try Widget Studio on Bitpont.com](https://www.bitpont.com/developers/widgets/) · [Widget and relay setup](https://github.com/bitpont/integrations/blob/main/PARTNERS.md) · [Reuse terms](https://github.com/bitpont/integrations/blob/main/LICENSE) |
 | Request SOL and USDC quotes in a chat | [Hermes Agent plugin](#preview-a-swap-in-hermes-agent) |
-| Inspect a tool's access requirements | [Local MCP server](https://github.com/bitpont/mcp-server) and [agent skills](https://github.com/bitpont/agent-skills) |
+| Inspect a tool's access requirements | [Check a tool on Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/#field-example) · [Local adapter for stdio clients](https://github.com/bitpont/mcp-server#local-compatibility) |
 | Compare SPL token balances with a swap minimum | [Solana starter](#check-a-solana-swap-receipt) |
 | Export market observations | [Pipedream and CSV examples](https://github.com/bitpont/examples) |
 | Compare order-book depth with a swap estimate | [Hummingbot replay](https://github.com/bitpont/hummingbot-quote-comparison) |
