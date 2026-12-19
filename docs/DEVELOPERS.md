@@ -7,10 +7,18 @@
 | Task | Start here | What to check |
 | --- | --- | --- |
 | Preview a swap | [SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/) | Enter an amount to see estimated output, the minimum and fees. |
+| Compare a bridge route | [USDC from Ethereum to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/) | Check the destination contract, minimum received and any fees paid separately. |
+| Compare Earn markets | [Filter by network and asset](https://www.bitpont.com/earn/explore/) | Match the underlying token, separate base yield from incentives and [model costs](https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/). |
 | Read market data | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the response state, observation time and market addresses. |
 | Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | Inspect the required inputs for a bridge quote before calling any action. |
 
 For a wallet, bot or trading app, [review access limits](https://www.bitpont.com/developers/free-access/) and [discuss capacity with Bitpont](https://www.bitpont.com/business/#partner-start). Include your use case, networks and expected peak requests per minute.
+
+### How long would it take to recover transfer costs?
+
+On [Try a request](https://www.bitpont.com/help/ai-agents/#agent-try), select **Estimate yield after entry and exit costs** and click **Run example**. The example uses 100 USDC, a constant assumed 4.50% APY, 90 days and 0.20 USDC in total costs.
+
+Look for `breakEvenDayWithinYear` of `17` and `netChange` of `891259`. USDC has six decimals, so the modeled change is **0.891259 USDC**. To compare a different route, count each fee once and convert separately paid gas to the same units. If you already hold the asset on the destination network, leave out the inbound transfer cost. The example uses an assumed rate. Actual rates and withdrawal terms can change.
 
 ### Open a Sui market in Nightly
 

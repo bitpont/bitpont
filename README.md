@@ -31,6 +31,8 @@
 2. Check the network and token addresses. The result links to [USDC → ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/). Enter the amount you want to compare.
 3. Review the estimated output, minimum received and [route fees](https://www.bitpont.com/fees/). Opening a pair does not authorize a trade.
 
+**Comparing USDC yields on Base?** Open [Earn](https://www.bitpont.com/earn/explore/?utm_source=github&utm_medium=profile&utm_campaign=earn_compare), select **Base** and search for **USDC**. If your USDC is on Ethereum, [check how much would arrive on Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base) and include the transfer cost in your comparison.
+
 <details>
 <summary>Open a market in Phantom, MetaMask or Nightly</summary>
 
