@@ -192,6 +192,25 @@ To list bridge operations, connect to `https://www.bitpont.com/api/v1/mcp?produc
 
 ## Work with quotes and receipts
 
+### Review a payment with hosted MCP
+
+Connect over Streamable HTTP to `https://www.bitpont.com/api/v1/mcp` without a product filter. After initialization, use `prompts/list` to see the hosted prompts. For [field guidance](https://www.bitpont.com/help/ai-agents/#hosted-finance), send only the prompt name.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"prompts/get","params":{"name":"bitpont_check_funding"}}
+```
+
+| If you need to | Choose this prompt | Review |
+| --- | --- | --- |
+| Check a deposit | `bitpont_check_funding` | Compare native USDC, its network and contract or mint with the receiver’s instructions. |
+| Compare costs | `bitpont_compare_costs` | Match the inputs, minimum received and costs paid separately. Count each fee once. |
+| Check available funds | `bitpont_payment_readiness` | Allow for reserves, unsettled obligations and gas in the native token. |
+| Recover an interrupted attempt | `bitpont_transaction_recovery` | Use the original execution record. A missing receipt never authorizes a retry. |
+
+These four prompts require the hosted connection. They return guidance and cannot authorize a trade or establish a payment. Keep secrets, wallet details and private records out of prompts. Stop if a prompt is missing or the server is unavailable.
+
+For a supported swap, [verify the receipt](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/) in the original workspace. Match the fee recipient and asset. Count revenue only when `fee.state` is `verified` and `fee.receivedAmount` is present. For bridges, verify fee collection separately from delivery.
+
 ### Check fees before wallet approval
 
 1. Request a fresh quote through the [Bitpont API](https://www.bitpont.com/developers/api-reference/) or [hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/). Use the [terms for the selected route](https://www.bitpont.com/fees/). Fee rates and the asset charged can vary by product, network and provider.

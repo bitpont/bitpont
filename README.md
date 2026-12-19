@@ -166,6 +166,8 @@ Stop before requesting a quote.
 
 [Copy prompts for swaps, bridges, Earn and BTC perpetuals](https://github.com/bitpont/bitpont/blob/main/docs/MARKETS.md)
 
+**Before a payment**, use [Bitpont’s hosted finance prompts](https://www.bitpont.com/help/ai-agents/#hosted-finance) to review the receiving asset, compare costs, check gas or recover a previous attempt. [Try a request with no wallet data](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#review-a-payment-with-hosted-mcp). A prompt provides guidance. Verify delivery and any fee credit on the original receipt.
+
 [AI assistants](https://www.bitpont.com/ai/) · [Run a request](https://www.bitpont.com/help/ai-agents/#agent-try) · [Agent guides](https://www.bitpont.com/help/ai-agents/)
 
 <details>
