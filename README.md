@@ -1,5 +1,8 @@
 <p align="center">
   <a href="https://www.bitpont.com/"><strong>Bitpont</strong></a> ·
+  <a href="https://www.bitpont.com/earn/explore/"><strong>Earn</strong></a> ·
+  <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"><strong>Hosted MCP</strong></a> ·
+  <a href="https://www.bitpont.com/developers/"><strong>API</strong></a> ·
   <a href="https://t.me/BitpontBot"><strong>Telegram bot</strong></a> ·
   <a href="https://t.me/bitpont"><strong>Group</strong></a> ·
   <a href="https://x.com/bitpont"><strong>X</strong></a>
@@ -26,6 +29,13 @@
 </p>
 
 For swaps and bridges, check the [fees for your route](https://www.bitpont.com/fees/) and minimum received against a fresh Bitpont quote before signing. Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
+
+## Compare USDC supply rates on Bitpont Earn
+
+Open Aave V3 on [Base](https://www.bitpont.com/earn/base/aave/usdc/) and [Ethereum](https://www.bitpont.com/earn/ethereum/aave/usdc/). Check the USDC contract and available liquidity on each network. If you would need to move funds, [compare returns after costs](https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/) for the same amount and holding period.
+
+- **With an AI agent** · [Connect to Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) and ask it to compare the two reserves using only the public `bitpont_read_aave_reserve` lookup. Ask for the observation time with each rate.
+- **With the API** · Open the [Base response](https://www.bitpont.com/api/v1/read/aave.reserve?network=base) and [Ethereum response](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum). Compare `data.apy` only when both reserves are current, active, unfrozen and unpaused.
 
 ## Telegram bot
 
