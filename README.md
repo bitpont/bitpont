@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://www.bitpont.com/"><strong>Bitpont</strong></a> ·
+  <a href="https://www.bitpont.com/swap/networks/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=networks&amp;utm_content=nav"><strong>Swap</strong></a> ·
+  <a href="https://www.bitpont.com/bridge/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=bridge&amp;utm_content=nav#bridgeTicket"><strong>Bridge</strong></a> ·
   <a href="https://www.bitpont.com/earn/explore/"><strong>Earn</strong></a> ·
   <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"><strong>Hosted MCP</strong></a> ·
   <a href="https://www.bitpont.com/developers/"><strong>API</strong></a> ·
@@ -11,14 +13,21 @@
   <a href="https://x.com/bitpont"><strong>X</strong></a>
 </p>
 
-**Try a public API response** · [Aave on Ethereum](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) · [Morpho on Base](https://www.bitpont.com/api/v1/read/morpho.markets?network=base) · [Jupiter Lend on Solana](https://www.bitpont.com/api/v1/read/jupiter-lending.vaults) · [15 GET examples](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#public-get-requests-by-task)
+**Where do you need USDC?**
+
+| You have | Receive on Solana | Receive on Base |
+| --- | --- | --- |
+| SOL on Solana | [Swap SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=swap&utm_content=usdc_table#swap-workspace) | [Bridge SOL to USDC](https://www.bitpont.com/bridge/solana/sol/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=sol_to_base&utm_content=usdc_table#bridgeTicket) |
+| USDC on Ethereum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_solana&utm_content=usdc_table#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base&utm_content=usdc_table#bridgeTicket) |
+
+Enter an amount on Bitpont to see a fresh quote. Check the receiving network, minimum USDC and [route fees](https://www.bitpont.com/fees/) before you sign.
 
 <a name="try-bitpont"></a>
 <p align="center">
 <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><picture><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead.webp" width="100%" alt="Open Bitpont to swap, bridge, trade and earn."></picture></a><br>
+<a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap&amp;utm_content=card#swap-workspace"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap.webp" width="100%" alt="Preview a SOL to USDC swap on Solana"></picture></a><br>
+<a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=usdc_to_base&amp;utm_content=card#bridgeTicket"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge.webp" width="100%" alt="Compare USDC bridge routes from Ethereum to Base"></picture></a><br>
 <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=mcp"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/agents-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/agents-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/agents-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/agents.webp" width="49%" alt="Connect to hosted Bitpont MCP over Streamable HTTP"></picture></a> <a href="https://www.bitpont.com/developers/quickstart/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=api_start"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/api-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/api-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/api-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/api.webp" width="49%" alt="Bitpont REST API quickstart. Make your first request."></picture></a><br>
-<a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=swap"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/swap.webp" width="100%" alt="Preview a SOL to USDC swap on Solana"></picture></a><br>
-<a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=usdc_to_base"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/bridge.webp" width="100%" alt="Compare USDC bridge routes from Ethereum to Base"></picture></a><br>
 <a href="https://www.bitpont.com/earn/ethereum/aave/usdc/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=aave_ethereum"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/earn-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/earn-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/earn-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/earn.webp" width="100%" alt="Check supply rates and available USDC liquidity on Aave V3 on Ethereum"></picture></a><br>
 <a href="https://www.bitpont.com/perps/arbitrum/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=gmx_arbitrum"><picture><source media="(max-width: 980px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/derivatives-compact-dark.webp"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/derivatives-dark.webp"><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/derivatives-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/derivatives.webp" width="100%" alt="View BTC and ETH perpetuals with USDC collateral on Arbitrum through GMX V2"></picture></a>
 </p>
@@ -35,7 +44,7 @@
 
 **On this page** &nbsp; [Markets](#markets-and-wallets) · [Earn](#compare-usdc-supply-rates-on-bitpont-earn) · [Perpetuals](#perpetuals-options-and-funding) · [Telegram](#telegram-bot) · [Wallets](#wallets-and-receipts) · [Hosted MCP](#hosted-mcp) · [REST](#rest-api) · [SDKs](#javascript-and-python) · [Widgets](#build-with-bitpont) · [Projects](#project-directory)
 
-For swaps and bridges, check the [fees for your route](https://www.bitpont.com/fees/) and minimum received against a fresh Bitpont quote before signing. Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
+Leveraged positions can be liquidated. [Review trading risks](https://www.bitpont.com/risks/).
 
 ## Markets and wallets
 
@@ -44,11 +53,15 @@ Open a market and its public data side by side. These four requests work without
 | On Bitpont | Public API response |
 | :--- | :--- |
 | [Swap USDC for ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) | [Swap pairs on Base](https://www.bitpont.com/api/v1/agent/discovery/swap-pairs?network=base) |
-| [Bridge USDC from Ethereum to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base) | [Bridge networks](https://www.bitpont.com/api/v1/read/bridge.networks) |
+| [Bridge USDC from Ethereum to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base&utm_content=markets#bridgeTicket) | [Bridge networks](https://www.bitpont.com/api/v1/read/bridge.networks) |
 | [Aave V3 USDC on Ethereum](https://www.bitpont.com/earn/ethereum/aave/usdc/?utm_source=github&utm_medium=profile&utm_campaign=aave_ethereum) | [USDC reserve](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) |
 | [GMX perpetuals on Arbitrum](https://www.bitpont.com/perps/arbitrum/?utm_source=github&utm_medium=profile&utm_campaign=gmx_arbitrum) | [GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets) |
 
+**Try a public API response** · [Aave on Ethereum](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) · [Morpho on Base](https://www.bitpont.com/api/v1/read/morpho.markets?network=base) · [Jupiter Lend on Solana](https://www.bitpont.com/api/v1/read/jupiter-lending.vaults) · [15 GET examples](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#public-get-requests-by-task)
+
 ### Swap pairs and bridge routes
+
+Starting with SOL? [Check how the quote changes](https://github.com/bitpont/bitpont/blob/main/docs/MARKETS.md#sol-swap) when you receive USDC on Solana or Base.
 
 - **Swap** · [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) · [HYPE to USDC on HyperEVM](https://www.bitpont.com/swap/hyperevm/hype/usdc/) · [Solana pairs](https://www.bitpont.com/swap/pairs/) · [Find pairs by network](https://www.bitpont.com/swap/networks/)
 - **Bridge** · [Native USDC via Circle CCTP](https://www.bitpont.com/bridge/usdc/) · [ETH to native BTC](https://www.bitpont.com/bridge/bitcoin/) · [All routes](https://www.bitpont.com/bridge/routes/)
@@ -205,7 +218,7 @@ token addresses and the market link.
 Stop before requesting a quote.
 ```
 
-[Check the Base pair](https://www.bitpont.com/swap/base/usdc/eth/) · [Open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote)
+[Check the Base pair](https://www.bitpont.com/swap/base/usdc/eth/) · [Open SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=verify_quote&utm_content=guide#swap-workspace)
 
 [Run the example](https://www.bitpont.com/help/ai-agents/#agent-try). Select **Find USDC and ETH swap pairs on Base**, then **Run example**. Keep tool approvals on. Other tools can prepare or submit transactions.
 
