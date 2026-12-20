@@ -75,7 +75,7 @@ In private chat, use `/find base USDC` to look up contracts, `/saved` to refresh
 <details>
 <summary><strong>Swap pairs and bridge routes</strong></summary>
 
-- **Swap** · [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) · [HYPE to USDC on HyperEVM](https://www.bitpont.com/swap/hyperevm/hype/usdc/) · [All pairs](https://www.bitpont.com/swap/pairs/)
+- **Swap** · [USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) · [HYPE to USDC on HyperEVM](https://www.bitpont.com/swap/hyperevm/hype/usdc/) · [Solana pairs](https://www.bitpont.com/swap/pairs/) · [Find pairs by network](https://www.bitpont.com/swap/networks/)
 - **Bridge** · [Native USDC via Circle CCTP](https://www.bitpont.com/bridge/usdc/) · [ETH to native BTC](https://www.bitpont.com/bridge/bitcoin/) · [All routes](https://www.bitpont.com/bridge/routes/)
 - **Manage orders** · [Solver limit orders](https://www.bitpont.com/swap/intents/) · [Solana swaps and limit orders](https://www.bitpont.com/swap/) · [Plan a market-making strategy in MMPro](https://www.bitpont.com/mm/)
 
@@ -127,15 +127,15 @@ In [Earn](https://www.bitpont.com/earn/explore/), select **Base** and search for
 <details>
 <summary><strong>Perpetuals, options and funding</strong></summary>
 
-[Explore Hyperliquid spot and perpetuals](https://www.bitpont.com/perps/hyperliquid/) or [browse funding markets and options](https://www.bitpont.com/derivatives/). [Compare stock perpetuals and tokenized stocks](https://www.bitpont.com/stocks/). Equity-linked perpetuals do not give you shares.
+[Explore Hyperliquid spot and perpetuals](https://www.bitpont.com/perps/hyperliquid/) or [compare stock perpetuals and tokenized stocks](https://www.bitpont.com/stocks/). Equity-linked perpetuals do not give you shares.
 
 - **BTC** · [Live funding and open interest](https://www.bitpont.com/perps/hyperliquid/btc/) · [BTC calls and puts](https://www.bitpont.com/options/btc/)
 - **Rates and volatility** · [Boros funding markets](https://www.bitpont.com/derivatives/boros/) · [Options strategies](https://www.bitpont.com/derivatives/volatility/)
 - **Other markets** · [Synthetic futures](https://www.bitpont.com/futures/) · [Ostium on Arbitrum](https://www.bitpont.com/perps/ostium/)
 
-[Compare perpetual markets](https://www.bitpont.com/perps/markets/) across venues, or open [Solana](https://www.bitpont.com/perps/) or [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/). Check the collateral asset and execution network before placing an order.
+Select **Perpetuals** on [Bitpont Derivatives](https://www.bitpont.com/derivatives/) to compare venues, collateral and execution networks. For Solana, check the [contract specifications](https://www.bitpont.com/perps/markets/) before opening [Solana perps](https://www.bitpont.com/perps/). You can also open [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/).
 
-[Browse options](https://www.bitpont.com/options/) · [Understand funding rates](https://www.bitpont.com/help/funding-rates/) · [Check open positions](https://www.bitpont.com/portfolio/perps/)
+[Browse options](https://www.bitpont.com/options/) · [Boros funding rates and margin](https://www.bitpont.com/help/funding-rates/) · [Check open positions](https://www.bitpont.com/portfolio/perps/)
 
 </details>
 
