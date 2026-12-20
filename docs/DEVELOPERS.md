@@ -44,6 +44,32 @@ Check `state` before using `data.items`. Match the network, direction and token 
 
 The directory identifies a pair. To check liquidity and pricing, [open USDC to ETH on Base](https://www.bitpont.com/swap/base/usdc/eth/) and enter an amount. For the same lookup in an agent, [connect to Bitpont’s hosted MCP server](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) and ask for USDC to ETH on Base.
 
+### Public GET requests by task
+
+Open a response below or download the [Postman collection](Bitpont-public-reads.postman_collection.json) with **Download raw file** and import the JSON. Pick a single request and choose **Send**. All 15 examples use the hosted API with no scripts, wallet, environment variables or API key.
+
+Check `resource` and `state` before reading `data`. An HTTP 200 response can still be partial or stale. For time-sensitive data, check `freshness`, the age of `observedAt` and any row-level flags. An unknown observation time cannot establish a current price.
+
+| Open a response on Bitpont.com | What to inspect inside `data` |
+| --- | --- |
+| [Aave · Ethereum reserve](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) | Check symbol, asset and apy together with active, paused and frozen. |
+| [Morpho · Base markets](https://www.bitpont.com/api/v1/read/morpho.markets?network=base) | Match markets[].id to the loan and collateral tokens in params. Check failures and nextCursor. |
+| [Jupiter Lend · Solana vaults](https://www.bitpont.com/api/v1/read/jupiter-lending.vaults) | Identify each vault by vaults[].vaultAddress and inspect collateral and debt separately. |
+| [SparkLend · Supply rates](https://www.bitpont.com/api/v1/read/sparklend.markets) | Read rows[].supplyRate alongside asset and block. Check unavailable for missing rows. |
+| [Fluid · Credit vaults](https://www.bitpont.com/api/v1/read/fluid-credit.markets) | Check rows[].supported and reason for each vault. Follow nextCursor for more results. |
+| [LlamaLend · Collateral pairs](https://www.bitpont.com/api/v1/read/llamalend.markets) | Group rows by controller and compare asset and collateral at the reported block. |
+| [Pendle · Ethereum maturities](https://www.bitpont.com/api/v1/read/pendle.markets?network=ethereum&expired=0) | Compare markets[].expiry and underlyingAddress. Keep impliedApy separate from underlyingApy. |
+| [Solana Earn · Providers](https://www.bitpont.com/api/v1/read/solana-earn.providers) | Find providers[].id and name. This directory contains no yield estimates. |
+| [Boros · Rate markets](https://www.bitpont.com/api/v1/read/boros.markets) | Check markets[].marketId, maturity and status before comparing markApr and floatingApr. |
+| [Base · Swap pairs](https://www.bitpont.com/api/v1/agent/discovery/swap-pairs?network=base) | Inspect items[].from, to and workspace. Follow nextPage for more pairs. Obtain a live quote for pricing. |
+| [Bridges · Network coverage](https://www.bitpont.com/api/v1/read/bridge.networks) | Match chains[].id and family. Check isPartial and unavailableProviders before reporting coverage. |
+| [Hyperliquid · Perpetuals](https://www.bitpont.com/api/v1/read/hyperliquid.markets?kind=perp) | Use markets[].key and dex to distinguish venues with the same coin. Check stale. |
+| [Solana · Perpetual markets](https://www.bitpont.com/api/v1/read/solana-perps.markets) | Inspect markets[].marketIndex, oracleFresh and tradable. Read reason when a market is unavailable. |
+| [Ostium · Bid and ask](https://www.bitpont.com/api/v1/read/ostium.prices) | Inspect rows[].feed, time and stale individually. A partial response can include out-of-date prices. |
+| [GMX · Arbitrum markets](https://www.bitpont.com/api/v1/read/gmx.markets) | Compare markets[].address and available. Several markets can share a symbol. |
+
+See the [resource catalog](https://www.bitpont.com/api/v1/resources) for parameters, [full OpenAPI definition](https://www.bitpont.com/api/v1/openapi.json) for schemas and [usage limits](https://www.bitpont.com/developers/free-access/) before automating reads. For an AI client, [connect to hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP at `https://www.bitpont.com/api/v1/mcp`.
+
 ### Open Bitpont in an API client
 
 Choose one method. Reuse an existing connection or request if it already points to the same URL. Keep authentication off for this public read. Do not send wallet addresses or credentials.

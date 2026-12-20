@@ -8,6 +8,8 @@
   <a href="https://x.com/bitpont"><strong>X</strong></a>
 </p>
 
+**Try a public API response** · [Aave on Ethereum](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) · [Morpho on Base](https://www.bitpont.com/api/v1/read/morpho.markets?network=base) · [Jupiter Lend on Solana](https://www.bitpont.com/api/v1/read/jupiter-lending.vaults) · [15 GET examples](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#public-get-requests-by-task)
+
 <a name="try-bitpont"></a>
 <p align="center">
 <a href="https://www.bitpont.com/?utm_source=github&amp;utm_medium=profile&amp;utm_campaign=cover"><picture><source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead-compact.webp"><img src="https://raw.githubusercontent.com/bitpont/bitpont/main/assets/markets-v2/masthead.webp" width="100%" alt="Open Bitpont to swap, bridge, trade and earn."></picture></a><br>
@@ -239,6 +241,17 @@ curl -fsS "$api$route"
 ```
 
 Check that `state` is `available`. Look for `eth` and `btc` in `data.markets` and compare their symbols with [GMX on Arbitrum](https://www.bitpont.com/perps/arbitrum/). This request lists markets without placing an order.
+
+Choose a task to inspect the JSON directly on Bitpont.com. No wallet or API key is needed for these reads.
+
+| Task | Public GET requests | What to check |
+| --- | --- | --- |
+| Compare lending markets | [Aave](https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum) · [Morpho](https://www.bitpont.com/api/v1/read/morpho.markets?network=base) · [Jupiter Lend](https://www.bitpont.com/api/v1/read/jupiter-lending.vaults) | Asset addresses, collateral and reserve status |
+| Look up maturities | [Pendle](https://www.bitpont.com/api/v1/read/pendle.markets?network=ethereum&expired=0) · [Boros](https://www.bitpont.com/api/v1/read/boros.markets) | Expiry dates and the underlying asset |
+| Plan a transfer | [Base swap pairs](https://www.bitpont.com/api/v1/agent/discovery/swap-pairs?network=base) · [Bridge networks](https://www.bitpont.com/api/v1/read/bridge.networks) | Token and chain identifiers before requesting a live quote |
+| Identify a perpetual market | [Hyperliquid](https://www.bitpont.com/api/v1/read/hyperliquid.markets?kind=perp) · [Solana](https://www.bitpont.com/api/v1/read/solana-perps.markets) · [GMX](https://www.bitpont.com/api/v1/read/gmx.markets) | Venue, market identifiers and availability |
+
+[Import 15 public reads into Postman](https://github.com/bitpont/bitpont/blob/main/docs/DEVELOPERS.md#public-get-requests-by-task) · [Search the resource catalog](https://www.bitpont.com/api/v1/resources)
 
 [API home](https://www.bitpont.com/developers/) · [Quickstart](https://www.bitpont.com/developers/quickstart/) · [Reference](https://www.bitpont.com/developers/api-reference/) · [Access limits](https://www.bitpont.com/developers/free-access/)
 
