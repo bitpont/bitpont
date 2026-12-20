@@ -228,6 +228,8 @@ Restart Gemini CLI and run `/mcp` to check the connection. Try a Base pair looku
 
 ## REST API
 
+[Browse GET requests by task and connect an AI client](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md) · [Live OpenAPI specification](https://www.bitpont.com/api/v1/openapi.json)
+
 [Open the live response](https://www.bitpont.com/api/v1/read/gmx.markets) or run this public request without a wallet or API key.
 
 ```sh

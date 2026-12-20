@@ -2,6 +2,8 @@
 
 ## Try Bitpont without a wallet
 
+[Browse GET requests and AI client setup](API-GET.md) to choose a Bitpont.com endpoint, check its inputs and open a public example.
+
 [Run a public request on Bitpont.com](https://www.bitpont.com/help/ai-agents/#agent-try) or use the same inputs from your code. The examples below work without an API key or wallet.
 
 | Task | Start here | What to check |
