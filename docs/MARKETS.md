@@ -43,7 +43,7 @@ Check chain IDs `1` and `8453`. Use `apy` for supply. The `variableBorrowApr` fi
 
 ## SOL swap
 
-[Open SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/). Enter `0.01` SOL in the app. For the API, the same amount is `10000000` lamports. The example uses 50 basis points of slippage, or 0.5%.
+[Open SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/#swap-workspace). Enter `0.01` SOL in the app. For the API, the same amount is `10000000` lamports. The example uses 50 basis points of slippage, or 0.5%.
 
 **For both quotes below** — Bitpont reports `quotes:read` and `readOnlyHint: false`. These are POST requests. If your client permits only read-only tools, use the market links. Keep your existing permissions. Review the arguments in your client before approving a single estimate.
 
@@ -66,6 +66,12 @@ Stop after the quote. No wallet actions.
 USDC has six decimals. For example, `minOut` of `591632` means **0.591632 USDC**. This illustrates the units. Request a fresh quote for current prices. Check the fee mint before converting its units. A missing fee amount is unknown. A quote cannot prove that a fee was collected.
 
 [Check the documented request](https://www.bitpont.com/help/ai-agents/swaps-and-limit-orders/#field-example) · [Review route fees](https://www.bitpont.com/fees/)
+
+### Need USDC on Base instead?
+
+[Bridge SOL on Solana to USDC on Base](https://www.bitpont.com/bridge/solana/sol/base/usdc/?utm_source=github&utm_medium=repository&utm_campaign=sol_to_base&utm_content=markets#bridgeTicket). Enter the same SOL amount and check that the receiving wallet accepts USDC on Base. The swap above leaves the USDC on Solana.
+
+The two quotes can charge fees in different assets. A Jupiter quote can show a fee in USDC. A supported direct deBridge quote for 1 SOL includes a Bitpont fee of 0.004 SOL in its estimate. Check the selected provider, [route fees](https://www.bitpont.com/fees/), minimum USDC and any extra source costs. Compare only routes that deliver to the network you need.
 
 ## USDC bridge
 

@@ -8,8 +8,9 @@
 
 | Task | Start here | What to check |
 | --- | --- | --- |
-| Preview a swap | [SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/) | Enter an amount to see estimated output, the minimum and fees. |
-| Compare a bridge route | [USDC from Ethereum to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/) | Check the destination contract, minimum received and any fees paid separately. |
+| Preview a swap | [SOL to USDC on Solana](https://www.bitpont.com/swap/sol/usdc/#swap-workspace) | Enter an amount to see estimated output, the minimum and fees. |
+| Swap across networks | [SOL on Solana to USDC on Base](https://www.bitpont.com/bridge/solana/sol/base/usdc/?utm_source=github&utm_medium=repository&utm_campaign=sol_to_base&utm_content=developers#bridgeTicket) | Verify both networks and the destination token. Check which asset covers the fee. |
+| Compare a bridge route | [USDC from Ethereum to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/#bridgeTicket) | Check the destination contract, minimum received and any fees paid separately. |
 | Compare Earn markets | [Filter by network and asset](https://www.bitpont.com/earn/explore/) | Match the underlying token, separate base yield from incentives and [model costs](https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/). |
 | Read market data | [Open the GMX response](https://www.bitpont.com/api/v1/read/gmx.markets) | Check the response state, observation time and market addresses. |
 | Connect an AI agent | [Set up hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) | Inspect the required inputs for a bridge quote before calling any action. |
