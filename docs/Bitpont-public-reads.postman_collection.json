@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "Bitpont | Public DeFi market data",
+    "description": "Choose one public GET at a time. Check state, freshness and observedAt before using a result. A successful response may be partial or stale. See https://www.bitpont.com/developers/free-access/ for usage limits.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Lending and collateral",
+      "item": [
+        {
+          "name": "Aave · Ethereum reserve",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum",
+            "description": "In data, check symbol, asset and apy together with active, paused and frozen."
+          }
+        },
+        {
+          "name": "Morpho · Base markets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/morpho.markets?network=base",
+            "description": "In data, match markets[].id to the loan and collateral tokens in params. Check failures and nextCursor."
+          }
+        },
+        {
+          "name": "Jupiter Lend · Solana vaults",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/jupiter-lending.vaults",
+            "description": "In data, identify each vault by vaults[].vaultAddress and inspect collateral and debt separately."
+          }
+        },
+        {
+          "name": "SparkLend · Supply rates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/sparklend.markets",
+            "description": "In data, read rows[].supplyRate alongside asset and block. Check unavailable for missing rows."
+          }
+        },
+        {
+          "name": "Fluid · Credit vaults",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/fluid-credit.markets",
+            "description": "In data, check rows[].supported and reason for each vault. Follow nextCursor for more results."
+          }
+        },
+        {
+          "name": "LlamaLend · Collateral pairs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/llamalend.markets",
+            "description": "In data, group rows by controller and compare asset and collateral at the reported block."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Yield and maturities",
+      "item": [
+        {
+          "name": "Pendle · Ethereum maturities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/pendle.markets?network=ethereum&expired=0",
+            "description": "In data, compare markets[].expiry and underlyingAddress. Keep impliedApy separate from underlyingApy."
+          }
+        },
+        {
+          "name": "Solana Earn · Providers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/solana-earn.providers",
+            "description": "In data, find providers[].id and name. This directory contains no yield estimates."
+          }
+        },
+        {
+          "name": "Boros · Rate markets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/boros.markets",
+            "description": "In data, check markets[].marketId, maturity and status before comparing markApr and floatingApr."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Swaps and bridges",
+      "item": [
+        {
+          "name": "Base · Swap pairs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/agent/discovery/swap-pairs?network=base",
+            "description": "In data, inspect items[].from, to and workspace. Follow nextPage for more pairs. Obtain a live quote for pricing."
+          }
+        },
+        {
+          "name": "Bridges · Network coverage",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/bridge.networks",
+            "description": "In data, match chains[].id and family. Check isPartial and unavailableProviders before reporting coverage."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Perpetuals and price feeds",
+      "item": [
+        {
+          "name": "Hyperliquid · Perpetuals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/hyperliquid.markets?kind=perp",
+            "description": "In data, use markets[].key and dex to distinguish venues with the same coin. Check stale."
+          }
+        },
+        {
+          "name": "Solana · Perpetual markets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/solana-perps.markets",
+            "description": "In data, inspect markets[].marketIndex, oracleFresh and tradable. Read reason when a market is unavailable."
+          }
+        },
+        {
+          "name": "Ostium · Bid and ask",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/ostium.prices",
+            "description": "In data, inspect rows[].feed, time and stale individually. A partial response can include out-of-date prices."
+          }
+        },
+        {
+          "name": "GMX · Arbitrum markets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "https://www.bitpont.com/api/v1/read/gmx.markets",
+            "description": "In data, compare markets[].address and available. Several markets can share a symbol."
+          }
+        }
+      ]
+    }
+  ]
+}
