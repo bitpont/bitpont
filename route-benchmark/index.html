@@ -19,6 +19,8 @@ p{color:#d8e6eb;margin:0 0 24px}a{color:#08685e;text-underline-offset:3px}a:focu
 li{counter-increment:n;position:relative;padding-left:39px}li+li{margin-top:19px}li:before{content:counter(n);position:absolute;left:0;border-radius:50%;background:#e2f6f1;color:#076455;font-weight:700;font-size:14px;line-height:28px;width:28px;text-align:center}
 li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding:20px 4px;gap:12px 24px;font-size:14px}footer span{margin-left:auto;color:#536572}
 @media(max-width:740px){article{grid-template-columns:1fr}footer span{margin:0;width:100%}}
+aside{margin-top:16px;padding:20px clamp(20px,4vw,36px);background:#e5f4f0;border-radius:16px;overflow-wrap:anywhere}
+aside h2{margin:0 0 7px;font-size:18px}aside p{color:#274454;margin:0;font-size:15px}aside a{color:#07574f}
 </style></head>
 <body><main>
 <header><a href="https://www.bitpont.com/">bitpont</a><span>Route Benchmark</span></header>
@@ -29,5 +31,6 @@ li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding
 <small>Opens www.bitpont.com</small>
 </section>
 <section><h2>What to compare</h2><ol><li><strong>Estimate</strong><span>Match the network, token addresses and input amount. Refresh a stale quote.</span></li><li><strong>Settlement</strong><span>Check the original receipt. Compare attributable output with the minimum in the same token units.</span></li><li><strong>Fees</strong><span>Check the fee recipient and verified amount. Count each cost only once.</span></li></ol></section></article>
+<aside><h2>Check a quote request before sending it</h2><p>Open the <a href="https://www.bitpont.com/api/v1/agent/discovery/swap-integration?network=solana">Solana request example</a>. Match the two mint addresses in <code>data.quoteRequest.body</code> to the intended assets. Check the <a href="https://www.bitpont.com/help/ai-agents/?tool=swapNetworkQuote#agent-explorer">quote tool inputs</a> before requesting a live price.</p></aside>
 <footer><a href="https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt">Check a receipt</a><a href="https://www.bitpont.com/fees/">Route fees</a><a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Hosted MCP</a><span>Enter private details only on Bitpont.com.</span></footer>
 </main></body></html>

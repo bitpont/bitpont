@@ -19,6 +19,8 @@ p{color:#d8e6eb;margin:0 0 24px}a{color:#08685e;text-underline-offset:3px}a:focu
 li{counter-increment:n;position:relative;padding-left:39px}li+li{margin-top:19px}li:before{content:counter(n);position:absolute;left:0;border-radius:50%;background:#e2f6f1;color:#076455;font-weight:700;font-size:14px;line-height:28px;width:28px;text-align:center}
 li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding:20px 4px;gap:12px 24px;font-size:14px}footer span{margin-left:auto;color:#536572}
 @media(max-width:740px){article{grid-template-columns:1fr}footer span{margin:0;width:100%}}
+aside{margin-top:16px;padding:20px clamp(20px,4vw,36px);background:#e5f4f0;border-radius:16px;overflow-wrap:anywhere}
+aside h2{margin:0 0 7px;font-size:18px}aside p{color:#274454;margin:0;font-size:15px}aside a{color:#07574f}
 </style></head>
 <body><main>
 <header><a href="https://www.bitpont.com/">bitpont</a><span>Bridge delivery</span></header>
@@ -29,5 +31,6 @@ li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding
 <small>Opens www.bitpont.com</small>
 </section>
 <section><h2>What to verify</h2><ol><li><strong>Source</strong><span>Match the source transaction, order ID and both networks.</span></li><li><strong>Destination</strong><span>Wait for confirmed delivery. A source transaction alone cannot prove arrival.</span></li><li><strong>Fee evidence</strong><span>Check fee settlement separately. A credit can still be pending after delivery.</span></li></ol></section></article>
+<aside><h2>Check delivery from an app</h2><p>Open the <a href="https://www.bitpont.com/help/ai-agents/?tool=bridgeStatus#agent-explorer">bridgeStatus tool definition</a> to check which IDs the provider needs. The <a href="https://www.bitpont.com/developers/quickstart/#bridge-agent">Bridge Directory API</a> identifies a token pair. Use the transfer status and destination transaction to verify arrival.</p></aside>
 <footer><a href="https://www.bitpont.com/help/ai-agents/cross-chain-bridge/">Verification guide</a><a href="https://www.bitpont.com/fees/">Route fees</a><a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Hosted MCP</a><span>Enter private details only on Bitpont.com.</span></footer>
 </main></body></html>

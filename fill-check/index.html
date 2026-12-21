@@ -19,6 +19,8 @@ p{color:#d8e6eb;margin:0 0 24px}a{color:#08685e;text-underline-offset:3px}a:focu
 li{counter-increment:n;position:relative;padding-left:39px}li+li{margin-top:19px}li:before{content:counter(n);position:absolute;left:0;border-radius:50%;background:#e2f6f1;color:#076455;font-weight:700;font-size:14px;line-height:28px;width:28px;text-align:center}
 li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding:20px 4px;gap:12px 24px;font-size:14px}footer span{margin-left:auto;color:#536572}
 @media(max-width:740px){article{grid-template-columns:1fr}footer span{margin:0;width:100%}}
+aside{margin-top:16px;padding:20px clamp(20px,4vw,36px);background:#e5f4f0;border-radius:16px;overflow-wrap:anywhere}
+aside h2{margin:0 0 7px;font-size:18px}aside p{color:#274454;margin:0;font-size:15px}aside a{color:#07574f}
 </style></head>
 <body><main>
 <header><a href="https://www.bitpont.com/">bitpont</a><span>Swap receipt</span></header>
@@ -29,5 +31,6 @@ li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding
 <small>Opens www.bitpont.com</small>
 </section>
 <section><h2>What to verify</h2><ol><li><strong>Transaction</strong><span>Match the venue, network, wallet and token identities to the original order.</span></li><li><strong>Actual output</strong><span>Compare the attributable output with the minimum in the same token units. Missing output is unknown.</span></li><li><strong>Fee evidence</strong><span>Record a fee only when its status is verified and the received amount is present.</span></li></ol></section></article>
+<aside><h2>Compare the receipt fields</h2><p>Inspect the <a href="https://www.bitpont.com/help/ai-agents/?tool=swapReceipt#agent-explorer">swapReceipt tool definition</a>. Compare <code>actualOutput</code> and <code>minimumOutput</code> in the same base units. If the receipt is incomplete, follow the <a href="https://www.bitpont.com/developers/agent-recovery/#swap-settlement">settlement checks</a> before retrying.</p></aside>
 <footer><a href="https://www.bitpont.com/help/ai-agents/verified-swap-receipts/">Verification guide</a><a href="https://www.bitpont.com/fees/">Route fees</a><a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Hosted MCP</a><span>Enter private details only on Bitpont.com.</span></footer>
 </main></body></html>
