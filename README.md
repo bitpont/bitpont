@@ -71,6 +71,8 @@ Tokens can share a symbol. [Check the contract on the right network](https://git
 
 ## Compare USDC supply rates on Bitpont Earn
 
+[Would you spend $5 to move $500 in USDC?](docs/USDC.md) Compare three balances over 90 days, account for bridge fees and try the read-only AI prompt.
+
 Aave V3 has separate USDC reserves on Base and Ethereum. Open each reserve beside its API response and match the contract, available liquidity and observation time.
 
 | Open the Aave V3 reserve | Inspect the JSON |
