@@ -39,7 +39,8 @@ jobs:
               return file.read_text(encoding="utf-8")
 
           api = "https://www.bitpont.com/api/v1"
-          endpoint = api + "/mcp"
+          base_url = api + "/mcp"
+          endpoint = base_url + "?catalog=full"
           extension = decode(read("gemini-extension.json"))
           assert set(extension) == {"name", "version", "description", "mcpServers"}
           assert extension["name"] == "bitpont"
@@ -52,13 +53,13 @@ jobs:
               assert "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/" in doc
               assert not re.search(r"BITPONT_API_BASE|bitpont-agent-mcp|#local-compatibility|localhost|127\.0\.0\.1", doc)
               for url in re.findall(r"https?://[^\s\x60<>\"()]+/api/v1/mcp[^\s\x60<>\"()]*", doc):
-                  assert url in {endpoint, endpoint + "?product=bridge"}, url
+                  assert url in {endpoint, base_url + "?product=bridge", base_url + "?catalog=compact"}, url
           assert "\n" + endpoint + "\n" in profile
           assert "### Check fees before wallet approval" in guide
           assert [line.strip() for line in profile.splitlines() if re.search(r"\bmcp add\b", line)] == [
-              "codex mcp add bitpont --url " + endpoint,
-              "claude mcp add --transport http --scope local bitpont " + endpoint,
-              "agy mcp add --type http bitpont " + endpoint,
+              "codex mcp add bitpont --url " + chr(34) + endpoint + chr(34),
+              "claude mcp add --transport http --scope local bitpont " + chr(34) + endpoint + chr(34),
+              "agy mcp add --type http bitpont " + chr(34) + endpoint + chr(34),
           ]
 
           # Review the settings inside both install links, including encoded parameters.
@@ -88,5 +89,11 @@ jobs:
           assert not {"servers", "requestBody"}.intersection(op["get"])
           vega = decode(read("docs/GMX.vega.json"))
           assert [d["url"] for d in vega["data"] if "url" in d] == [api + "/read/gmx.markets"]
+          for name in ("sdk-js", "sdk-python"):
+              assert f"https://github.com/bitpont/{name}/releases/tag/v0.1.1" in profile
+          assert "github:bitpont/sdk-js#v0.1.1" in profile
+          assert "bitpont/sdk-python.git@v0.1.1" in profile
+          assert "docs/INTEGRATION-REVIEW.md" in profile
+          assert "https://www.bitpont.com/fees/" in read("docs/INTEGRATION-REVIEW.md")
           print("Verified hosted Gemini, CLI, editor links, fee guidance and GMX destinations.")
           PY

@@ -13,6 +13,19 @@
   <a href="https://x.com/bitpont"><strong>X</strong></a>
 </p>
 
+## Developer quickstart
+
+| Start here | Try it | What to verify |
+| --- | --- | --- |
+| Read a market | [GMX on Arbitrum](https://www.bitpont.com/api/v1/read/gmx.markets) · [JavaScript](https://github.com/bitpont/sdk-js/releases/tag/v0.1.1) · [Python](https://github.com/bitpont/sdk-python/releases/tag/v0.1.1) | Check availability, observation time and market address. No API key or wallet required. |
+| Connect an AI agent | [Hosted MCP setup](#hosted-mcp) · [Read-only endpoints](https://www.bitpont.com/developers/mcp-endpoints/) | Choose the permissions the app needs. Inspect a tool before approving a call. |
+| Fund a checkout | [Try the Base simulator](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding#simulate-a-base-checkout) · [Add the seven-network panel](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding#add-the-funding-panel) | Offer a route only for a confirmed shortfall. Refresh the destination balance and obtain separate approval for payment. |
+
+[Integration review checklist](https://github.com/bitpont/bitpont/blob/main/docs/INTEGRATION-REVIEW.md) · [API quickstart](https://www.bitpont.com/developers/quickstart/) · [Route fees](https://www.bitpont.com/fees/)
+
+<details>
+<summary>Find USDC routes to Solana or Base</summary>
+
 **Where do you need USDC?**
 
 | You have | Receive on Solana | Receive on Base |
@@ -24,7 +37,7 @@
 
 Enter an amount on Bitpont to see a fresh quote. Check the receiving network, minimum USDC and [route fees](https://www.bitpont.com/fees/) before you sign.
 
-**Building a wallet or an x402 checkout?** [Add a USDC funding panel](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding) for seven networks. When a payer is short, offer a swap or bridge on Bitpont. Verify the credit before asking the payer to approve a separate payment.
+</details>
 
 <a name="try-bitpont"></a>
 <p align="center">
@@ -195,10 +208,10 @@ Start in [Portfolio](https://www.bitpont.com/portfolio/) to see wallet assets. [
 
 ## Hosted MCP
 
-Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwIn0%3D&name=bitpont). For other clients, choose Streamable HTTP and paste this URL.
+Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%253Fcatalog%253Dfull%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwP2NhdGFsb2c9ZnVsbCJ9&name=bitpont). For other clients, choose Streamable HTTP. Keep the query string to request all **1,253 named tools**. Follow every `nextCursor` returned by `tools/list`. Clients may display a smaller selection. The full connection includes tools that can prepare transactions. Keep approval prompts enabled.
 
 ```text
-https://www.bitpont.com/api/v1/mcp
+https://www.bitpont.com/api/v1/mcp?catalog=full
 ```
 
 [Connection settings](https://github.com/bitpont/mcp-server) · [Cursor, OpenAI and GitHub Copilot](https://github.com/bitpont/mcp-server/blob/main/guides/api/README.md) · [All client guides](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md#connect-an-ai-client)
@@ -245,21 +258,21 @@ Use one connection per client. [Check client settings](https://www.bitpont.com/d
 **Codex CLI**
 
 ```sh
-codex mcp add bitpont --url https://www.bitpont.com/api/v1/mcp
+codex mcp add bitpont --url "https://www.bitpont.com/api/v1/mcp?catalog=full"
 codex mcp get bitpont
 ```
 
 **Claude Code** · Use the current project’s local settings.
 
 ```sh
-claude mcp add --transport http --scope local bitpont https://www.bitpont.com/api/v1/mcp
+claude mcp add --transport http --scope local bitpont "https://www.bitpont.com/api/v1/mcp?catalog=full"
 claude mcp get bitpont
 ```
 
 **Antigravity CLI.** Check both `agy plugin list` and `agy mcp list`. If neither contains Bitpont, add the hosted endpoint once.
 
 ```sh
-agy mcp add --type http bitpont https://www.bitpont.com/api/v1/mcp
+agy mcp add --type http bitpont "https://www.bitpont.com/api/v1/mcp?catalog=full"
 agy mcp list
 ```
 
@@ -322,7 +335,7 @@ Open a response directly or [import the Postman collection](https://github.com/b
 
 [Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/) · [Validate a workflow on Bitpont.com](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/)
 
-Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a proposed SOL swap or USDC bridge without running either action. Inspect `bitpont_checkWorkflow` with `bitpont_getTool` before using it. A successful input check provides no quote, authorization or settlement evidence.
+Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a proposed SOL swap or USDC bridge without running either action. Inspect `bitpont_checkWorkflow` with `bitpont_describeTool` before using it. A successful input check provides no quote, authorization or settlement evidence.
 
 [↑ Back to top](#bitpont-onchain-finance)
 
@@ -335,7 +348,7 @@ Read the same [GMX market list](https://www.bitpont.com/api/v1/read/gmx.markets)
 Use Git and Node.js 24 or newer. [JavaScript SDK](https://github.com/bitpont/sdk-js) · [Full market example](https://github.com/bitpont/sdk-js/blob/main/examples/markets.mjs)
 
 ```sh
-npm install github:bitpont/sdk-js#8ae1451f5f82e2141c52d2f99e7bd18952e528b0
+npm install github:bitpont/sdk-js#v0.1.1
 ```
 
 Save as `markets.mjs` and run `node markets.mjs`.
@@ -353,7 +366,7 @@ console.log(result.state, result.freshness, result.observedAt)
 Use Git and a Python 3.10+ virtual environment. [Python SDK](https://github.com/bitpont/sdk-python) · [Full market example](https://github.com/bitpont/sdk-python/blob/main/examples/gmx_markets.py)
 
 ```sh
-python -m pip install "bitpont-sdk @ git+https://github.com/bitpont/sdk-python.git@53ad8a02120f1778671664cc051dcabeeb165134"
+python -m pip install "bitpont-sdk @ git+https://github.com/bitpont/sdk-python.git@v0.1.1"
 ```
 
 Save as `markets.py` and run `python markets.py`.
