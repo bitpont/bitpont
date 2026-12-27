@@ -69,7 +69,7 @@ Check `resource` and `state` before reading `data`. An HTTP 200 response can sti
 | [Ostium · Bid and ask](https://www.bitpont.com/api/v1/read/ostium.prices) | Inspect rows[].feed, time and stale individually. A partial response can include out-of-date prices. |
 | [GMX · Arbitrum markets](https://www.bitpont.com/api/v1/read/gmx.markets) | Compare markets[].address and available. Several markets can share a symbol. |
 
-See the [resource catalog](https://www.bitpont.com/api/v1/resources) for parameters, [full OpenAPI definition](https://www.bitpont.com/api/v1/openapi.json) for schemas and [usage limits](https://www.bitpont.com/developers/free-access/) before automating reads. For an AI client, [connect to hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP at `https://www.bitpont.com/api/v1/mcp`.
+See the [resource catalog](https://www.bitpont.com/api/v1/resources) for parameters, [full OpenAPI definition](https://www.bitpont.com/api/v1/openapi.json) for schemas and [usage limits](https://www.bitpont.com/developers/free-access/) before automating reads. For an AI client, [connect to hosted MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) over Streamable HTTP at `https://www.bitpont.com/api/v1/mcp?catalog=full`.
 
 ### Open Bitpont in an API client
 
@@ -78,14 +78,14 @@ Choose one method. Reuse an existing connection or request if it already points 
 | Client | Start here | Check before continuing |
 | --- | --- | --- |
 | Hoppscotch | [Try the public GET](https://hoppscotch.io/?v=1&method=GET&endpoint=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) | Use a fresh private window. Confirm the URL below, no auth, no scripts and no extra parameters. Choose **Send**. |
-| Glama Inspector | [Search Bitpont’s tools](https://glama.ai/mcp/inspector?servers=%5B%7B%22id%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%2C%22name%22%3A%22Bitpont%22%2C%22url%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%22%7D%5D&tab=tools&tool=bitpont_searchTools) | Verify the Bitpont endpoint and `bitpont_searchTools`. Use `{"query":"gmx.markets","limit":1}`. Look for `bitpont_read_gmx_markets`. This search only returns metadata. |
+| Glama Inspector | [Search Bitpont’s tools](https://glama.ai/mcp/inspector?servers=%5B%7B%22id%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%3Fcatalog%3Dcompact%22%2C%22name%22%3A%22Bitpont%22%2C%22url%22%3A%22https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%3Fcatalog%3Dcompact%22%7D%5D&tab=tools&tool=bitpont_searchTools) | Verify the Bitpont endpoint and `bitpont_searchTools`. Use `{"query":"gmx.markets","limit":1}`. Look for `bitpont_read_gmx_markets`. This search only returns metadata. |
 | Insomnia Desktop | [Import the GMX request](https://app.insomnia.rest/run?curl=curl%20https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fread%2Fgmx.markets) | Sign in to Insomnia, review the cURL import and confirm the GET URL below before choosing **Send**. |
 | Bruno | [Fetch one request](https://fetch.usebruno.com/?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbitpont%2Fbitpont%2Fmain%2Fdocs%2FGMX.openapi.json&type=openapi) | Import the [read-only OpenAPI file](GMX.openapi.json). If prompted for a server, use `https://www.bitpont.com/api/v1`. Inspect the resolved URL before sending. |
-| Insomnia MCP | [Open the hosted endpoint](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp) | Confirm `https://www.bitpont.com/api/v1/mcp` and Streamable HTTP. Choose **Connect** and inspect the tools. |
+| Insomnia MCP | [Open the hosted endpoint](https://app.insomnia.rest/run?mcp=https%3A%2F%2Fwww.bitpont.com%2Fapi%2Fv1%2Fmcp%3Fcatalog%3Dfull) | Confirm `https://www.bitpont.com/api/v1/mcp?catalog=full` and Streamable HTTP. Choose **Connect** and inspect the tools. |
 
 The REST request is `GET https://www.bitpont.com/api/v1/read/gmx.markets`. The [single-operation specification](https://raw.githubusercontent.com/bitpont/bitpont/main/docs/GMX.openapi.json) includes only this public request. Review [the complete API](https://www.bitpont.com/api/v1/openapi.json) for other operations. The import links pass the public request, file URL or server address to the selected client’s website.
 
-Glama may relay inputs to the server through its proxy. For a live MCP check in a connected client, select `bitpont_getTool` and supply `{"name":"bitpont_read_gmx_markets"}`. Expect `gmx.markets`, method `GET`, scope `discovery:read` and public read-only access. Stop if those checks fail. For a live lookup, approve only this call to `bitpont_callTool`.
+Glama may relay inputs to the server through its proxy. For a live metadata check on the compact connection (`https://www.bitpont.com/api/v1/mcp?catalog=compact`), select `bitpont_getTool` and supply `{"name":"bitpont_read_gmx_markets"}`. Expect `gmx.markets`, method `GET`, scope `discovery:read` and public read-only access. Stop if those checks fail. For a live lookup, approve only this call to `bitpont_callTool`.
 
 ```json
 {"name":"bitpont_read_gmx_markets","arguments":{}}
@@ -179,7 +179,7 @@ A partial or stale snapshot stops the step. An empty `rows` array means no marke
 
 ### Inspect bridge tools with MCP
 
-[Connect your MCP client to Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) using Streamable HTTP. Set the server URL to `https://www.bitpont.com/api/v1/mcp`. After initialization, run `tools/list` in the default catalog. The two discovery tools below inspect bridge permissions without requesting a quote. Keep approval enabled for dispatch.
+[Connect your MCP client to Bitpont.com](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) using Streamable HTTP. The full catalogue uses `https://www.bitpont.com/api/v1/mcp?catalog=full` with `bitpont_findTools` and `bitpont_describeTool`. For this compact example set the URL to `https://www.bitpont.com/api/v1/mcp?catalog=compact` and run `tools/list` after initialization. The two discovery tools below inspect bridge permissions without requesting a quote. Keep approval enabled for dispatch.
 
 **1. Find the tool.** Send the following request through the connected client. The client supplies the JSON-RPC envelope. If it has a tool picker, select the tool in `params.name` and paste only the `arguments` object.
 
@@ -223,7 +223,7 @@ To list bridge operations, connect to `https://www.bitpont.com/api/v1/mcp?produc
 
 ### Review a payment with hosted MCP
 
-Connect over Streamable HTTP to `https://www.bitpont.com/api/v1/mcp` without a product filter. After initialization, use `prompts/list` to see the hosted prompts. For [field guidance](https://www.bitpont.com/help/ai-agents/#hosted-finance), send only the prompt name.
+Connect over Streamable HTTP to `https://www.bitpont.com/api/v1/mcp?catalog=full` without a product filter. After initialization, use `prompts/list` to see the hosted prompts. For [field guidance](https://www.bitpont.com/help/ai-agents/#hosted-finance), send only the prompt name.
 
 ```json
 {"jsonrpc":"2.0","id":1,"method":"prompts/get","params":{"name":"bitpont_check_funding"}}
@@ -249,7 +249,7 @@ For a supported swap, [verify the receipt](https://www.bitpont.com/help/ai-agent
 
 ### Check the original execution on Bitpont
 
-Use `bitpont_getTool` to inspect the specific capability first. Keep approvals enabled for `bitpont_callTool`. Use a trusted client in the original workspace for private lookups. Keep workspace credentials out of prompts and URLs.
+Inspect the capability using `bitpont_describeTool` in full mode or `bitpont_getTool` in compact mode. Keep approvals enabled for direct calls and compact dispatch. Use a trusted client in the original workspace for private lookups. Keep workspace credentials out of prompts and URLs.
 
 | Task | On Bitpont.com | Hosted MCP |
 | --- | --- | --- |
@@ -299,7 +299,7 @@ Open [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioS
 
 Match the transaction, wallet and token accounts to the reviewed order. Check finality and compare attributable `actualOutput` with `minimumOutput` in the same token’s base units. A balance change can include other movements. Leave missing output unknown.
 
-Inspect `bitpont_swapReceipt` using `bitpont_getTool` before using an authorized client. Keep identifiers, workspace secrets and receipts out of public prompts. Follow the [verification guide](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/) to check the fee recipient, token, verified status and received amount separately.
+Inspect `bitpont_swapReceipt` with `bitpont_describeTool` in full mode or `bitpont_getTool` in compact mode before using an authorized client. Keep identifiers, workspace secrets and receipts out of public prompts. Follow the [verification guide](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/) to check the fee recipient, token, verified status and received amount separately.
 
 ## Start with one user outcome
 
