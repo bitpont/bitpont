@@ -18,9 +18,13 @@
 | You have | Receive on Solana | Receive on Base |
 | --- | --- | --- |
 | SOL on Solana | [Swap SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=swap&utm_content=usdc_table#swap-workspace) | [Bridge SOL to USDC](https://www.bitpont.com/bridge/solana/sol/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=sol_to_base&utm_content=usdc_table#bridgeTicket) |
+| ETH on Base | [Bridge ETH to USDC](https://www.bitpont.com/bridge/base/eth/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=base_eth_to_solana#bridgeTicket) | [Swap ETH to USDC](https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=base_eth_to_usdc#swap-workspace) |
 | USDC on Ethereum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_solana&utm_content=usdc_table#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base&utm_content=usdc_table#bridgeTicket) |
+| USDC on Arbitrum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_solana#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_base#bridgeTicket) |
 
 Enter an amount on Bitpont to see a fresh quote. Check the receiving network, minimum USDC and [route fees](https://www.bitpont.com/fees/) before you sign.
+
+**Building a wallet or an x402 checkout?** [Add a USDC funding panel](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding) for seven networks. When a payer is short, offer a swap or bridge on Bitpont. Verify the credit before asking the payer to approve a separate payment.
 
 <a name="try-bitpont"></a>
 <p align="center">
