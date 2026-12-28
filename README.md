@@ -13,20 +13,9 @@
   <a href="https://x.com/bitpont"><strong>X</strong></a>
 </p>
 
-## Developer quickstart
+## Get USDC on Solana or Base
 
-| Start here | Try it | What to verify |
-| --- | --- | --- |
-| Read a market | [GMX on Arbitrum](https://www.bitpont.com/api/v1/read/gmx.markets) · [JavaScript](https://github.com/bitpont/sdk-js/releases/tag/v0.1.1) · [Python](https://github.com/bitpont/sdk-python/releases/tag/v0.1.1) | Check availability, observation time and market address. No API key or wallet required. |
-| Connect an AI agent | [Hosted MCP setup](#hosted-mcp) · [Read-only endpoints](https://www.bitpont.com/developers/mcp-endpoints/) | Choose the permissions the app needs. Inspect a tool before approving a call. |
-| Fund a checkout | [Try the Base simulator](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding#simulate-a-base-checkout) · [Add the seven-network panel](https://github.com/bitpont/integrations/tree/main/examples/usdc-funding#add-the-funding-panel) | Offer a route only for a confirmed shortfall. Refresh the destination balance and obtain separate approval for payment. |
-
-[Integration review checklist](https://github.com/bitpont/bitpont/blob/main/docs/INTEGRATION-REVIEW.md) · [API quickstart](https://www.bitpont.com/developers/quickstart/) · [Route fees](https://www.bitpont.com/fees/)
-
-<details>
-<summary>Find USDC routes to Solana or Base</summary>
-
-**Where do you need USDC?**
+Find the asset you have, then choose where you want to receive USDC. Each link opens the selected market on Bitpont.com.
 
 | You have | Receive on Solana | Receive on Base |
 | --- | --- | --- |
@@ -35,9 +24,19 @@
 | USDC on Ethereum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_solana&utm_content=usdc_table#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base&utm_content=usdc_table#bridgeTicket) |
 | USDC on Arbitrum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_solana#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_base#bridgeTicket) |
 
-Enter an amount on Bitpont to see a fresh quote. Check the receiving network, minimum USDC and [route fees](https://www.bitpont.com/fees/) before you sign.
+**Already have USDC on Base but need ETH for gas?** Review a bridge to ETH on Base from [ETH on Arbitrum](https://www.bitpont.com/bridge/arbitrum/eth/base/eth/#bridgeTicket) or [USDC on Ethereum](https://www.bitpont.com/bridge/ethereum/usdc/base/eth/#bridgeTicket).
 
-</details>
+Enter an amount to check availability. Compare the minimum received, [route fees](https://www.bitpont.com/fees/) and gas costs before approving anything in your wallet. For a small top-up, the cost may exceed the shortfall.
+
+## Developer quickstart
+
+| Start here | Try it | What to verify |
+| --- | --- | --- |
+| Read a market | [GMX on Arbitrum](https://www.bitpont.com/api/v1/read/gmx.markets) · [JavaScript](https://github.com/bitpont/sdk-js/releases/tag/v0.1.1) · [Python](https://github.com/bitpont/sdk-python/releases/tag/v0.1.1) | Check availability, observation time and market address. No API key or wallet required. |
+| Connect an AI agent | [Hosted MCP setup](#hosted-mcp) · [Read-only endpoints](https://www.bitpont.com/developers/mcp-endpoints/) | Choose the permissions the app needs. Inspect a tool before approving a call. |
+| Fund a checkout | [Wallet integration guide](https://www.bitpont.com/business/wallets/) · [Swap and bridge widgets](https://www.bitpont.com/developers/widgets/) | Offer funding only for a confirmed shortfall. After delivery, refresh the balance and request separate approval for payment. |
+
+[Integration review checklist](https://github.com/bitpont/bitpont/blob/main/docs/INTEGRATION-REVIEW.md) · [API quickstart](https://www.bitpont.com/developers/quickstart/) · [Route fees](https://www.bitpont.com/fees/)
 
 <a name="try-bitpont"></a>
 <p align="center">
