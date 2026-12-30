@@ -218,7 +218,13 @@ The hosted profiles are intentional:
 | Explicit compact | `https://www.bitpont.com/api/v1/mcp?catalog=compact` | 3 discovery helpers |
 | Adaptive | `https://www.bitpont.com/api/v1/mcp/adaptive` | 12 discovery and routing helpers |
 
-Use the explicit full URL when a client must list named operations. Follow every `nextCursor` returned by `tools/list`. The lightweight and adaptive profiles change the advertised surface, not wallet permissions or fees. Inspect the exact schema and keep per-tool approval enabled before any call that can prepare or submit a transaction.
+Use the explicit full URL when a client must list named operations:
+
+```text
+https://www.bitpont.com/api/v1/mcp?catalog=full
+```
+
+Follow every `nextCursor` returned by `tools/list`. The lightweight and adaptive profiles change the advertised surface, not wallet permissions or fees. Inspect the exact schema and keep per-tool approval enabled before any call that can prepare or submit a transaction.
 
 [Connection settings](https://github.com/bitpont/mcp-server) · [Cursor, OpenAI and GitHub Copilot](https://github.com/bitpont/mcp-server/blob/main/guides/api/README.md) · [All client guides](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md#connect-an-ai-client)
 
