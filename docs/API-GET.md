@@ -35,11 +35,11 @@ Use the [hosted MCP guide](https://www.bitpont.com/help/ai-agents/connect-bitpon
 https://www.bitpont.com/api/v1/mcp
 ```
 
-Start with discovery. Keep `bitpont_searchTools` and `bitpont_getTool` enabled. Disable `bitpont_callTool` for discovery-only use. The dispatcher can invoke operations that change state. Keep individual approvals enabled and never put keys or recovery phrases in a prompt.
+Start with discovery. The lightweight default advertises 15 read-only discovery, validation and execution-planning entry tools. Keep `bitpont_discoverTools` and `bitpont_getToolSchema` enabled. Disable `bitpont_callTool` for discovery-only use. The dispatcher can invoke operations that change state. Keep individual approvals enabled and never put keys or recovery phrases in a prompt.
 
-> Search for `bridgeQuote` with `bitpont_searchTools`. Inspect `bitpont_bridgeQuote` using `bitpont_getTool`. List the required inputs and scope, then stop before requesting a quote.
+> Search for `bridgeQuote` with `bitpont_discoverTools`. Inspect `bitpont_bridgeQuote` using `bitpont_getToolSchema`. List the required inputs and scope, then stop before requesting a quote.
 
-The [agent tool catalog](https://www.bitpont.com/assets/docs/bitpont-agent-tools.json) maps 1,253 tools to REST operations. A default connection exposes three entry points. Use discovery to look up the tool names in the tables below. [MCP configuration](https://www.bitpont.com/.well-known/mcp.json) · [Bridge directory agent card](https://www.bitpont.com/.well-known/agent-card.json) · [AI documentation index](https://www.bitpont.com/llms.txt)
+The [agent tool catalog](https://www.bitpont.com/assets/docs/bitpont-agent-tools.json) maps 1,253 named operations to REST operations. Use the explicit `?catalog=full` URL when a client must list those operations across 32 pages. The explicit `?catalog=compact` URL exposes three helpers, while `/api/v1/mcp/adaptive` exposes 12 discovery and routing helpers. These profiles change the advertised surface, not wallet permissions or fees. Use discovery to look up tool names in the tables below. [MCP configuration](https://www.bitpont.com/.well-known/mcp.json) · [Bridge directory agent card](https://www.bitpont.com/.well-known/agent-card.json) · [AI documentation index](https://www.bitpont.com/llms.txt)
 
 Client names below link to provider documentation. These setup paths depend on your account, platform and region. They do not indicate marketplace approval or end-to-end testing in every client. Check existing connections before adding Bitpont.
 
