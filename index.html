@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>USDC swaps and bridges by network | Bitpont</title>
 <meta name="description" content="Choose your source network to swap USDC or bridge it between Solana, Base, Ethereum, Polygon, Avalanche and Arbitrum. Review the quote on Bitpont.com.">
 <style>
@@ -100,6 +100,46 @@ footer p{max-width:75ch}
 @media(max-width:385px){.routes label .coin,nav a:last-child{display:none}.exchanges a{font-size:13px;padding:8px}.routes{padding:12px}.routes label{font-size:12px}.bridges a{font-size:13px}.exchanges a span:last-child{font-size:14px}}
 @media(max-width:340px){.exchanges a span:last-child{display:none}.routes fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(forced-colors:active){.net:checked+label{outline:2px solid Highlight;outline-offset:-3px}}
+.mobile-choice,.routes .mode,.routes .wallet-trigger,.hand{display:none}
+@supports selector(:popover-open){
+  .routes .mode{display:flex;grid-column:1/-1;align-items:center;gap:10px;font-size:14px;color:#d4ede8;min-height:44px;cursor:pointer;padding:7px 0;background:none;border:0;justify-content:flex-start;font-weight:500}
+  .mobile-choice,.choose-app{display:block;position:absolute;opacity:0;width:1px;height:1px}
+  .switch{display:inline-flex;align-items:center;width:34px;height:20px;border:1px solid #799a97;border-radius:20px;padding:3px;background:#102729}
+  .switch::before{content:"";background:#c2d7d4;border-radius:100%;width:12px;height:12px}
+  .mobile-choice:checked+.mode .switch{background:#8ceece;border-color:#8ceece}
+  .mobile-choice:checked+.mode .switch::before{transform:translateX(14px);background:#102729}
+  .mobile-choice:focus-visible+.mode,.choose-app:focus-visible+label,.hand button:focus-visible,.wallet-trigger:focus-visible{outline:2px solid white;outline-offset:3px}
+  .routes .mode:hover,.mobile-choice:checked+.mode{color:var(--accent)}
+  .routes .markets h3:first-child{margin-top:0}
+  .mobile-choice:checked~.markets a{display:none}
+  .mobile-choice:checked~.markets button.wallet-trigger{display:flex;cursor:pointer;font:inherit;line-height:1.3;font-size:clamp(13px,3.55vw,15px);font-weight:600;letter-spacing:-.02em;align-items:center;text-align:left;gap:6px;min-height:44px;border:0;color:#052820;background:#8ceece;border-radius:10px;padding:8px 11px}
+  .mobile-choice:checked~.markets .bridges button.wallet-trigger{border-top:1px solid #30504e;color:var(--text);background:transparent;border-radius:0;padding:8px 3px}
+  .mobile-choice:checked~.markets button.wallet-trigger:hover{box-shadow:inset 0 0 0 1px var(--accent);filter:brightness(1.1)}
+  .wallet-trigger svg{margin-left:auto;flex-shrink:0}
+  .hand:popover-open{display:block}
+  .hand{color:var(--text);background:#0d2527;border:1px solid #47716a;border-radius:22px;width:min(408px,94vw);max-height:93dvh;padding:24px;margin:auto;text-align:center;box-shadow:0 20px 70px #0006;overflow:auto;overscroll-behavior:contain}
+  .hand::backdrop{background:#021113cb}
+  .hand h2{margin:12px 0 7px;font-size:clamp(19px,5.5vw,24px)}
+  .hand p{font-size:14px;line-height:1.45}
+  .hand .eyebrow{font-size:11px;padding:0 25px}
+  .hand .close{position:absolute;right:5px;top:5px;width:44px;height:44px;cursor:pointer;border:none;background:none;color:white;font:24px/1 system-ui}
+  .hand fieldset{margin:16px 0 10px;padding:0;display:grid;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border:none}
+  .hand label{display:grid;place-items:center;cursor:pointer;border:1px solid #486561;color:var(--muted);font-size:14px;border-radius:10px;min-height:44px}
+  .choose-app:checked+label{color:var(--accent);background:#153d37;border-color:var(--accent)}
+  .scan{display:none;grid-column:1/-1}
+  .choose-app:checked+label+.scan,.single .scan{display:block;grid-row:2}
+  .single .scan{margin:13px 0 12px}
+  .scan img{display:block;max-width:100%;width:auto;height:auto;image-rendering:pixelated;margin:12px auto 16px;border-radius:9px}
+  .scan a{display:flex;align-items:center;justify-content:center;min-height:46px;color:#062620;background:var(--accent);font-weight:700;border-radius:11px;text-decoration:none}
+  .scan a:hover{background:#b3f9df}
+  .hand .fallback{display:inline-block;font-size:14px;padding:9px 5px}
+  .hand .caution{color:#bed2d0;font-size:13px;margin-top:3px}
+  @media(max-width:385px){.hand{padding:18px 14px}.hand label{font-size:13px}.mobile-choice:checked~.markets button.wallet-trigger{padding:7px;gap:3px}}
+  @media(max-width:355px){.wallet-trigger svg{display:none}}
+  @media(forced-colors:active){.mobile-choice:checked+.mode .switch,.choose-app:checked+label{outline:2px solid Highlight}}
+}
+
+.hand label{grid-row:1}
 </style></head>
 <body><main>
 <header>
@@ -130,94 +170,137 @@ footer p{max-width:75ch}
       <input class="net" type="radio" name="from" id="from-polygon" aria-controls="markets-polygon"><label for="from-polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon</label>
       <input class="net" type="radio" name="from" id="from-avalanche" aria-controls="markets-avalanche"><label for="from-avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche</label>
       <input class="net" type="radio" name="from" id="from-arbitrum" aria-controls="markets-arbitrum"><label for="from-arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum</label>
+      <input class="mobile-choice" type="checkbox" id="phone" role="switch"><label class="mode" for="phone"><span class="switch" aria-hidden="true"></span>Use a phone wallet or QR code</label>
       <section id="markets-solana" class="markets" aria-label="Routes from Solana">
         <h3>Swap on Solana</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_sol_usdc#swap-workspace" aria-label="Swap SOL to USDC on Solana">SOL → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_sol_usdc" aria-label="Swap SOL to USDC on Solana in a phone wallet">SOL → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/usdc/sol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_usdc_sol#swap-workspace" aria-label="Swap USDC to SOL on Solana">USDC → SOL <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_usdc_sol" aria-label="Swap USDC to SOL on Solana in a phone wallet">USDC → SOL <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Solana to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/solana/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_base#bridgeTicket" aria-label="Bridge USDC from Solana to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_base" aria-label="Bridge USDC from Solana to Base in a phone wallet"><span aria-hidden="true" class="coin base"></span>Base <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_ethereum#bridgeTicket" aria-label="Bridge USDC from Solana to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_ethereum" aria-label="Bridge USDC from Solana to Ethereum in a phone wallet"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_polygon#bridgeTicket" aria-label="Bridge USDC from Solana to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_polygon" aria-label="Bridge USDC from Solana to Polygon in a phone wallet"><span aria-hidden="true" class="coin polygon"></span>Polygon <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_avalanche#bridgeTicket" aria-label="Bridge USDC from Solana to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_avalanche" aria-label="Bridge USDC from Solana to Avalanche in a phone wallet"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_arbitrum#bridgeTicket" aria-label="Bridge USDC from Solana to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-solana_arbitrum" aria-label="Bridge USDC from Solana to Arbitrum in a phone wallet"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
       <section id="markets-base" class="markets" aria-label="Routes from Base">
         <h3>Swap on Base</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Base">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_eth_usdc" aria-label="Swap ETH to USDC on Base in a phone wallet">ETH → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/base/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Base">USDC → ETH <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_usdc_eth" aria-label="Swap USDC to ETH on Base in a phone wallet">USDC → ETH <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Base to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/base/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_solana#bridgeTicket" aria-label="Bridge USDC from Base to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_solana" aria-label="Bridge USDC from Base to Solana in a phone wallet"><span aria-hidden="true" class="coin solana"></span>Solana <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_ethereum#bridgeTicket" aria-label="Bridge USDC from Base to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_ethereum" aria-label="Bridge USDC from Base to Ethereum in a phone wallet"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/base/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_polygon#bridgeTicket" aria-label="Bridge USDC from Base to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_polygon" aria-label="Bridge USDC from Base to Polygon in a phone wallet"><span aria-hidden="true" class="coin polygon"></span>Polygon <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/base/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_avalanche#bridgeTicket" aria-label="Bridge USDC from Base to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_avalanche" aria-label="Bridge USDC from Base to Avalanche in a phone wallet"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_arbitrum#bridgeTicket" aria-label="Bridge USDC from Base to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-base_arbitrum" aria-label="Bridge USDC from Base to Arbitrum in a phone wallet"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
       <section id="markets-ethereum" class="markets" aria-label="Routes from Ethereum">
         <h3>Swap on Ethereum</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/ethereum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Ethereum">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_eth_usdc" aria-label="Swap ETH to USDC on Ethereum in a phone wallet">ETH → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/ethereum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Ethereum">USDC → ETH <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_usdc_eth" aria-label="Swap USDC to ETH on Ethereum in a phone wallet">USDC → ETH <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Ethereum to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_solana#bridgeTicket" aria-label="Bridge USDC from Ethereum to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_solana" aria-label="Bridge USDC from Ethereum to Solana in a phone wallet"><span aria-hidden="true" class="coin solana"></span>Solana <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_base#bridgeTicket" aria-label="Bridge USDC from Ethereum to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_base" aria-label="Bridge USDC from Ethereum to Base in a phone wallet"><span aria-hidden="true" class="coin base"></span>Base <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_polygon#bridgeTicket" aria-label="Bridge USDC from Ethereum to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_polygon" aria-label="Bridge USDC from Ethereum to Polygon in a phone wallet"><span aria-hidden="true" class="coin polygon"></span>Polygon <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/ethereum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_avalanche#bridgeTicket" aria-label="Bridge USDC from Ethereum to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_avalanche" aria-label="Bridge USDC from Ethereum to Avalanche in a phone wallet"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/ethereum/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_arbitrum#bridgeTicket" aria-label="Bridge USDC from Ethereum to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-ethereum_arbitrum" aria-label="Bridge USDC from Ethereum to Arbitrum in a phone wallet"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
       <section id="markets-polygon" class="markets" aria-label="Routes from Polygon">
         <h3>Swap on Polygon</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/polygon/pol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_pol_usdc#swap-workspace" aria-label="Swap POL to USDC on Polygon">POL → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_pol_usdc" aria-label="Swap POL to USDC on Polygon in a phone wallet">POL → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/polygon/usdc/pol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_usdc_pol#swap-workspace" aria-label="Swap USDC to POL on Polygon">USDC → POL <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_usdc_pol" aria-label="Swap USDC to POL on Polygon in a phone wallet">USDC → POL <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Polygon to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_solana#bridgeTicket" aria-label="Bridge USDC from Polygon to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_solana" aria-label="Bridge USDC from Polygon to Solana in a phone wallet"><span aria-hidden="true" class="coin solana"></span>Solana <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/polygon/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_base#bridgeTicket" aria-label="Bridge USDC from Polygon to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_base" aria-label="Bridge USDC from Polygon to Base in a phone wallet"><span aria-hidden="true" class="coin base"></span>Base <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/polygon/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_ethereum#bridgeTicket" aria-label="Bridge USDC from Polygon to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_ethereum" aria-label="Bridge USDC from Polygon to Ethereum in a phone wallet"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/polygon/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_avalanche#bridgeTicket" aria-label="Bridge USDC from Polygon to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_avalanche" aria-label="Bridge USDC from Polygon to Avalanche in a phone wallet"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/polygon/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_arbitrum#bridgeTicket" aria-label="Bridge USDC from Polygon to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-polygon_arbitrum" aria-label="Bridge USDC from Polygon to Arbitrum in a phone wallet"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
       <section id="markets-avalanche" class="markets" aria-label="Routes from Avalanche">
         <h3>Swap on Avalanche</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/avalanche/avax/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_avax_usdc#swap-workspace" aria-label="Swap AVAX to USDC on Avalanche">AVAX → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_avax_usdc" aria-label="Swap AVAX to USDC on Avalanche in a phone wallet">AVAX → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/avalanche/usdc/avax/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_usdc_avax#swap-workspace" aria-label="Swap USDC to AVAX on Avalanche">USDC → AVAX <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_usdc_avax" aria-label="Swap USDC to AVAX on Avalanche in a phone wallet">USDC → AVAX <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Avalanche to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_solana#bridgeTicket" aria-label="Bridge USDC from Avalanche to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_solana" aria-label="Bridge USDC from Avalanche to Solana in a phone wallet"><span aria-hidden="true" class="coin solana"></span>Solana <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/avalanche/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_base#bridgeTicket" aria-label="Bridge USDC from Avalanche to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_base" aria-label="Bridge USDC from Avalanche to Base in a phone wallet"><span aria-hidden="true" class="coin base"></span>Base <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/avalanche/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_ethereum#bridgeTicket" aria-label="Bridge USDC from Avalanche to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_ethereum" aria-label="Bridge USDC from Avalanche to Ethereum in a phone wallet"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/avalanche/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_polygon#bridgeTicket" aria-label="Bridge USDC from Avalanche to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_polygon" aria-label="Bridge USDC from Avalanche to Polygon in a phone wallet"><span aria-hidden="true" class="coin polygon"></span>Polygon <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/avalanche/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_arbitrum#bridgeTicket" aria-label="Bridge USDC from Avalanche to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-avalanche_arbitrum" aria-label="Bridge USDC from Avalanche to Arbitrum in a phone wallet"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
       <section id="markets-arbitrum" class="markets" aria-label="Routes from Arbitrum">
         <h3>Swap on Arbitrum</h3>
         <div class="exchanges">
           <a href="https://www.bitpont.com/swap/arbitrum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Arbitrum">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_eth_usdc" aria-label="Swap ETH to USDC on Arbitrum in a phone wallet">ETH → USDC <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/swap/arbitrum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Arbitrum">USDC → ETH <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_usdc_eth" aria-label="Swap USDC to ETH on Arbitrum in a phone wallet">USDC → ETH <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
         <h3>Bridge USDC from Arbitrum to</h3>
         <div class="bridges">
           <a href="https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_solana#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_solana" aria-label="Bridge USDC from Arbitrum to Solana in a phone wallet"><span aria-hidden="true" class="coin solana"></span>Solana <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_base#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_base" aria-label="Bridge USDC from Arbitrum to Base in a phone wallet"><span aria-hidden="true" class="coin base"></span>Base <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/arbitrum/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_ethereum#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_ethereum" aria-label="Bridge USDC from Arbitrum to Ethereum in a phone wallet"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_polygon#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_polygon" aria-label="Bridge USDC from Arbitrum to Polygon in a phone wallet"><span aria-hidden="true" class="coin polygon"></span>Polygon <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
           <a href="https://www.bitpont.com/bridge/arbitrum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_avalanche#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <button type="button" class="wallet-trigger" popovertarget="phone-arbitrum_avalanche" aria-label="Bridge USDC from Arbitrum to Avalanche in a phone wallet"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 9v3h3v3h3M9 15h1M14 10h2"/></svg></button>
         </div>
       </section>
     </fieldset>
@@ -302,4 +385,481 @@ footer p{max-width:75ch}
   </div>
 </section>
 <footer><p>Enter private execution details only on Bitpont.com. Keep wallet secrets private.</p><a href="https://www.bitpont.com/fees/">Review route fees →</a></footer>
-</main></body></html>
+</main>
+<div class="hand" id="phone-solana_sol_usdc" popover="auto" role="dialog" aria-labelledby="phone-solana_sol_usdc-title">
+  <button class="close" type="button" popovertarget="phone-solana_sol_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-solana_sol_usdc-title">SOL → USDC on Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_sol_usdc-app" id="solana_sol_usdc-phantom" checked><label for="solana_sol_usdc-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_sol_usdc-phantom.png" width="219" height="219" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_phantom_solana_sol_usdc%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_sol_usdc-app" id="solana_sol_usdc-solflare"><label for="solana_sol_usdc-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_sol_usdc-solflare.png" width="219" height="219" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_solflare_solana_sol_usdc%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_sol_usdc-app" id="solana_sol_usdc-backpack"><label for="solana_sol_usdc-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_sol_usdc-backpack.png" width="219" height="219" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fsol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_backpack_solana_sol_usdc%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_sol_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_usdc_sol" popover="auto" role="dialog" aria-labelledby="phone-solana_usdc_sol-title">
+  <button class="close" type="button" popovertarget="phone-solana_usdc_sol" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-solana_usdc_sol-title">USDC → SOL on Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_usdc_sol-app" id="solana_usdc_sol-phantom" checked><label for="solana_usdc_sol-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_usdc_sol-phantom.png" width="219" height="219" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fusdc%2Fsol%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_phantom_solana_usdc_sol%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_usdc_sol-app" id="solana_usdc_sol-solflare"><label for="solana_usdc_sol-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_usdc_sol-solflare.png" width="219" height="219" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fusdc%2Fsol%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_solflare_solana_usdc_sol%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_usdc_sol-app" id="solana_usdc_sol-backpack"><label for="solana_usdc_sol-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_usdc_sol-backpack.png" width="219" height="219" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fusdc%2Fsol%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_backpack_solana_usdc_sol%23swap-workspace?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/swap/usdc/sol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_usdc_sol#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_base" popover="auto" role="dialog" aria-labelledby="phone-solana_base-title">
+  <button class="close" type="button" popovertarget="phone-solana_base" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-solana_base-title">Solana → Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_base-app" id="solana_base-phantom" checked><label for="solana_base-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_base-phantom.png" width="219" height="219" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_phantom_solana_base%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_base-app" id="solana_base-solflare"><label for="solana_base-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_base-solflare.png" width="219" height="219" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_solflare_solana_base%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_base-app" id="solana_base-backpack"><label for="solana_base-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_base-backpack.png" width="219" height="219" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_backpack_solana_base%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/bridge/solana/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_base#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_ethereum" popover="auto" role="dialog" aria-labelledby="phone-solana_ethereum-title">
+  <button class="close" type="button" popovertarget="phone-solana_ethereum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-solana_ethereum-title">Solana → Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_ethereum-app" id="solana_ethereum-phantom" checked><label for="solana_ethereum-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_ethereum-phantom.png" width="231" height="231" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_phantom_solana_ethereum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_ethereum-app" id="solana_ethereum-solflare"><label for="solana_ethereum-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_ethereum-solflare.png" width="231" height="231" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_solflare_solana_ethereum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_ethereum-app" id="solana_ethereum-backpack"><label for="solana_ethereum-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_ethereum-backpack.png" width="231" height="231" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_backpack_solana_ethereum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_ethereum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_polygon" popover="auto" role="dialog" aria-labelledby="phone-solana_polygon-title">
+  <button class="close" type="button" popovertarget="phone-solana_polygon" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-solana_polygon-title">Solana → Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_polygon-app" id="solana_polygon-phantom" checked><label for="solana_polygon-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_polygon-phantom.png" width="219" height="219" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_phantom_solana_polygon%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_polygon-app" id="solana_polygon-solflare"><label for="solana_polygon-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_polygon-solflare.png" width="231" height="231" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_solflare_solana_polygon%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_polygon-app" id="solana_polygon-backpack"><label for="solana_polygon-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_polygon-backpack.png" width="231" height="231" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_backpack_solana_polygon%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_polygon#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_avalanche" popover="auto" role="dialog" aria-labelledby="phone-solana_avalanche-title">
+  <button class="close" type="button" popovertarget="phone-solana_avalanche" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-solana_avalanche-title">Solana → Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_avalanche-app" id="solana_avalanche-phantom" checked><label for="solana_avalanche-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_avalanche-phantom.png" width="231" height="231" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_phantom_solana_avalanche%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_avalanche-app" id="solana_avalanche-solflare"><label for="solana_avalanche-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_avalanche-solflare.png" width="231" height="231" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_solflare_solana_avalanche%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_avalanche-app" id="solana_avalanche-backpack"><label for="solana_avalanche-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_avalanche-backpack.png" width="231" height="231" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_backpack_solana_avalanche%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_avalanche#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-solana_arbitrum" popover="auto" role="dialog" aria-labelledby="phone-solana_arbitrum-title">
+  <button class="close" type="button" popovertarget="phone-solana_arbitrum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-solana_arbitrum-title">Solana → Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <fieldset aria-label="Choose a wallet">
+    <input class="choose-app" type="radio" name="phone-solana_arbitrum-app" id="solana_arbitrum-phantom" checked><label for="solana_arbitrum-phantom">Phantom</label><div class="scan"><img loading="lazy" src="qr/solana_arbitrum-phantom.png" width="231" height="231" alt="QR code for Phantom"><a href="https://phantom.com/ul/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_phantom_solana_arbitrum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Phantom ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_arbitrum-app" id="solana_arbitrum-solflare"><label for="solana_arbitrum-solflare">Solflare</label><div class="scan"><img loading="lazy" src="qr/solana_arbitrum-solflare.png" width="231" height="231" alt="QR code for Solflare"><a href="https://solflare.com/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_solflare_solana_arbitrum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Solflare ↗</a></div>
+    <input class="choose-app" type="radio" name="phone-solana_arbitrum-app" id="solana_arbitrum-backpack"><label for="solana_arbitrum-backpack">Backpack</label><div class="scan"><img loading="lazy" src="qr/solana_arbitrum-backpack.png" width="231" height="231" alt="QR code for Backpack"><a href="https://backpack.app/ul/v1/browse/https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fsolana%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_backpack_solana_arbitrum%23bridgeTicket?ref=https%3A%2F%2Fbitpont.github.io%2Fbitpont%2F">Open in Backpack ↗</a></div>
+  </fieldset>
+  <a class="fallback" href="https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_arbitrum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_eth_usdc" popover="auto" role="dialog" aria-labelledby="phone-base_eth_usdc-title">
+  <button class="close" type="button" popovertarget="phone-base_eth_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-base_eth_usdc-title">ETH → USDC on Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_eth_usdc-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fbase%2Feth%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_base_eth_usdc%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_eth_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_usdc_eth" popover="auto" role="dialog" aria-labelledby="phone-base_usdc_eth-title">
+  <button class="close" type="button" popovertarget="phone-base_usdc_eth" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-base_usdc_eth-title">USDC → ETH on Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_usdc_eth-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fbase%2Fusdc%2Feth%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_base_usdc_eth%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/base/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_usdc_eth#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_solana" popover="auto" role="dialog" aria-labelledby="phone-base_solana-title">
+  <button class="close" type="button" popovertarget="phone-base_solana" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-base_solana-title">Base → Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_solana-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fbase%2Fusdc%2Fsolana%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_base_solana%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/base/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_solana#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_ethereum" popover="auto" role="dialog" aria-labelledby="phone-base_ethereum-title">
+  <button class="close" type="button" popovertarget="phone-base_ethereum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-base_ethereum-title">Base → Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_ethereum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fbase%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_base_ethereum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_ethereum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_polygon" popover="auto" role="dialog" aria-labelledby="phone-base_polygon-title">
+  <button class="close" type="button" popovertarget="phone-base_polygon" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-base_polygon-title">Base → Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_polygon-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fbase%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_base_polygon%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/base/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_polygon#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_avalanche" popover="auto" role="dialog" aria-labelledby="phone-base_avalanche-title">
+  <button class="close" type="button" popovertarget="phone-base_avalanche" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-base_avalanche-title">Base → Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_avalanche-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fbase%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_base_avalanche%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/base/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_avalanche#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-base_arbitrum" popover="auto" role="dialog" aria-labelledby="phone-base_arbitrum-title">
+  <button class="close" type="button" popovertarget="phone-base_arbitrum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-base_arbitrum-title">Base → Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/base_arbitrum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fbase%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_base_arbitrum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_arbitrum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_eth_usdc" popover="auto" role="dialog" aria-labelledby="phone-ethereum_eth_usdc-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_eth_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-ethereum_eth_usdc-title">ETH → USDC on Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_eth_usdc-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fethereum%2Feth%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_ethereum_eth_usdc%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/ethereum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_eth_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_usdc_eth" popover="auto" role="dialog" aria-labelledby="phone-ethereum_usdc_eth-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_usdc_eth" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-ethereum_usdc_eth-title">USDC → ETH on Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_usdc_eth-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fethereum%2Fusdc%2Feth%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_ethereum_usdc_eth%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/ethereum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_usdc_eth#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_solana" popover="auto" role="dialog" aria-labelledby="phone-ethereum_solana-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_solana" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-ethereum_solana-title">Ethereum → Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_solana-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fethereum%2Fusdc%2Fsolana%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_ethereum_solana%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_solana#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_base" popover="auto" role="dialog" aria-labelledby="phone-ethereum_base-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_base" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-ethereum_base-title">Ethereum → Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_base-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fethereum%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_ethereum_base%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_base#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_polygon" popover="auto" role="dialog" aria-labelledby="phone-ethereum_polygon-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_polygon" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-ethereum_polygon-title">Ethereum → Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_polygon-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fethereum%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_ethereum_polygon%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_polygon#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_avalanche" popover="auto" role="dialog" aria-labelledby="phone-ethereum_avalanche-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_avalanche" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-ethereum_avalanche-title">Ethereum → Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_avalanche-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fethereum%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_ethereum_avalanche%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/ethereum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_avalanche#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-ethereum_arbitrum" popover="auto" role="dialog" aria-labelledby="phone-ethereum_arbitrum-title">
+  <button class="close" type="button" popovertarget="phone-ethereum_arbitrum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-ethereum_arbitrum-title">Ethereum → Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/ethereum_arbitrum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fethereum%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_ethereum_arbitrum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/ethereum/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_arbitrum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_pol_usdc" popover="auto" role="dialog" aria-labelledby="phone-polygon_pol_usdc-title">
+  <button class="close" type="button" popovertarget="phone-polygon_pol_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-polygon_pol_usdc-title">POL → USDC on Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_pol_usdc-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fpolygon%2Fpol%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_polygon_pol_usdc%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/polygon/pol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_pol_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_usdc_pol" popover="auto" role="dialog" aria-labelledby="phone-polygon_usdc_pol-title">
+  <button class="close" type="button" popovertarget="phone-polygon_usdc_pol" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-polygon_usdc_pol-title">USDC → POL on Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_usdc_pol-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Fpolygon%2Fusdc%2Fpol%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_polygon_usdc_pol%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/polygon/usdc/pol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_usdc_pol#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_solana" popover="auto" role="dialog" aria-labelledby="phone-polygon_solana-title">
+  <button class="close" type="button" popovertarget="phone-polygon_solana" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-polygon_solana-title">Polygon → Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_solana-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fpolygon%2Fusdc%2Fsolana%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_polygon_solana%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_solana#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_base" popover="auto" role="dialog" aria-labelledby="phone-polygon_base-title">
+  <button class="close" type="button" popovertarget="phone-polygon_base" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-polygon_base-title">Polygon → Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_base-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fpolygon%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_polygon_base%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/polygon/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_base#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_ethereum" popover="auto" role="dialog" aria-labelledby="phone-polygon_ethereum-title">
+  <button class="close" type="button" popovertarget="phone-polygon_ethereum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-polygon_ethereum-title">Polygon → Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_ethereum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fpolygon%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_polygon_ethereum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/polygon/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_ethereum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_avalanche" popover="auto" role="dialog" aria-labelledby="phone-polygon_avalanche-title">
+  <button class="close" type="button" popovertarget="phone-polygon_avalanche" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-polygon_avalanche-title">Polygon → Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_avalanche-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fpolygon%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_polygon_avalanche%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/polygon/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_avalanche#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-polygon_arbitrum" popover="auto" role="dialog" aria-labelledby="phone-polygon_arbitrum-title">
+  <button class="close" type="button" popovertarget="phone-polygon_arbitrum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-polygon_arbitrum-title">Polygon → Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/polygon_arbitrum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Fpolygon%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_polygon_arbitrum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/polygon/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_arbitrum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_avax_usdc" popover="auto" role="dialog" aria-labelledby="phone-avalanche_avax_usdc-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_avax_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-avalanche_avax_usdc-title">AVAX → USDC on Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_avax_usdc-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Favalanche%2Favax%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_avalanche_avax_usdc%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/avalanche/avax/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_avax_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_usdc_avax" popover="auto" role="dialog" aria-labelledby="phone-avalanche_usdc_avax-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_usdc_avax" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-avalanche_usdc_avax-title">USDC → AVAX on Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_usdc_avax-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Favalanche%2Fusdc%2Favax%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_avalanche_usdc_avax%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/avalanche/usdc/avax/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_usdc_avax#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_solana" popover="auto" role="dialog" aria-labelledby="phone-avalanche_solana-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_solana" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-avalanche_solana-title">Avalanche → Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_solana-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Favalanche%2Fusdc%2Fsolana%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_avalanche_solana%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_solana#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_base" popover="auto" role="dialog" aria-labelledby="phone-avalanche_base-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_base" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-avalanche_base-title">Avalanche → Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_base-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Favalanche%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_avalanche_base%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/avalanche/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_base#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_ethereum" popover="auto" role="dialog" aria-labelledby="phone-avalanche_ethereum-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_ethereum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-avalanche_ethereum-title">Avalanche → Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_ethereum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Favalanche%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_avalanche_ethereum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/avalanche/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_ethereum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_polygon" popover="auto" role="dialog" aria-labelledby="phone-avalanche_polygon-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_polygon" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-avalanche_polygon-title">Avalanche → Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_polygon-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Favalanche%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_avalanche_polygon%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/avalanche/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_polygon#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-avalanche_arbitrum" popover="auto" role="dialog" aria-labelledby="phone-avalanche_arbitrum-title">
+  <button class="close" type="button" popovertarget="phone-avalanche_arbitrum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-avalanche_arbitrum-title">Avalanche → Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/avalanche_arbitrum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Favalanche%2Fusdc%2Farbitrum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_avalanche_arbitrum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/avalanche/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_arbitrum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_eth_usdc" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_eth_usdc-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_eth_usdc" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-arbitrum_eth_usdc-title">ETH → USDC on Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_eth_usdc-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Farbitrum%2Feth%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_arbitrum_eth_usdc%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/arbitrum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_eth_usdc#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_usdc_eth" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_usdc_eth-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_usdc_eth" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Swap</p>
+  <h2 id="phone-arbitrum_usdc_eth-title">USDC → ETH on Arbitrum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_usdc_eth-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fswap%2Farbitrum%2Fusdc%2Feth%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_swap%26utm_content%3Dwallet_rainbow_arbitrum_usdc_eth%23swap-workspace">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/swap/arbitrum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_usdc_eth#swap-workspace">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_solana" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_solana-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_solana" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-arbitrum_solana-title">Arbitrum → Solana</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_solana-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Farbitrum%2Fusdc%2Fsolana%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_arbitrum_solana%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_solana#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_base" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_base-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_base" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-arbitrum_base-title">Arbitrum → Base</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_base-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Farbitrum%2Fusdc%2Fbase%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_arbitrum_base%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_base#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_ethereum" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_ethereum-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_ethereum" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-arbitrum_ethereum-title">Arbitrum → Ethereum</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_ethereum-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Farbitrum%2Fusdc%2Fethereum%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_arbitrum_ethereum%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/arbitrum/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_ethereum#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_polygon" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_polygon-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_polygon" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-arbitrum_polygon-title">Arbitrum → Polygon</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_polygon-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Farbitrum%2Fusdc%2Fpolygon%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_arbitrum_polygon%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_polygon#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+<div class="hand" id="phone-arbitrum_avalanche" popover="auto" role="dialog" aria-labelledby="phone-arbitrum_avalanche-title">
+  <button class="close" type="button" popovertarget="phone-arbitrum_avalanche" popovertargetaction="hide" aria-label="Close">×</button>
+  <p class="eyebrow">Bridge native USDC</p>
+  <h2 id="phone-arbitrum_avalanche-title">Arbitrum → Avalanche</h2>
+  <p>Scan with your camera or tap the wallet link.</p>
+  <div class="single">
+    <div class="scan"><img loading="lazy" src="qr/arbitrum_avalanche-rainbow.png" width="207" height="207" alt="QR code for Rainbow"><a href="https://rainbow.me/dapp?url=https%3A%2F%2Fwww.bitpont.com%2Fbridge%2Farbitrum%2Fusdc%2Favalanche%2Fusdc%2F%3Futm_source%3Dgithub%26utm_medium%3Dpages%26utm_campaign%3Dusdc_bridge%26utm_content%3Dwallet_rainbow_arbitrum_avalanche%23bridgeTicket">Open in Rainbow ↗</a></div>
+  </div>
+  <a class="fallback" href="https://www.bitpont.com/bridge/arbitrum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_avalanche#bridgeTicket">Open on Bitpont.com instead ↗</a>
+  <p class="caution">Check that your wallet opens www.bitpont.com. Review the network, recipient and fees before signing.</p>
+</div>
+</body></html>
