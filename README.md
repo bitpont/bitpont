@@ -15,12 +15,14 @@
 
 ## Get USDC on Solana or Base
 
-Find the asset you have, then choose where you want to receive USDC. Each link opens the selected market on Bitpont.com.
+Check which network the recipient accepts. Find the asset you have, then choose the receiving network. Each link opens the selected market on Bitpont.com.
 
 | You have | Receive on Solana | Receive on Base |
 | --- | --- | --- |
 | SOL on Solana | [Swap SOL to USDC](https://www.bitpont.com/swap/sol/usdc/?utm_source=github&utm_medium=profile&utm_campaign=swap&utm_content=usdc_table#swap-workspace) | [Bridge SOL to USDC](https://www.bitpont.com/bridge/solana/sol/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=sol_to_base&utm_content=usdc_table#bridgeTicket) |
 | ETH on Base | [Bridge ETH to USDC](https://www.bitpont.com/bridge/base/eth/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=base_eth_to_solana#bridgeTicket) | [Swap ETH to USDC](https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=base_eth_to_usdc#swap-workspace) |
+| Native USDC on Solana | Already on Solana | [Bridge USDC to Base](https://www.bitpont.com/bridge/solana/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=solana_usdc_to_base#sourceToken) |
+| Native USDC on Base | [Bridge USDC to Solana](https://www.bitpont.com/bridge/base/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=base_usdc_to_solana#sourceToken) | Already on Base |
 | USDC on Ethereum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_solana&utm_content=usdc_table#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_to_base&utm_content=usdc_table#bridgeTicket) |
 | USDC on Arbitrum | [Bridge USDC to Solana](https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_solana#bridgeTicket) | [Bridge USDC to Base](https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&utm_medium=profile&utm_campaign=usdc_funding&utm_content=arbitrum_to_base#bridgeTicket) |
 
