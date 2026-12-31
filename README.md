@@ -207,11 +207,24 @@ Start in [Portfolio](https://www.bitpont.com/portfolio/) to see wallet assets. [
 
 ## Hosted MCP
 
-Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%253Fcatalog%253Dfull%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwP2NhdGFsb2c9ZnVsbCJ9&name=bitpont). For other clients, choose Streamable HTTP. Keep the query string to request all **1,253 named tools**. Follow every `nextCursor` returned by `tools/list`. Clients may display a smaller selection. The full connection includes tools that can prepare transactions. Keep approval prompts enabled.
+Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%253Fcatalog%253Dfull%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwP2NhdGFsb2c9ZnVsbCJ9&name=bitpont). For other clients, choose Streamable HTTP and keep approval prompts enabled.
+
+For a first lookup, use the default URL below. Ask your client to search for `bridgeQuote` with `bitpont_discoverTools`, inspect `bitpont_bridgeQuote` with `bitpont_getToolSchema` and stop before requesting a quote. These two tools only read metadata.
+
+| Profile | URL | What the client lists |
+| :--- | :--- | :--- |
+| Default | `https://www.bitpont.com/api/v1/mcp` | 15 tools including discovery, validation and dispatch |
+| Explicit full | `https://www.bitpont.com/api/v1/mcp?catalog=full` | 1,253 named operations across 32 pages |
+| Explicit compact | `https://www.bitpont.com/api/v1/mcp?catalog=compact` | `bitpont_searchTools`, `bitpont_getTool` and `bitpont_callTool` |
+| Adaptive | `https://www.bitpont.com/api/v1/mcp/adaptive` | 12 discovery and routing helpers |
+
+The VS Code and Cursor buttons above and the command-line examples below use the full catalog. Use this URL when your client needs to list operations by name.
 
 ```text
 https://www.bitpont.com/api/v1/mcp?catalog=full
 ```
+
+In full mode, follow each `nextCursor` from `tools/list`. Wallet permissions and fees stay the same across profiles. For discovery on the default URL, allow only the two lookup tools above. Keep `bitpont_callTool` disabled because it can invoke operations that change state. Review individual tool permissions before expanding access.
 
 [Connection settings](https://github.com/bitpont/mcp-server) · [Cursor, OpenAI and GitHub Copilot](https://github.com/bitpont/mcp-server/blob/main/guides/api/README.md) · [All client guides](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md#connect-an-ai-client)
 
