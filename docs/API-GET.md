@@ -35,11 +35,13 @@ Use the [hosted MCP guide](https://www.bitpont.com/help/ai-agents/connect-bitpon
 https://www.bitpont.com/api/v1/mcp
 ```
 
-Start with discovery. The lightweight default advertises 15 read-only discovery, validation and execution-planning entry tools. Keep `bitpont_discoverTools` and `bitpont_getToolSchema` enabled. Disable `bitpont_callTool` for discovery-only use. The dispatcher can invoke operations that change state. Keep individual approvals enabled and never put keys or recovery phrases in a prompt.
+The default endpoint lists 15 tools. For discovery only, allow just `bitpont_discoverTools` and `bitpont_getToolSchema`. Keep `bitpont_callTool` disabled because it can invoke operations that change state. Keep individual approvals enabled and never put keys or recovery phrases in a prompt.
 
-> Search for `bridgeQuote` with `bitpont_discoverTools`. Inspect `bitpont_bridgeQuote` using `bitpont_getToolSchema`. List the required inputs and scope, then stop before requesting a quote.
+> Search for `bridgeQuote` with `bitpont_discoverTools` using `{"q":"bridgeQuote"}`. Inspect the result with `bitpont_getToolSchema` using `{"name":"bitpont_bridgeQuote"}`. List the required inputs and stop before requesting a quote.
 
-The [agent tool catalog](https://www.bitpont.com/assets/docs/bitpont-agent-tools.json) maps 1,253 named operations to REST operations. Use the explicit `?catalog=full` URL when a client must list those operations across 32 pages. The explicit `?catalog=compact` URL exposes three helpers, while `/api/v1/mcp/adaptive` exposes 12 discovery and routing helpers. These profiles change the advertised surface, not wallet permissions or fees. Use discovery to look up tool names in the tables below. [MCP configuration](https://www.bitpont.com/.well-known/mcp.json) · [Bridge directory agent card](https://www.bitpont.com/.well-known/agent-card.json) · [AI documentation index](https://www.bitpont.com/llms.txt)
+Check the URL before copying a tool list. The compact profile (`?catalog=compact`) uses `bitpont_searchTools` and `bitpont_getTool` for discovery. The adaptive profile (`/api/v1/mcp/adaptive`) lists 12 tools. For all 1,253 named operations in the [agent tool catalog](https://www.bitpont.com/assets/docs/bitpont-agent-tools.json), use `?catalog=full` and follow the cursors across 32 pages. Wallet permissions and fees stay the same across profiles.
+
+[MCP configuration](https://www.bitpont.com/.well-known/mcp.json) · [Bridge directory agent card](https://www.bitpont.com/.well-known/agent-card.json) · [AI documentation index](https://www.bitpont.com/llms.txt)
 
 Client names below link to provider documentation. These setup paths depend on your account, platform and region. They do not indicate marketplace approval or end-to-end testing in every client. Check existing connections before adding Bitpont.
 
@@ -58,7 +60,7 @@ Client names below link to provider documentation. These setup paths depend on y
 
 | Client or service | Setup | Check |
 | --- | --- | --- |
-| [Codex CLI](https://developers.openai.com/codex/mcp) | `codex mcp add bitpont --url https://www.bitpont.com/api/v1/mcp` | Check codex mcp list. Restrict enabled_tools to bitpont_searchTools and bitpont_getTool for discovery. |
+| [Codex CLI](https://developers.openai.com/codex/mcp) | `codex mcp add bitpont --url https://www.bitpont.com/api/v1/mcp` | Check `codex mcp list`. For discovery only, set `enabled_tools = ["bitpont_discoverTools", "bitpont_getToolSchema"]` under `[mcp_servers.bitpont]`. |
 | [Claude Code](https://code.claude.com/docs/en/mcp) | `claude mcp add --transport http --scope local bitpont https://www.bitpont.com/api/v1/mcp` | The local scope is private to the current project. Check claude mcp get bitpont. |
 | [Google Antigravity CLI](https://antigravity.google/docs/mcp/) | `agy mcp add --type http bitpont https://www.bitpont.com/api/v1/mcp` | Check agy plugin list and agy mcp list first to avoid a duplicate connection. |
 | [Gemini CLI](https://geminicli.com/docs/tools/mcp-server/) | `gemini mcp add --transport http bitpont https://www.bitpont.com/api/v1/mcp` | For accounts that retain Gemini CLI access. Otherwise use Antigravity CLI. |
@@ -66,7 +68,7 @@ Client names below link to provider documentation. These setup paths depend on y
 | [Cursor / Grok Build editor](https://docs.grok.com/build/agents-window/mcp) | Set mcpServers.bitpont.url in .cursor/mcp.json to the hosted endpoint. | The project file can be shared. Hosted cloud agents use separate settings. |
 | [Grok Build terminal](https://docs.grok.com/build/features/mcp-servers) | `grok mcp add --transport http bitpont https://www.bitpont.com/api/v1/mcp` | This guide covers the coding terminal. General Grok chat access is unverified. |
 | [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/) | `qwen mcp add --transport http bitpont https://www.bitpont.com/api/v1/mcp` | For JSON configuration, use httpUrl for HTTP streaming. |
-| [Kiro](https://kiro.dev/docs/mcp/configuration/) | In .kiro/settings/mcp.json, set mcpServers.bitpont.url to the endpoint. | Leave autoApprove empty. For a discovery-only view, include bitpont_callTool in disabledTools. |
+| [Kiro](https://kiro.dev/docs/mcp/configuration/) | In .kiro/settings/mcp.json, set mcpServers.bitpont.url to the endpoint. | Leave `autoApprove` empty. Include `bitpont_callTool` in `disabledTools` to block dispatch. Review the remaining tools individually. |
 | [Replit Agent](https://docs.replit.com/build/connect-via-mcp) | In Your integrations, select Add custom → Add personal MCP server. Enter the URL, then Test & save. | Availability depends on account and workspace permissions. |
 | [Lovable](https://docs.lovable.dev/integrations/custom-mcp) | Open Connectors → Add custom → MCP server. Enter the URL and choose No authentication. | The connection provides chat context while building. Published apps need their own integration. |
 | [OpenCode](https://opencode.ai/docs/mcp-servers/) | `opencode mcp add bitpont --url https://www.bitpont.com/api/v1/mcp` | This adds the server to the current project. |
@@ -86,7 +88,7 @@ Client names below link to provider documentation. These setup paths depend on y
 | [Grok API](https://docs.grok.com/developers/tools/remote-mcp) | Add a remote MCP tool with server_label bitpont and server_url set to the endpoint. Restrict allowed_tools to discovery. | An empty allowed_tools list exposes all tools. This API requires its own access. |
 | [Perplexity Agent API](https://docs.perplexity.ai/docs/agent-api/tools/connectors) | Register a custom project connector with Streamable HTTP and authentication None. Reference its connector_id in tools. | Requires a project administrator. Set require_approval because calls run automatically by default. |
 | [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol) | Set server_label to bitpont and server_url to the endpoint. Use a nonempty allowed_tools list and require_approval set to always. | The agent runtime must enforce approval, including for toolbox integrations. |
-| [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html) | In the harness, add a remote_mcp tool named bitpont. Set config.remoteMcp.url to the hosted endpoint. | Limit allowedTools to @bitpont/bitpont_searchTools and @bitpont/bitpont_getTool. |
+| [Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-tools.html) | In the harness, add a `remote_mcp` tool named `bitpont`. Set `config.remoteMcp.url` to the hosted endpoint. | For discovery only, set `allowedTools` to `["@bitpont/bitpont_discoverTools", "@bitpont/bitpont_getToolSchema"]`. |
 | [Hugging Face smolagents](https://huggingface.co/docs/smolagents/en/tutorials/tools) | Pass the endpoint as url to MCPClient with transport set to streamable-http. | Give the agent only the two discovery tools. This runs in your application. |
 | [LangChain Python](https://docs.langchain.com/oss/python/langchain/mcp) | Open MCPAdapter with the endpoint, await list_tools() and select the two discovery tools for create_agent. | The langchain.mcp interface is in beta and requires langchain[mcp] 1.4.0 or later. |
 

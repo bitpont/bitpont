@@ -55,6 +55,14 @@ jobs:
               for url in re.findall(r"https?://[^\s\x60<>\"()]+/api/v1/mcp[^\s\x60<>\"()]*", doc):
                   assert url in {endpoint, base_url, base_url + "?product=bridge", base_url + "?catalog=compact", base_url + "/adaptive"}, url
           assert "\n" + endpoint + "\n" in profile
+          # The default and compact endpoints advertise different discovery tools.
+          clients = read("docs/API-GET.md").split("## Connect an AI client\n", 1)[1]
+          assert "\n" + base_url + "\n" in clients
+          discovery = {"bitpont_discoverTools", "bitpont_getToolSchema"}
+          for client, prefix in [("Codex CLI", ""), ("Amazon Bedrock AgentCore", "@bitpont/")]:
+              row, = (line for line in clients.splitlines() if line.startswith(f"| [{client}]"))
+              selectors = set(re.findall(r"(?:@[\w-]+/)?bitpont_\w+", row))
+              assert selectors == {prefix + name for name in discovery}, (client, selectors)
           assert "### Check fees before wallet approval" in guide
           assert [line.strip() for line in profile.splitlines() if re.search(r"\bmcp add\b", line)] == [
               "codex mcp add bitpont --url " + chr(34) + endpoint + chr(34),
