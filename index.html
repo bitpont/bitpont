@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Bitpont Onchain Finance | Earn, swaps, bridges, API and hosted MCP</title>
-<meta name="description" content="Compare USDC markets on Bitpont Earn, review a swap or bridge, and connect your app or AI agent to Bitpont.com.">
+<title>USDC swaps and bridges by network | Bitpont</title>
+<meta name="description" content="Choose your source network to swap USDC or bridge it between Solana, Base, Ethereum, Polygon, Avalanche and Arbitrum. Review the quote on Bitpont.com.">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--text:#f0fbf9;--muted:#bad0ce;--accent:#8ceece;--line:#294b4d}
@@ -60,47 +60,175 @@ footer p{max-width:75ch}
 .checklist h3{margin-bottom:9px;font-size:18px}
 .checklist p{font-size:15px}
 @media(max-width:870px){.setup,.checklist{grid-template-columns:1fr}.checklist{gap:20px}}
+/* Native radio controls work without a wallet, script or tracking library. */
+.hero{grid-template-columns:1fr 1.18fr;gap:clamp(28px,5vw,68px);margin:38px 0 46px;align-items:center}
+.hero h1{font-size:clamp(52px,5.9vw,76px);margin:16px 0 21px;line-height:1.04}
+.hero .lead{max-width:38ch;line-height:1.55}
+.hero .note{font-size:14px;max-width:46ch;margin-top:18px}
+.hero .links{gap:14px 22px}
+.routes{min-width:0;padding:24px;border:1px solid #39605b;background:linear-gradient(130deg,#12312f,#0c2125);border-radius:23px;box-shadow:0 12px 40px #0108062b}
+.routes fieldset{margin:0;padding:0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0}
+.routes legend{font-weight:700;font-size:19px;letter-spacing:-.02em;padding:0;margin:0 0 14px}
+.net{position:absolute;width:1px;height:1px;opacity:0}
+.routes label,.exchanges a,.bridges a{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.3;letter-spacing:-.012em;font-weight:600;min-height:44px;text-decoration:none}
+.routes label{color:#d8e6e5;background:#0a1f22;border:1px solid #36514f;padding:9px 10px 9px 14px;border-radius:10px;cursor:pointer}
+.net:focus-visible+label{outline:3px solid white;outline-offset:2px}
+.routes label:hover{border-color:var(--accent)}
+.net:checked+label{background:#1b483f;border-color:#8ceece;color:white;box-shadow:inset 0 0 0 1px #8ceece}
+.coin{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 3px #ffffff0f}
+.coin.solana{background:#80edc8}.coin.base{background:#589aff}.coin.ethereum{background:#c2beff}.coin.arbitrum{background:#72d9ff}.coin.polygon{background:#c894ff}.coin.avalanche{background:#ff8989}
+.markets{display:none;grid-column:1/-1}
+#from-solana:checked~#markets-solana,#from-ethereum:checked~#markets-ethereum,
+#from-avalanche:checked~#markets-avalanche,#from-base:checked~#markets-base,
+#from-polygon:checked~#markets-polygon,#from-arbitrum:checked~#markets-arbitrum{display:block}
+.routes h3{font-size:16px;letter-spacing:-.01em;margin:19px 0 10px}
+.exchanges,.bridges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exchanges a{background:#8ceece;color:#052820;padding:11px 15px;border-radius:10px;font-weight:700}
+.exchanges a:hover{background:#b3f9df}
+.bridges{row-gap:0;column-gap:18px}
+.bridges a{color:var(--text);border-top:1px solid #30504e;padding:8px 4px 8px 3px}
+.exchanges a span:last-child,.bridges a span:last-child{margin-left:auto;font-size:17px}
+.bridges a span:last-child{color:var(--accent)}
+.bridges a:hover{color:var(--accent);text-decoration:underline}
+.routes .provider{border-top:1px solid #30504e;padding:12px 0 0;margin-top:6px;color:#b1ccca;font-size:13px}
+.more{margin:34px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.more .card{justify-content:center;gap:12px}.more .links{gap:12px 20px;margin-top:6px}
+.more .links a{font-size:15px}
+@media(max-width:980px){.hero{grid-template-columns:.94fr 1.2fr;gap:26px}.routes{padding:18px}.routes label{font-size:14px;padding-left:9px;gap:6px}}
+@media(max-width:870px){.hero,.more{grid-template-columns:1fr}.hero{gap:22px;margin:26px 0}.hero h1{font-size:clamp(38px,7vw,52px);margin:7px 0 12px}.hero h1 br{display:none}.hero .lead{max-width:56ch;font-size:16px}.hero .note,.hero .links{display:none}.routes label{padding-left:12px}.more .links{justify-content:flex-start}.more .links .primary{width:auto}header{gap:14px;padding:14px 0}}
+@media(max-width:520px){header{display:grid;grid-template-columns:1fr auto}nav{gap:16px}nav a:nth-child(n+3):not(:last-child){display:none}nav a{font-size:14px}.brand{font-size:23px}.brand svg{width:29px}.hero .lead{font-size:15px}.hero h1{font-size:clamp(31px,8.35vw,41px)}.routes{border-radius:18px;padding:15px}.routes label{justify-content:center;font-size:13px;padding:8px 3px}.routes fieldset{gap:6px}.exchanges a,.bridges a{font-size:14px}.exchanges a{padding:10px}.bridges{column-gap:12px}.routes h3{margin-top:16px}.routes legend{font-size:17px}.routes label .coin{width:8px;height:8px}.hero{margin:19px 0 28px;gap:18px}.eyebrow{font-size:11px}.provider{line-height:1.5}}
+@media(max-width:385px){.routes label .coin,nav a:last-child{display:none}.exchanges a{font-size:13px;padding:8px}.routes{padding:12px}.routes label{font-size:12px}.bridges a{font-size:13px}.exchanges a span:last-child{font-size:14px}}
+@media(max-width:340px){.exchanges a span:last-child{display:none}.routes fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(forced-colors:active){.net:checked+label{outline:2px solid Highlight;outline-offset:-3px}}
 </style></head>
 <body><main>
 <header>
   <a class="brand" href="https://www.bitpont.com/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#80e5c3"/><path d="M13 10v28h13c8 0 12-10 5-15 4-5 0-13-7-13h-3v7h3a3 3 0 0 1 0 6h-4v-6h-7m7 12h6a2 2 0 0 1 0 4h-6z" fill="#102a30"/></svg>Bitpont</a>
   <nav aria-label="Products on Bitpont.com">
-    <a href="https://www.bitpont.com/swap/sol/usdc/">Swap</a>
-    <a href="https://www.bitpont.com/bridge/">Bridge</a>
+    <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=nav_solana_sol_usdc#swap-workspace">Swap</a>
+    <a href="https://www.bitpont.com/bridge/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=bridge&amp;utm_content=nav#bridgeTicket">Bridge</a>
     <a href="https://www.bitpont.com/earn/explore/">Earn</a>
     <a href="https://www.bitpont.com/derivatives/">Derivatives</a>
     <a href="https://www.bitpont.com/portfolio/">Portfolio</a>
     <a href="#developers">API &amp; MCP</a>
   </nav>
 </header>
-<div class="hero">
+<div class="hero" id="routes">
   <div>
-    <p class="eyebrow">Bitpont Onchain Finance</p>
-    <h1>Explore markets<br>on <span>Bitpont.com</span></h1>
-    <p class="lead">Compare lending markets in your browser, read live data in your app or connect an AI agent to Bitpont.</p>
-    <div class="links">
-      <a class="primary" href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Connect hosted MCP</a>
-      <a href="https://www.bitpont.com/developers/quickstart/">Try the API</a>
-      <a href="https://www.bitpont.com/developers/widgets/">Widget Studio</a>
-    </div>
+    <p class="eyebrow">Bitpont · Route finder</p>
+    <h1>Swap or <br>bridge <span>USDC</span></h1>
+    <p class="lead">Choose the network your tokens are on now. Swap on that network or move native USDC to another one.</p>
+    <div class="links"><a href="https://www.bitpont.com/swap/markets/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=swap&amp;utm_content=more">All swap markets ↗</a><a href="https://www.bitpont.com/bridge/routes/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=bridge&amp;utm_content=more">All bridge routes ↗</a></div>
+    <p class="note">Keep the network’s fee token available. If your balance says USDC.e, check the contract first. These links use native USDC.</p>
   </div>
-  <section class="earn">
-    <h2>USDC on Bitpont Earn</h2>
-    <p>Compare Aave V3 supply rates and liquidity on two networks. Check the USDC contract and observation time for each.</p>
-    <table aria-label="Aave V3 USDC market and public API by network">
-      <tbody>
-        <tr><th scope="row">Base</th><td><a href="https://www.bitpont.com/earn/base/aave/usdc/" aria-label="Base USDC market">Market</a><a href="https://www.bitpont.com/api/v1/read/aave.reserve?network=base" aria-label="Base USDC API response">API JSON</a></td></tr>
-        <tr><th scope="row">Ethereum</th><td><a href="https://www.bitpont.com/earn/ethereum/aave/usdc/" aria-label="Ethereum USDC market">Market</a><a href="https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum" aria-label="Ethereum USDC API response">API JSON</a></td></tr>
-      </tbody>
-    </table>
-    <a href="https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/">Compare yield after costs →</a>
-  </section>
+  <div class="routes">
+    <fieldset>
+      <legend>Where are your tokens?</legend>
+      <input class="net" type="radio" name="from" id="from-solana" aria-controls="markets-solana" checked><label for="from-solana"><span aria-hidden="true" class="coin solana"></span>Solana</label>
+      <input class="net" type="radio" name="from" id="from-base" aria-controls="markets-base"><label for="from-base"><span aria-hidden="true" class="coin base"></span>Base</label>
+      <input class="net" type="radio" name="from" id="from-ethereum" aria-controls="markets-ethereum"><label for="from-ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum</label>
+      <input class="net" type="radio" name="from" id="from-polygon" aria-controls="markets-polygon"><label for="from-polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon</label>
+      <input class="net" type="radio" name="from" id="from-avalanche" aria-controls="markets-avalanche"><label for="from-avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche</label>
+      <input class="net" type="radio" name="from" id="from-arbitrum" aria-controls="markets-arbitrum"><label for="from-arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum</label>
+      <section id="markets-solana" class="markets" aria-label="Routes from Solana">
+        <h3>Swap on Solana</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_sol_usdc#swap-workspace" aria-label="Swap SOL to USDC on Solana">SOL → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/usdc/sol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_solana_usdc_sol#swap-workspace" aria-label="Swap USDC to SOL on Solana">USDC → SOL <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Solana to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/solana/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_base#bridgeTicket" aria-label="Bridge USDC from Solana to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_ethereum#bridgeTicket" aria-label="Bridge USDC from Solana to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/solana/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_polygon#bridgeTicket" aria-label="Bridge USDC from Solana to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/solana/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_avalanche#bridgeTicket" aria-label="Bridge USDC from Solana to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/solana/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_solana_arbitrum#bridgeTicket" aria-label="Bridge USDC from Solana to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="markets-base" class="markets" aria-label="Routes from Base">
+        <h3>Swap on Base</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Base">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/base/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_base_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Base">USDC → ETH <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Base to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/base/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_solana#bridgeTicket" aria-label="Bridge USDC from Base to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/base/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_ethereum#bridgeTicket" aria-label="Bridge USDC from Base to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/base/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_polygon#bridgeTicket" aria-label="Bridge USDC from Base to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/base/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_avalanche#bridgeTicket" aria-label="Bridge USDC from Base to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_base_arbitrum#bridgeTicket" aria-label="Bridge USDC from Base to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="markets-ethereum" class="markets" aria-label="Routes from Ethereum">
+        <h3>Swap on Ethereum</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/ethereum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Ethereum">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/ethereum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_ethereum_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Ethereum">USDC → ETH <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Ethereum to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/ethereum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_solana#bridgeTicket" aria-label="Bridge USDC from Ethereum to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/ethereum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_base#bridgeTicket" aria-label="Bridge USDC from Ethereum to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/ethereum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_polygon#bridgeTicket" aria-label="Bridge USDC from Ethereum to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/ethereum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_avalanche#bridgeTicket" aria-label="Bridge USDC from Ethereum to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/ethereum/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_ethereum_arbitrum#bridgeTicket" aria-label="Bridge USDC from Ethereum to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="markets-polygon" class="markets" aria-label="Routes from Polygon">
+        <h3>Swap on Polygon</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/polygon/pol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_pol_usdc#swap-workspace" aria-label="Swap POL to USDC on Polygon">POL → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/polygon/usdc/pol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_polygon_usdc_pol#swap-workspace" aria-label="Swap USDC to POL on Polygon">USDC → POL <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Polygon to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/polygon/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_solana#bridgeTicket" aria-label="Bridge USDC from Polygon to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/polygon/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_base#bridgeTicket" aria-label="Bridge USDC from Polygon to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/polygon/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_ethereum#bridgeTicket" aria-label="Bridge USDC from Polygon to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/polygon/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_avalanche#bridgeTicket" aria-label="Bridge USDC from Polygon to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/polygon/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_polygon_arbitrum#bridgeTicket" aria-label="Bridge USDC from Polygon to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="markets-avalanche" class="markets" aria-label="Routes from Avalanche">
+        <h3>Swap on Avalanche</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/avalanche/avax/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_avax_usdc#swap-workspace" aria-label="Swap AVAX to USDC on Avalanche">AVAX → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/avalanche/usdc/avax/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_avalanche_usdc_avax#swap-workspace" aria-label="Swap USDC to AVAX on Avalanche">USDC → AVAX <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Avalanche to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/avalanche/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_solana#bridgeTicket" aria-label="Bridge USDC from Avalanche to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/avalanche/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_base#bridgeTicket" aria-label="Bridge USDC from Avalanche to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/avalanche/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_ethereum#bridgeTicket" aria-label="Bridge USDC from Avalanche to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/avalanche/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_polygon#bridgeTicket" aria-label="Bridge USDC from Avalanche to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/avalanche/usdc/arbitrum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_avalanche_arbitrum#bridgeTicket" aria-label="Bridge USDC from Avalanche to Arbitrum"><span aria-hidden="true" class="coin arbitrum"></span>Arbitrum <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <section id="markets-arbitrum" class="markets" aria-label="Routes from Arbitrum">
+        <h3>Swap on Arbitrum</h3>
+        <div class="exchanges">
+          <a href="https://www.bitpont.com/swap/arbitrum/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_eth_usdc#swap-workspace" aria-label="Swap ETH to USDC on Arbitrum">ETH → USDC <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/swap/arbitrum/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=selector_arbitrum_usdc_eth#swap-workspace" aria-label="Swap USDC to ETH on Arbitrum">USDC → ETH <span aria-hidden="true">↗</span></a>
+        </div>
+        <h3>Bridge USDC from Arbitrum to</h3>
+        <div class="bridges">
+          <a href="https://www.bitpont.com/bridge/arbitrum/usdc/solana/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_solana#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Solana"><span aria-hidden="true" class="coin solana"></span>Solana <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/arbitrum/usdc/base/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_base#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Base"><span aria-hidden="true" class="coin base"></span>Base <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/arbitrum/usdc/ethereum/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_ethereum#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Ethereum"><span aria-hidden="true" class="coin ethereum"></span>Ethereum <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/arbitrum/usdc/polygon/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_polygon#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Polygon"><span aria-hidden="true" class="coin polygon"></span>Polygon <span aria-hidden="true">↗</span></a>
+          <a href="https://www.bitpont.com/bridge/arbitrum/usdc/avalanche/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_bridge&amp;utm_content=selector_arbitrum_avalanche#bridgeTicket" aria-label="Bridge USDC from Arbitrum to Avalanche"><span aria-hidden="true" class="coin avalanche"></span>Avalanche <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </fieldset>
+    <p class="provider">Opens Bitpont.com. Check the token, destination, <a href="https://www.bitpont.com/fees/">fees</a> and minimum received before signing. Bitpont may charge a fee.</p>
+  </div>
 </div>
 <section aria-label="Swap and bridge tools">
-  <h2>Review a swap or bridge</h2>
+  <h2>Quotes and transfer history</h2>
   <div class="tools">
     <div class="card">
-      <h3><a href="https://www.bitpont.com/swap/sol/usdc/">Compare a quote →</a></h3>
+      <h3><a href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=quote_card_solana_sol_usdc#swap-workspace">Compare a quote →</a></h3>
       <p>Check SOL to USDC output, the minimum you could receive and the fee.</p>
       <a href="./route-benchmark/">Route Benchmark guide →</a>
     </div>
@@ -116,6 +244,28 @@ footer p{max-width:75ch}
     </div>
   </div>
 </section>
+<div class="more">
+  <section class="earn">
+    <h2>USDC on Bitpont Earn</h2>
+    <p>Compare Aave V3 supply rates and liquidity on two networks. Check the USDC contract and observation time for each.</p>
+    <table aria-label="Aave V3 USDC market and public API by network">
+      <tbody>
+        <tr><th scope="row">Base</th><td><a href="https://www.bitpont.com/earn/base/aave/usdc/" aria-label="Base USDC market">Market</a><a href="https://www.bitpont.com/api/v1/read/aave.reserve?network=base" aria-label="Base USDC API response">API JSON</a></td></tr>
+        <tr><th scope="row">Ethereum</th><td><a href="https://www.bitpont.com/earn/ethereum/aave/usdc/" aria-label="Ethereum USDC market">Market</a><a href="https://www.bitpont.com/api/v1/read/aave.reserve?network=ethereum" aria-label="Ethereum USDC API response">API JSON</a></td></tr>
+      </tbody>
+    </table>
+    <a href="https://www.bitpont.com/help/ai-agents/compare-earn-yield-and-costs/">Compare yield after costs →</a>
+  </section>
+  <section class="card">
+    <h2>Connect an app or AI agent</h2>
+    <p>Look up assets and networks before building your own market links. Public discovery works without a wallet.</p>
+    <div class="links">
+      <a class="primary" href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Connect hosted MCP</a>
+      <a href="https://www.bitpont.com/developers/quickstart/">Try the API</a>
+      <a href="https://www.bitpont.com/developers/widgets/">Widget Studio</a>
+    </div>
+  </section>
+</div>
 <section class="developer" id="developers" aria-labelledby="dev-title">
   <p class="eyebrow">For developers</p>
   <h2 id="dev-title">Try a lookup without a wallet</h2>

@@ -21,16 +21,17 @@ li span{display:block;color:#445866;font-size:15px;margin-top:3px}footer{padding
 @media(max-width:740px){article{grid-template-columns:1fr}footer span{margin:0;width:100%}}
 aside{margin-top:16px;padding:20px clamp(20px,4vw,36px);background:#e5f4f0;border-radius:16px;overflow-wrap:anywhere}
 aside h2{margin:0 0 7px;font-size:18px}aside p{color:#274454;margin:0;font-size:15px}aside a{color:#07574f}
-</style></head>
+.markets div{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:9px}.markets div a{display:inline-block;padding:10px 0;font-weight:650;font-size:15px}.markets div a:hover{color:#124f45}</style></head>
 <body><main>
 <header><a href="https://www.bitpont.com/">bitpont</a><span>Route Benchmark</span></header>
 <article><section class="hero">
 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 16v-3m5 3V7m5 9V4"/></svg>
 <h1>Review a route</h1><p>Start with the exact input on Bitpont.com. Check the minimum received, fee asset and any separate costs before you decide.</p>
-<a class="action" href="https://www.bitpont.com/swap/sol/usdc/">Review SOL to USDC <span aria-hidden="true">→</span></a>
+<a class="action" href="https://www.bitpont.com/swap/sol/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=benchmark_solana_sol_usdc#swap-workspace">Review SOL to USDC <span aria-hidden="true">→</span></a>
 <small>Opens www.bitpont.com</small>
 </section>
 <section><h2>What to compare</h2><ol><li><strong>Estimate</strong><span>Match the network, token addresses and input amount. Refresh a stale quote.</span></li><li><strong>Settlement</strong><span>Check the original receipt. Compare attributable output with the minimum in the same token units.</span></li><li><strong>Fees</strong><span>Check the fee recipient and verified amount. Count each cost only once.</span></li></ol></section></article>
+<aside class="markets"><h2>Compare another swap</h2><p>Open a new quote on Bitpont.com. Review fees and minimum output for the selected direction.</p><div><a href="https://www.bitpont.com/swap/usdc/sol/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=benchmark_solana_usdc_sol#swap-workspace">USDC → SOL on Solana ↗</a><a href="https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=benchmark_base_eth_usdc#swap-workspace">ETH → USDC on Base ↗</a><a href="https://www.bitpont.com/swap/base/usdc/eth/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=usdc_swap&amp;utm_content=benchmark_base_usdc_eth#swap-workspace">USDC → ETH on Base ↗</a></div></aside>
 <aside><h2>Check a quote request before sending it</h2><p>Open the <a href="https://www.bitpont.com/api/v1/agent/discovery/swap-integration?network=solana">Solana request example</a>. Match the two mint addresses in <code>data.quoteRequest.body</code> to the intended assets. Check the <a href="https://www.bitpont.com/help/ai-agents/?tool=swapNetworkQuote#agent-explorer">quote tool inputs</a> before requesting a live price.</p></aside>
 <footer><a href="https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt">Check a receipt</a><a href="https://www.bitpont.com/fees/">Route fees</a><a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/">Hosted MCP</a><span>Enter private details only on Bitpont.com.</span></footer>
 </main></body></html>
