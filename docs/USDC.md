@@ -10,6 +10,8 @@ All numbers below are hypothetical. You can compare the public pages without a w
 | --- | --- | --- |
 | USDC on Ethereum | [Earn on Ethereum](https://www.bitpont.com/earn/ethereum/) | Compare the same asset and strategy. Record the protocol, rate timestamp, rewards and withdrawal terms. |
 | USDC on Solana, considering Ethereum | [Bridge USDC from Solana to Ethereum](https://www.bitpont.com/bridge/solana/usdc/ethereum/usdc/) | Match the destination contract to the market. Check minimum received, time estimate and ETH needed for gas. |
+| USDC on Polygon, comparing Avalanche | [Bridge USDC from Polygon to Avalanche](https://www.bitpont.com/bridge/polygon/usdc/avalanche/usdc/?utm_source=github&utm_medium=guide&utm_campaign=usdc_bridge&utm_content=cost_polygon_avalanche#bridgeTicket) | Check whether the market accepts native USDC. Include the cost of the return trip. |
+| ETH on Base, looking for USDC | [Swap ETH for USDC on Base](https://www.bitpont.com/swap/base/eth/usdc/?utm_source=github&utm_medium=guide&utm_campaign=usdc_swap&utm_content=cost_base_eth_usdc#swap-workspace) | Check the minimum received and how much ETH will remain for gas. |
 | SOL on Solana, looking for USDC | [Swap SOL for USDC](https://www.bitpont.com/swap/sol/usdc/) | Check minimum USDC output and leave SOL for fees. Selling SOL changes your exposure. The simple USDC comparison below no longer covers the whole decision. |
 
 ## How much could you spend moving?
