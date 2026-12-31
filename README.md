@@ -7,6 +7,7 @@
   <a href="https://www.bitpont.com/earn/explore/"><strong>Earn</strong></a> ·
   <a href="https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"><strong>Hosted MCP</strong></a> ·
   <a href="https://www.bitpont.com/developers/"><strong>API</strong></a> ·
+  <a href="https://github.com/bitpont/integrations/tree/main/examples/hosted"><strong>Integrations</strong></a> ·
   <a href="#javascript-and-python"><strong>SDKs</strong></a> ·
   <a href="https://t.me/BitpontBot"><strong>Telegram bot</strong></a> ·
   <a href="https://t.me/bitpont"><strong>Group</strong></a> ·
@@ -37,6 +38,8 @@ Enter an amount to check availability. Compare the minimum received, [route fees
 | Read a market | [GMX on Arbitrum](https://www.bitpont.com/api/v1/read/gmx.markets) · [JavaScript](https://github.com/bitpont/sdk-js/releases/tag/v0.1.1) · [Python](https://github.com/bitpont/sdk-python/releases/tag/v0.1.1) | Check availability, observation time and market address. No API key or wallet required. |
 | Connect an AI agent | [Hosted MCP setup](#hosted-mcp) · [Read-only endpoints](https://www.bitpont.com/developers/mcp-endpoints/) | Choose the permissions the app needs. Inspect a tool before approving a call. |
 | Fund a checkout | [Wallet integration guide](https://www.bitpont.com/business/wallets/) · [Swap and bridge widgets](https://www.bitpont.com/developers/widgets/) | Offer funding only for a confirmed shortfall. After delivery, refresh the balance and request separate approval for payment. |
+
+**Choose your integration** · [Connect an AI client](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) · [Browse examples by tool](https://github.com/bitpont/integrations/tree/main/examples/hosted) · [Download the examples](https://raw.githubusercontent.com/bitpont/integrations/main/examples/Bitpont-Hosted-Examples.zip)
 
 [Integration review checklist](https://github.com/bitpont/bitpont/blob/main/docs/INTEGRATION-REVIEW.md) · [API quickstart](https://www.bitpont.com/developers/quickstart/) · [Route fees](https://www.bitpont.com/fees/)
 
@@ -209,24 +212,17 @@ Start in [Portfolio](https://www.bitpont.com/portfolio/) to see wallet assets. [
 
 ## Hosted MCP
 
-Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%253Fcatalog%253Dfull%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwP2NhdGFsb2c9ZnVsbCJ9&name=bitpont). For other clients, choose Streamable HTTP and keep approval prompts enabled.
+Connect [Bitpont MCP](https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/) to [VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bitpont%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwww.bitpont.com%252Fapi%252Fv1%252Fmcp%2522%257D) or [Cursor](https://cursor.com/install-mcp?config=eyJ1cmwiOiJodHRwczovL3d3dy5iaXRwb250LmNvbS9hcGkvdjEvbWNwIn0%3D&name=bitpont). For other clients, choose Streamable HTTP and keep approval prompts enabled.
 
 For a first lookup, use the default URL below. Ask your client to search for `bridgeQuote` with `bitpont_discoverTools`, inspect `bitpont_bridgeQuote` with `bitpont_getToolSchema` and stop before requesting a quote. These two tools only read metadata.
 
-| Profile | URL | What the client lists |
-| :--- | :--- | :--- |
-| Default | `https://www.bitpont.com/api/v1/mcp` | 15 tools including discovery, validation and dispatch |
-| Explicit full | `https://www.bitpont.com/api/v1/mcp?catalog=full` | 1,253 named operations across 32 pages |
-| Explicit compact | `https://www.bitpont.com/api/v1/mcp?catalog=compact` | `bitpont_searchTools`, `bitpont_getTool` and `bitpont_callTool` |
-| Adaptive | `https://www.bitpont.com/api/v1/mcp/adaptive` | 12 discovery and routing helpers |
-
-The VS Code and Cursor buttons above and the command-line examples below use the full catalog. Use this URL when your client needs to list operations by name.
+The VS Code and Cursor buttons above, command-line examples below and [downloadable client settings](https://github.com/bitpont/integrations/tree/main/examples/agent-connections) use this URL.
 
 ```text
-https://www.bitpont.com/api/v1/mcp?catalog=full
+https://www.bitpont.com/api/v1/mcp
 ```
 
-In full mode, follow each `nextCursor` from `tools/list`. Wallet permissions and fees stay the same across profiles. For discovery on the default URL, allow only the two lookup tools above. Keep `bitpont_callTool` disabled because it can invoke operations that change state. Review individual tool permissions before expanding access.
+For discovery only, allow `bitpont_discoverTools` and `bitpont_getToolSchema`. Keep `bitpont_callTool` disabled because it can invoke operations that change state. Review individual permissions before expanding access. See the [API guide](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md#connect-an-ai-client) for other profiles.
 
 [Connection settings](https://github.com/bitpont/mcp-server) · [Cursor, OpenAI and GitHub Copilot](https://github.com/bitpont/mcp-server/blob/main/guides/api/README.md) · [All client guides](https://github.com/bitpont/bitpont/blob/main/docs/API-GET.md#connect-an-ai-client)
 
@@ -272,21 +268,21 @@ Use one connection per client. [Check client settings](https://www.bitpont.com/d
 **Codex CLI**
 
 ```sh
-codex mcp add bitpont --url "https://www.bitpont.com/api/v1/mcp?catalog=full"
+codex mcp add bitpont --url "https://www.bitpont.com/api/v1/mcp"
 codex mcp get bitpont
 ```
 
 **Claude Code** · Use the current project’s local settings.
 
 ```sh
-claude mcp add --transport http --scope local bitpont "https://www.bitpont.com/api/v1/mcp?catalog=full"
+claude mcp add --transport http --scope local bitpont "https://www.bitpont.com/api/v1/mcp"
 claude mcp get bitpont
 ```
 
 **Antigravity CLI.** Check both `agy plugin list` and `agy mcp list`. If neither contains Bitpont, add the hosted endpoint once.
 
 ```sh
-agy mcp add --type http bitpont "https://www.bitpont.com/api/v1/mcp?catalog=full"
+agy mcp add --type http bitpont "https://www.bitpont.com/api/v1/mcp"
 agy mcp list
 ```
 
@@ -349,7 +345,7 @@ Open a response directly or [import the Postman collection](https://github.com/b
 
 [Compare swap quotes](https://www.bitpont.com/developers/quotes/) · [Agent workflows](https://www.bitpont.com/developers/agent-workflows/) · [Validate a workflow on Bitpont.com](https://www.bitpont.com/help/ai-agents/validate-agent-workflows/)
 
-Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a proposed SOL swap or USDC bridge without running either action. Inspect `bitpont_checkWorkflow` with `bitpont_describeTool` before using it. A successful input check provides no quote, authorization or settlement evidence.
+Try the [hosted sandbox examples](https://github.com/bitpont/sandbox) to check a proposed SOL swap or USDC bridge without running either action. Inspect `bitpont_checkWorkflow` with `bitpont_getToolSchema` before using it. A successful input check provides no quote, authorization or settlement evidence.
 
 [↑ Back to top](#bitpont-onchain-finance)
 
@@ -415,6 +411,9 @@ print(result.state, result.freshness, result.observed_at_ms)
 
 | Integration | Try it with Bitpont |
 | :--- | :--- |
+| [Stripe](https://github.com/bitpont/integrations/blob/main/examples/usdc-funding/STRIPE.md), [BTCPay](https://github.com/bitpont/integrations/tree/main/examples/btcpay) and [WooCommerce Blocks](https://github.com/bitpont/integrations/tree/main/examples/wordpress/coinbase-blocks) | Offer an optional funding step for a verified shortfall. |
+| [Airbyte, Node-RED and Appsmith](https://github.com/bitpont/integrations/tree/main/examples/hosted#dashboards-and-data-pipelines) | Load public market data into a workflow or dashboard. |
+| [LangChain, LlamaIndex and Mistral](https://github.com/bitpont/integrations/tree/main/examples/hosted#ai-clients-and-gateways) | Inspect tool schemas and read market data from a notebook. |
 | [WordPress](https://github.com/bitpont/integrations/blob/main/examples/wordpress/README.md) | Help a visitor choose a swap or bridge to get USDC on Base. |
 | [Telegram and Discord](https://github.com/bitpont/integrations/blob/main/bot/README.md) | Add a quote command to your bot and link to the market for review. |
 | [Excel and Power BI](https://github.com/bitpont/integrations/blob/main/examples/power-query/README.md) | Inspect Aave USDC liquidity and reserve status on Ethereum. |
