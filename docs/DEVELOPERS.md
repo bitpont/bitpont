@@ -295,7 +295,7 @@ For a production integration, [discuss access and settlement requirements with B
 
 ### Check a Solana swap receipt
 
-Open [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) in the original Bitpont workspace. In **Trade receipt**, enter the execution ID for the Jupiter swap and choose **Check receipt**. If the response was interrupted, use the [recovery guide](https://www.bitpont.com/developers/agent-recovery/#next-action) before considering another submission.
+Open [Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) in the original Bitpont workspace. If the receipt form is missing, use [Financial tasks & trade receipts](https://www.bitpont.com/portfolio/workspace/activity/#portfolioFinancialTasks) to reopen that workspace. A new workspace has no record of the earlier swap. In **Trade receipt**, enter the execution ID for the Jupiter swap and choose **Check receipt**. If the response was interrupted, use the [recovery guide](https://www.bitpont.com/developers/agent-recovery/#next-action) before considering another submission.
 
 Match the transaction, wallet and token accounts to the reviewed order. Check finality and compare attributable `actualOutput` with `minimumOutput` in the same token’s base units. A balance change can include other movements. Leave missing output unknown.
 

@@ -231,7 +231,7 @@ Check that the page opens on `www.bitpont.com` and shows your intended network a
 
 [Track a bridge transfer](https://www.bitpont.com/bridge/#bridgeHistory) in the browser you used to bridge. Choose **Check status** and confirm destination delivery. If a submission timed out, [recover the original operation](https://www.bitpont.com/developers/agent-recovery/#next-action) before trying again.
 
-For an agent swap, open [Trade receipt in Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt) in the original workspace. Enter the execution ID and select **Check receipt**. For Jupiter and fee-bearing KyberSwap, [compare the wallet output, minimum and verified fee](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). Keep unknown amounts separate from zero.
+For an agent swap, open [Trade receipt in Portfolio Activity](https://www.bitpont.com/portfolio/activity/#portfolioSwapReceipt). If the form is hidden, go to [Financial tasks & trade receipts](https://www.bitpont.com/portfolio/workspace/activity/#portfolioFinancialTasks) and choose **Open workspace** with the original private workspace key. Keep the key private. Enter the execution ID in **Trade receipt** and select **Check receipt**. For Jupiter and fee-bearing KyberSwap, [compare the wallet output, minimum and verified fee](https://www.bitpont.com/help/ai-agents/verified-swap-receipts/). Keep unknown amounts separate from zero.
 
 [View Earn positions](https://www.bitpont.com/portfolio/earn/) · [Move a portfolio across networks](https://www.bitpont.com/migrate/) · [Troubleshoot a transaction](https://www.bitpont.com/help/transactions/)
 
